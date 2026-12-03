@@ -299,6 +299,7 @@ const SPR={
  hero:{img:"cls_hero.webp",full:460,ar:.4346},
  thief:{img:"cls_thief.webp",full:409,ar:.493},
  courtesan:{img:"cls_courtesan.webp",full:460,ar:0.6282},
+ brothel:{img:"girl_brothel.webp",full:460,ar:0.6191,face:"face_brothel.webp"},
  墨:{img:"npc_mo.webp",full:465,ar:.3639,face:"face_mo.webp"},
  青:{img:"npc_qing.webp",full:473,ar:.4829,face:"face_qing.webp"},
  蘇:{img:"npc_su.webp",full:470,ar:502/1100,face:"face_su.webp"},
@@ -374,7 +375,7 @@ function drawRoom(){
  if(!$("cam"))return;
  const n=isNight(),mt=Math.floor(turn/12)%3;
  if(lastNight!==n||lastMotto!==mt||!$("sprite")){lastNight=n;lastMotto=mt;buildWorld();return}
- const c=cls(),sp=c.spr?SPR[c.spr]:null,img=sp?sp.img:OUTFITS.find(x=>x.id===s.outfit).img;
+ const c=cls(),sp=curBg==="brothel"?SPR.brothel:(c.spr?SPR[c.spr]:null),img=sp?sp.img:OUTFITS.find(x=>x.id===s.outfit).img;
  if(!$("sprite").src.endsWith(img))$("sprite").src=img;
  place($("sprite").closest(".girl"),sp,GX,GZ);
  $("emote").innerHTML=emote(s.壓);
@@ -382,7 +383,7 @@ function drawRoom(){
  $("world").classList.toggle("night",n);
 }
 const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:"bg_tea.webp",brothel:"bg_brothel.webp"};let curBg="room";
-function setBg(k){if(!BG[k]||k===curBg)return;curBg=k;const a=$("bgA"),b=$("bgB"),on=a.classList.contains("on")?a:b,off=on===a?b:a;off.src=BG[k];off.classList.toggle("day",k==="room"||k==="market");off.classList.add("on");on.classList.remove("on")}
+function setBg(k){if(!BG[k]||k===curBg)return;const wasB=curBg==="brothel";curBg=k;const a=$("bgA"),b=$("bgB"),on=a.classList.contains("on")?a:b,off=on===a?b:a;off.src=BG[k];off.classList.toggle("day",k==="room"||k==="market");off.classList.add("on");on.classList.remove("on");if(wasB||k==="brothel")drawRoom()}
 function place(el,sp,x,z){let w,hh,y;if(sp&&sp.full){hh=sp.full;w=hh*sp.ar;y=RH/2-hh/2}else if(sp){hh=sp.vis;w=hh*sp.ar;y=RH/2-LIFT-hh/2}else{hh=GH;w=GH*.631;y=RH/2-GH/2}
  el.style.width=w.toFixed(0)+"px";el.style.height=hh.toFixed(0)+"px";el.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y.toFixed(0)}px,${z}px)`;el.classList.toggle("cut",!!sp&&!sp.full)}
 function showNpc(id){const el=$("npc3"),sp=SPR[id];if(!el)return;if(!sp){hideNpc();return}$("npcimg").src=sp.img;place(el,sp,125,-120);el.classList.add("on");CAM.npc=true}
@@ -488,7 +489,7 @@ function panels(){
  $("ends").innerHTML=[...ENDS].sort((x,y)=>ord[etag(x.id)[1]]-ord[etag(y.id)[1]]).map(e=>{const g=sn.includes(e.id),[tl,tc]=etag(e.id);return`<li class="${g?"got":""}"><i class="et ${tc}">${tl.slice(0,2)}</i>${g?esc(e.t):"？？？"}</li>`}).join("");
 }
 function speaker(w){const f=$("face");f.className="face";f.textContent="";f.style.background="";dlg.classList.toggle("narr",w==="旁白");
- if(w==="女兒"){$("who").textContent=nm();if(s.壓>=70)f.classList.add("tired");if(cls().face)f.style.backgroundImage=`url(${cls().face})`}
+ if(w==="女兒"){$("who").textContent=nm();if(s.壓>=70)f.classList.add("tired");const df=curBg==="brothel"?SPR.brothel.face:cls().face;if(df)f.style.backgroundImage=`url(${df})`}
  else if(w==="旁白"){$("who").textContent=""}
  else{const p=NPCS.find(x=>x.id===w);$("who").textContent=p.n;if(SPR[w]){f.style.backgroundImage=`url(${SPR[w].face})`;showNpc(w)}else{f.classList.add("npcf");f.style.background=p.c;f.innerHTML="<span>"+p.id+"</span>"}}}
 function type(t){full=t;const el=$("say");clearInterval(typer);dlg.classList.remove("wait");if(calm){el.textContent=t;typing=false;dlg.classList.add("wait");return}
