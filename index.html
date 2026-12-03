@@ -169,7 +169,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 <div class="panel" id="pLove"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>戀愛</h3><p class="muted">好感到「好感」階段就能約會；好感滿了，對方會鼓起勇氣告白。成為戀人後還和別人約會，他會吃醋。</p><div id="loves"></div></div></div>
 <div class="panel" id="pShop"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>商店</h3><p class="muted">家中銀錢：<b id="money2">500 文</b></p><h4>襦裙</h4><div class="items" id="outfits"></div><h4>用品</h4><div class="items" id="items"></div></div></div>
 <div class="panel" id="pLog"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>成長日記</h3><ul class="log" id="log"></ul></div></div>
-<div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 44</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
+<div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 45</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
 <div class="panel" id="pSave"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>存檔與讀檔</h3><p class="muted">遊戲每月會自動存檔；您也可以手動存入下方欄位，或匯出存檔檔備份。手動存檔記錄的是<b>本月開始時</b>的進度，讀取後會從那個月重新安排。</p><div class="slots" id="slots"></div><h4>檔案備份（跨裝置／換資料夾用）</h4><div class="sio"><button class="btn" id="expSave">匯出存檔 (.json)</button><button class="btn ghost" id="impSaveBtn">匯入存檔 (.json)</button><input type="file" id="impSave" accept=".json,application/json" hidden></div></div></div>
 <div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
 <div class="panel" id="pFin"><div class="sheet endcard" id="endcard"></div></div>
@@ -212,6 +212,7 @@ const NPCS=[
  {id:"鶯",n:"聞鶯",role:"雲遊四方的琵琶樂師",c:"#a8323a",lines:[]},
  {id:"玄",n:"玄清子",role:"神出鬼沒的雲遊道長",c:"#6a7aa0",lines:[]},
  {id:"花",n:"花娘",role:"醉月樓的當家掌櫃",c:"#b03a5a",lines:[]},
+ {id:"帝",n:"趙珩",role:"微服出巡的當今聖上",c:"#b8860b",lines:[]},
  {id:"舅",n:"自稱表舅的男子",role:"",c:"#7a6a58",lines:[],hide:1},
  {id:"蓮",n:"阿蓮",role:"隔壁的閨中密友",c:"#d8708a",lines:[["隔壁的阿蓮來找我玩。","阿蓮教我繡了一朵小花。"],["阿蓮說我是她最好的朋友。","和阿蓮交換了手帕。"],["阿蓮說以後要和我一起開繡坊！","我和阿蓮結拜成金蘭姐妹了。"]]}
 ];
@@ -248,6 +249,7 @@ const EVENTS=[
  ["幫迷路的小孩找到了爹娘。",s=>{s.緣+=4}]
 ];
 const ENDS=[
+ {id:"emp_consort",t:"御前寵妃",d:"當年廟口驚鴻一瞥，讓微服出巡的天子一見鍾情。三年期滿，十里明黃儀仗親迎入宮，她成了集萬千寵愛於一身的御前寵妃。",ok:s=>s.emp===2&&s.aff.帝>=60},
  {id:"missed",t:"錯過的緣分",d:"心上人漸行漸遠，那段青澀的感情，最後只留在一封沒寄出的信裡。",ok:s=>!!s.lover&&s.aff[s.lover]<50},
  {id:"ruined",t:"家道中落",d:"那一場騙局讓家裡元氣大傷，一家人只好搬到城外的小屋，從頭來過。",ok:s=>s.scam==="lost"&&s.$<100},
  {id:"scholar",t:"狀元夫人",d:"沈墨高中狀元，第一件事就是回來提親。",ok:s=>s.lover==="墨"&&s.智>=100},
@@ -293,7 +295,7 @@ const ENDS=[
  {id:"neighbor",t:"溫柔的鄰家姑娘",d:"街坊都喜歡她，日子平凡又溫暖。",ok:s=>s.緣>=80},
  {id:"free",t:"自在的山野人生",d:"沒有什麼遠大志向，但每天都過得開開心心。",ok:()=>true}
 ];
-const ETAG={bad:["missed","ruined","sickly","overwork","childish","brothel_bad"],hidden:["consort","darling","constable","taoist","rogue","spy","sweet","brothel_boss"],normal:["free","neighbor","lazy","spender","troupe","traveler","embroider","teacher","lady","pure_artist"]};
+const ETAG={bad:["missed","ruined","sickly","overwork","childish","brothel_bad"],hidden:["consort","emp_consort","darling","constable","taoist","rogue","spy","sweet","brothel_boss"],normal:["free","neighbor","lazy","spender","troupe","traveler","embroider","teacher","lady","pure_artist"]};
 const etag=id=>ETAG.bad.includes(id)?["壞結局","bad"]:ETAG.hidden.includes(id)?["隱藏結局","hid"]:ETAG.normal.includes(id)?["普通結局","nor"]:["良緣結局","good"];
 const SPR={
  hero:{img:"cls_hero.webp",full:460,ar:.4346},
@@ -307,7 +309,8 @@ const SPR={
  玄:{img:"npc_xuan.webp",full:480,ar:547/1100,face:"face_xuan.webp"},
  凌:{img:"npc_ling.webp",full:478,ar:552/1100,face:"face_ling.webp"},
  鶯:{img:"npc_ying.webp",full:468,ar:570/1100,face:"face_ying.webp"},
- 花:{img:"npc_hua.webp",full:468,ar:0.4773,face:"face_hua.webp"}
+ 花:{img:"npc_hua.webp",full:468,ar:0.4773,face:"face_hua.webp"},
+ 帝:{img:"npc_emp.webp",full:476,ar:0.3618,face:"face_emp.webp"}
 };
 const LIFT=55;
 const CLS=[
@@ -327,9 +330,9 @@ const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
 const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 let s,turn,sick,log,festDone,hop=false,typer=0,ckpt=null,atPrompt=false,gen=0;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
+function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,ts:Date.now(),ends:seen()}}
-function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花"])if(s.aff[k]==null)s.aff[k]=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
+function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
 function snap(){ckpt=JSON.stringify({s,turn,sick,log,festDone})}
 function slotState(){const d=packState();if(ckpt)Object.assign(d,JSON.parse(ckpt));return d}
 function resumeAt(){gen++;$("title").classList.remove("on");clearInterval(typer);typing=false;Q=[];after=null;mode="idle";atPrompt=false;$("choices").className="choices";$("choices").innerHTML=""}
@@ -509,7 +512,7 @@ function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");cl
 function month(){hideNpc();setBg("room");hud();drawRoom();save();snap();atPrompt=false;CAM.dolly=calm?0:90;
  if(turn>=TURNS){finale();return}
  const f=FEST[turn%12];
- titleCard(dateText(turn),f&&festDone!==turn?f.t:"第 "+(turn+1)+" / "+TURNS+" 個月",()=>{const go=()=>{if(f&&festDone!==turn)fest();else prompt()};const go2=()=>{if(pending())confess(go);else go()};const go3=()=>{if(clsDue())clsScene(go2);else go2()};if(scamDue())scam(go3);else if(suDue())suScene(go3);else if(brothelCompDue())brothelComp(go3);else if(daoDue())daoScene(go3);else go3()})}
+ titleCard(dateText(turn),f&&festDone!==turn?f.t:"第 "+(turn+1)+" / "+TURNS+" 個月",()=>{const go=()=>{if(f&&festDone!==turn)fest();else prompt()};const go2=()=>{if(pending())confess(go);else go()};const go3=()=>{if(clsDue())clsScene(go2);else go2()};if(scamDue())scam(go3);else if(empDue())empScene(go3);else if(suDue())suScene(go3);else if(brothelCompDue())brothelComp(go3);else if(daoDue())daoScene(go3);else go3()})}
 function prompt(){
  hideNpc();setBg("room");if(sick){sickMonth();return}
  atPrompt=true;snap();speaker("女兒");type("「"+PROMPT+"」");mode="choose";
@@ -529,6 +532,7 @@ function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].inclu
   else if(ev===1){if(s.體>=60){s.緣+=2;bx.push(["旁白","幾個地痞說這是他們的地盤，"+n+"把竹竿一橫，他們就摸摸鼻子走了。"]);got.push("人緣 +2")}else{m=Math.max(0,m-30);bx.push(["旁白","幾個地痞說這是他們的地盤，"+n+"只好換到冷清的角落。"])}}
   else if(ev===2){m+=80;bx.push(["旁白","一對白髮的老夫婦看得入迷，多賞了一串銅錢。"])}
   else if(ev===3){s.緣+=3;bx.push(["旁白","一群孩子圍著拍手叫好，非要她再演一次。"]);got.push("人緣 +3")}
+  if(s.emp===2&&Math.random()<.35){s.aff.帝+=8;m+=200;bx.push(["旁白","人群中一道熟悉的玄金身影含笑鼓掌，隨從悄悄送上一袋沉甸甸的賞銀。"],["帝","（低聲含笑）今日這曲，比初見時更動人了。"]);got.push("趙珩好感 +8")}
   s.$+=m;got.push("賞錢 "+m+" 文")}
  if(id==="brothel"){
   const rk=BRANK[bRank()];let m=r(rk.earn[0],rk.earn[1]);
@@ -561,7 +565,30 @@ function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].inclu
  L.push(["旁白","（"+got.join("、")+"）"]);
  clamp();log.unshift(line+"。"+got.join("、"));
  if(s.壓>=100){sick=true;L.push(["女兒","我……我好累……"],["旁白","⚠ "+n+"累過頭了，下個月會病倒。"]);log.unshift("⚠ "+n+"累過頭了！")}
- hud();play(L,()=>{turn++;month()})}
+ const needEmp=id==="busk"&&!s.emp&&((s.cnt.busk||0)>=2||s.藝>=25||s.體>=25);
+ hud();play(L,()=>{if(needEmp)empMeet(()=>{turn++;month()});else{turn++;month()}})}
+function empMeet(next){const n=nm(),when=dateText(turn);setBg("market");showNpc("帝");
+ play([["旁白","曲終人散之際，廟口人群外一名身著玄金錦袍的俊朗青年駐足良久，身旁隨從皆神色恭謹、氣度不凡。"],["旁白","方才"+n+"在街頭賣藝時回眸一笑，那青年竟看得失了神，手中金摺扇停在半空。"],["帝","好一個靈動出塵的姑娘……朕——咳，在下趙珩，今日微服行經此地，竟能遇見姑娘，實乃三生有幸。"],["旁白","他眼中滿是驚豔與傾慕，顯然是一見鍾情。隨從連忙雙手奉上一枚雕龍金鑲玉佩。"],["帝","這枚玉佩贈與姑娘留作信物。他日若有機緣，在下必當親自登門求娶，許你一世榮華。"]],
+  ()=>choose([{n:"收下龍紋玉佩，含笑致謝",d:"趙珩好感大增、銀錢 +300，開啟後續劇情"},{n:"婉拒玉佩，只留清談數語",d:"趙珩好感提升、學識 +4，開啟後續劇情"},{n:"當眾謝絕，不願攀附權貴",d:"婉拒這段緣分，武藝 +3"}],true,k=>{
+   s.empT=turn;
+   if(k===0){s.emp=1;s.aff.帝+=30;s.$+=300;s.緣+=5;log.unshift(when+"｜街頭賣藝時遇見微服出巡的趙珩，對方一見鍾情並贈予龍紋玉佩（銀錢 +300、人緣 +5）。");clamp();hud();save();
+    play([["女兒","多謝公子厚愛，這枚玉佩我會好好收著的。",bounce],["帝","（展顏一笑）姑娘芳名我記下了。來日定當親自登門，切莫忘了今日之約。"],["旁白","（趙珩好感 +30、銀錢 +300、人緣 +5）"]],next)}
+   else if(k===1){s.emp=1;s.aff.帝+=20;s.智+=4;log.unshift(when+"｜街頭賣藝時遇見微服出巡的趙珩，婉拒玉佩反令對方更加傾心（學識 +4）。");clamp();hud();save();
+    play([["女兒","無功不受祿，公子今日賞臉聽曲，已是最好的厚禮。"],["帝","（眼中欣賞更甚）不慕虛榮、進退有度……有趣。來日方長，我們很快會再見的。"],["旁白","（趙珩好感 +20、學識 +4）"]],next)}
+   else{s.emp=-1;s.aff.帝+=5;s.體+=3;log.unshift(when+"｜街頭賣藝時遇見微服出巡的趙珩，婉拒了對方的示好。");clamp();hud();save();
+    play([["女兒","民女只願靠雙手過日子，還請公子收回成命。"],["帝","（微愣片刻，輕嘆拱手）倒是個有骨氣的姑娘。是在下唐突了，告辭。"],["旁白","（武藝 +3）"]],next)}}))}
+function empDue(){return s.emp===1&&turn>=(s.empT>=0?s.empT+3:6)&&!FEST[turn%12]&&turn%6!==0}
+function empScene(next){const n=nm(),when=dateText(turn);setBg("court");showNpc("帝");
+ play([["旁白","這一日，巷口忽然清道，明黃儀仗悄然停在門外。當日廟口那位玄金錦袍青年親自步入庭院，舉手投足間盡顯天子威儀。"],["旁白","原來他正是微服出巡的當今聖上——趙珩！"],["帝","自那日廟口見你賣藝，朕便日夜難忘。今日微服親臨，是想鄭重向令尊令堂求娶。"],["帝","朕願以鳳輦相迎，冊封你為御前寵妃，許你傾城恩寵、護你一家一世安康。姑娘可願意？"]],
+  ()=>choose([{n:"點頭應允，願入宮伴君側",d:"鎖定「御前寵妃」路線，銀錢 +1000、人緣 +10"},{n:"婉拒聖意，願留民間自在生活",d:"拒絕入宮，獲賞銀 500 文、疲勞 -10"}],true,k=>{
+   if(k===0){s.emp=2;s.aff.帝+=40;s.$+=1000;s.緣+=10;
+    const L=[["女兒","……承蒙聖上厚愛，民女願意。",bounce],["帝","（大喜，親手扶起她）好！待你三年期滿，朕必以十里明黃儀仗親迎入宮，萬千寵愛只歸你一人。"]];
+    if(s.lover){s.aff[s.lover]-=10;L.push(["旁白","（"+NPCS.find(x=>x.id===s.lover).n+"聽聞天子有意迎娶，神色黯然……）"])}
+    L.push(["旁白","（趙珩好感 +40、銀錢 +1000、人緣 +10）"]);
+    log.unshift(when+"｜微服出巡的皇上趙珩親自上門求娶，應允日後入宮為寵妃（銀錢 +1000、人緣 +10）。");clamp();hud();save();
+    play(L,next)}
+   else{s.emp=-1;s.aff.帝+=5;s.$+=500;s.壓-=10;log.unshift(when+"｜皇上趙珩親自上門求娶為寵妃，婉拒入宮，獲賞銀 500 文。");clamp();hud();save();
+    play([["女兒","民女慣了民間自在的日子，恐怕辜負聖上隆恩，請陛下成全。"],["帝","（沉默片刻，無奈一笑）深宮確實鎖不住你這隻自由的雀兒。這五百文算朕的賞賜，願你一世平安喜樂。"],["旁白","（銀錢 +500、疲勞 -10）"]],next)}}))}
 function brothelCompDue(){return turn>=20&&!s.bComp&&(s.cnt.brothel||0)>=4&&!FEST[turn%12]&&turn%6!==0}
 function brothelComp(next){const n=nm(),when=dateText(turn);setBg("brothel");showNpc("花");s.bComp=1;
  play([["旁白","江南三年一度的「花魁才藝大賽」即將在醉月樓舉行，滿城名流雅士齊聚一堂。"],["花","丫頭，這回只比琴棋詩舞，不問出身。以你如今的本事，要不要代表醉月樓登台露一手？"]],
