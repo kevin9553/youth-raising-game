@@ -137,26 +137,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 .endstats div{background:#fff;border-radius:10px;padding:8px;font-size:14px}
 .endstats b{display:block;font:700 20px "LXGW WenKai TC",serif}
 .muted{color:var(--soft);font-size:14px;margin:4px 0 0}
-.slots{display:grid;gap:8px}
-.slot{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
-.slot b{display:block;font:700 17px "LXGW WenKai TC",serif;color:#6b2f22}
-.slot small{display:block;color:var(--soft);font:13px "Noto Sans TC",sans-serif}
-.slot.empty b{color:var(--soft)}
-.slot .sb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.sbtn{font:700 15px "LXGW WenKai TC",serif;background:var(--cin);color:#fff6e6;border:0;border-radius:8px;padding:6px 12px;min-height:40px;min-width:56px;cursor:pointer}
-.sbtn.ld{background:var(--navy)}
-.sbtn.del{background:transparent;color:var(--soft);border:1.5px solid var(--line)}
-.sbtn:disabled{opacity:.4;cursor:default}
-.sbtn.armed{background:#b8892f;color:#fff}
-.iorow{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr)}.slot .sb{justify-content:flex-start}}
-@media(max-width:420px){.menu{gap:4px}.mb{padding:3px 6px;min-width:44px}}
 .world .breath{transform-origin:50% 100%;animation:breath 4s ease-in-out infinite}
 @keyframes breath{50%{transform:scaleY(1.01)}}
 .world .smoke{stroke-dasharray:5 9;animation:smoke 3s linear infinite}
 @keyframes smoke{to{stroke-dashoffset:-28}}
 .world .breath.hop{animation:hop .45s ease-out}
 @keyframes hop{40%{transform:translateY(-6px)}}
+.slots{display:grid;gap:8px;margin:8px 0 14px}.slot{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.slot.has{border-color:var(--gold)}.slot b{display:block;font:700 16px "LXGW WenKai TC",serif;color:var(--ink)}.slot small{display:block;color:var(--soft);font:13px "Noto Sans TC",sans-serif;margin-top:2px}.sacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.sbtn{font:700 14px "LXGW WenKai TC",serif;border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;border:1.5px solid var(--gold);background:var(--navy);color:#fff}.sbtn:hover:not(:disabled){background:#34427a}.sbtn.load{background:var(--cin);border-color:var(--cin)}.sbtn.del{background:transparent;color:var(--soft);border-color:var(--line)}.sbtn:disabled{opacity:.4;cursor:not-allowed}.sio{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:420px){.menu{gap:4px}.mb{padding:3px 6px;min-width:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -182,8 +170,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 <div class="panel" id="pShop"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>商店</h3><p class="muted">家中銀錢：<b id="money2">500 文</b></p><h4>襦裙</h4><div class="items" id="outfits"></div><h4>用品</h4><div class="items" id="items"></div></div></div>
 <div class="panel" id="pLog"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>成長日記</h3><ul class="log" id="log"></ul></div></div>
 <div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 44</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
+<div class="panel" id="pSave"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>存檔與讀檔</h3><p class="muted">遊戲每月會自動存檔；您也可以手動存入下方欄位，或匯出存檔檔備份。手動存檔記錄的是<b>本月開始時</b>的進度，讀取後會從那個月重新安排。</p><div class="slots" id="slots"></div><h4>檔案備份（跨裝置／換資料夾用）</h4><div class="sio"><button class="btn" id="expSave">匯出存檔 (.json)</button><button class="btn ghost" id="impSaveBtn">匯入存檔 (.json)</button><input type="file" id="impSave" accept=".json,application/json" hidden></div></div></div>
 <div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
-<div class="panel" id="pSave"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>存檔與讀檔</h3><p class="muted">遊戲每個月都會自動存檔。這裡另外有三個存檔位置，可以保留不同的進度，例如告白前、轉職前各存一份。存下來的是<b>本月開始時</b>的進度，讀檔後會從那個月重新安排。</p><div class="slots" id="slots"></div><h4>備份到其他裝置</h4><p class="muted">存檔放在這個瀏覽器裡，換手機或電腦就看不到。可以把進度匯出成檔案，到另一台裝置再匯入。</p><div class="iorow"><button class="btn" id="exp">匯出目前進度</button><button class="btn ghost" id="impb">匯入存檔檔案</button><input type="file" id="imp" accept=".json,application/json" hidden></div></div></div>
 <div class="panel" id="pFin"><div class="sheet endcard" id="endcard"></div></div>
 <script>
 {
@@ -318,7 +306,7 @@ const SPR={
  玄:{img:"npc_xuan.webp",full:480,ar:547/1100,face:"face_xuan.webp"},
  凌:{img:"npc_ling.webp",full:478,ar:552/1100,face:"face_ling.webp"},
  鶯:{img:"npc_ying.webp",full:468,ar:570/1100,face:"face_ying.webp"},
- 花:{img:"npc_hua.webp",full:468,ar:679/1100,face:"face_hua.webp"}
+ 花:{img:"npc_hua.webp",full:468,ar:0.4773,face:"face_hua.webp"}
 };
 const LIFT=55;
 const CLS=[
@@ -338,20 +326,25 @@ const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
 const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 let s,turn,sick,log,festDone,hop=false,typer=0,ckpt=null,atPrompt=false,gen=0;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fresh(){s=fresh.base();turn=0;sick=false;log=[];festDone=-1}
-fresh.base=()=>({智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,cnt:{},inv:["red"],outfit:"red",sickN:0});fresh.aff=fresh.base().aff;
-function save(){try{localStorage.setItem("raise2",JSON.stringify({s,turn,sick,log,festDone,nm:$("nm").value}))}catch(e){}}
-function apply(d){if(!(d&&d.s&&d.s.aff))return false;s=d.s;turn=d.turn|0;sick=!!d.sick;log=Array.isArray(d.log)?d.log:[];festDone=d.festDone==null?-1:d.festDone;for(const k in fresh.aff)if(s.aff[k]==null)s.aff[k]=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;for(const k of["su","daoN","bComp","bWin","sickN"])if(s[k]==null)s[k]=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!Array.isArray(s.inv))s.inv=["red"];if(!s.outfit)s.outfit="red";$("nm").value=d.nm||"小安";return true}
-function load(){try{return apply(JSON.parse(localStorage.getItem("raise2")))}catch(e){}return false}
+function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
+function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,ts:Date.now(),ends:seen()}}
+function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花"])if(s.aff[k]==null)s.aff[k]=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
 function snap(){ckpt=JSON.stringify({s,turn,sick,log,festDone})}
-const SLOTS=3,SK=i=>"raise2_slot"+i;
-function slotGet(i){try{const d=JSON.parse(localStorage.getItem(SK(i)));return d&&d.s&&d.s.aff?d:null}catch(e){return null}}
-function ckData(){const d=JSON.parse(ckpt||JSON.stringify({s,turn,sick,log,festDone}));d.nm=nm();d.at=Date.now();d.v=1;return d}
-function when2(ms){const d=new Date(ms),z=n=>String(n).padStart(2,"0");return d.getFullYear()+"/"+z(d.getMonth()+1)+"/"+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes())}
-function slotInfo(d){const c=CLS.find(x=>x.id===d.s.cls)||CLS[0],dt=d.turn>=TURNS?"三年期滿":dateText(d.turn);return{t:(d.nm||"小安")+"・"+dt,m:"職業："+c.n+"｜銀錢 "+(d.s.$||0).toLocaleString()+" 文"+(d.s.lover?"｜有戀人":"")+(d.at?"｜存於 "+when2(d.at):"")}}
-function slots(){const el=$("slots");if(!el)return;let h="";for(let i=1;i<=SLOTS;i++){const d=slotGet(i),f=d&&slotInfo(d);h+=`<div class="slot${d?"":" empty"}"><span><b>存檔${"一二三"[i-1]}${d?"："+esc(f.t):"（空）"}</b><small>${d?esc(f.m):"還沒有存檔"}</small></span><span class="sb"><button class="sbtn" data-a="save" data-i="${i}">存檔</button><button class="sbtn ld" data-a="load" data-i="${i}" ${d?"":"disabled"}>讀取</button><button class="sbtn del" data-a="del" data-i="${i}" ${d?"":"disabled"}>刪除</button></span></div>`}el.innerHTML=h}
-function arm(b,txt){if(b.dataset.armed)return true;document.querySelectorAll(".sbtn.armed").forEach(x=>{x.classList.remove("armed");x.textContent=x.dataset.t;delete x.dataset.armed});b.dataset.t=b.textContent;b.dataset.armed="1";b.classList.add("armed");b.textContent=txt;setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.classList.remove("armed");b.textContent=b.dataset.t}},2500);return false}
-function resume(d){if(!apply(d))return false;gen++;document.querySelectorAll(".panel.on").forEach(p=>p.classList.remove("on"));$("title").classList.remove("on");clearInterval(typer);typing=false;Q=[];after=null;mode="idle";atPrompt=false;$("choices").className="choices";$("choices").innerHTML="";save();month();return true}
+function slotState(){const d=packState();if(ckpt)Object.assign(d,JSON.parse(ckpt));return d}
+function resumeAt(){gen++;$("title").classList.remove("on");clearInterval(typer);typing=false;Q=[];after=null;mode="idle";atPrompt=false;$("choices").className="choices";$("choices").innerHTML=""}
+function save(){try{localStorage.setItem("raise2",JSON.stringify(packState()))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem("raise2"));return applyState(d)}catch(e){}return false}
+function slotKey(i){return"raise2_slot_"+i}
+function readSlot(i){try{return JSON.parse(localStorage.getItem(slotKey(i)))}catch(e){return null}}
+function fmtTime(ts){if(!ts)return"";const d=new Date(ts),p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+function renderSlots(){
+ const el=$("slots");if(!el)return;
+ el.innerHTML=[1,2,3].map(i=>{const d=readSlot(i);
+  if(!d||!d.s)return`<div class="slot"><div><b>存檔欄位 ${i}</b><small>（空欄位）</small></div><div class="sacts"><button class="sbtn" data-sv="${i}">存入</button><button class="sbtn load" data-ld="${i}" disabled>讀取</button></div></div>`;
+  const cn=(CLS.find(x=>x.id===(d.s.cls||"lady"))||CLS[0]).n;
+  const dt=(d.turn||0)>=TURNS?"三年期滿":dateText(d.turn||0);
+  return`<div class="slot has"><div><b>欄位 ${i}｜${esc(d.nm||"小安")}・${dt}</b><small>${cn}・${(d.s.$||0).toLocaleString()} 文${d.ts?"・"+fmtTime(d.ts):""}</small></div><div class="sacts"><button class="sbtn" data-sv="${i}">覆寫</button><button class="sbtn load" data-ld="${i}">讀取</button><button class="sbtn del" data-dl="${i}">刪除</button></div></div>`}).join("");
+}
 function seen(){try{return JSON.parse(localStorage.getItem("raise2_ends"))||[]}catch(e){return[]}}
 function addSeen(id){const a=seen();if(!a.includes(id)){a.push(id);try{localStorage.setItem("raise2_ends",JSON.stringify(a))}catch(e){}}}
 function clamp(){for(const k of["智","體","藝","緣"])s[k]=Math.max(0,s[k]);s.壓=Math.max(0,Math.min(100,s.壓));s.$=Math.max(0,s.$);for(const k in s.aff)s.aff[k]=Math.max(0,Math.min(100,s.aff[k]))}
@@ -481,7 +474,7 @@ function hud(){clamp();const done=turn>=TURNS;
  $("date").textContent=done?"三年期滿":dateText(turn);$("clsl").textContent="職業："+cls().n;$("term").style.width=(turn/TURNS*100)+"%";
  const m=s.$.toLocaleString()+" 文";$("money").textContent=m;$("money2").textContent=m;$("face").classList.toggle("tired",s.壓>=70&&!$("face").classList.contains("npcf"))}
 function panels(){
- loves();
+ loves();renderSlots();
  const c=cls(),bc=s.cnt.brothel||0;
  $("job").innerHTML=`<div class="jc"><span class="jl">職業</span><b>${c.n}</b><small>${c.d}（${c.bd}）</small></div>${bc?`<div class="brank">醉月樓頭銜：<b>${BRANK[bRank()].n}</b>（已登台 ${bc} 次${s.bWin?"・花魁奪冠":""}）</div>`:""}<div class="jlist">${CLS.filter(x=>x.id!==c.id).map(x=>`<span class="${x.req(s)?"ok":""}">${x.n}<em>${x.req(s)?"可轉職":"需"+x.reqd}</em></span>`).join("")}</div><p class="muted">每半年（正月、七月）有一次轉職機會。</p>`;
  $("stats").innerHTML=STATS.map(([k,n,c,g])=>{const v=s[k],w=k==="壓"?v:Math.min(100,v/2.4);return`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${w}%;background:${c}"></i></span><span class="num">${v}</span></div>`}).join("");
@@ -638,23 +631,23 @@ stage.addEventListener("click",e=>{if(e.target.closest(".hud,.choices"))return;n
 dlg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();next()}});
 document.addEventListener("keydown",e=>{if(document.querySelector(".panel.on")){if(e.key==="Escape")document.querySelectorAll(".panel.on").forEach(p=>{if(p.id!=="pFin")p.classList.remove("on")});return}
  if((e.key==="Enter"||e.key===" ")&&e.target===document.body){e.preventDefault();next()}});
-document.querySelectorAll(".mb").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();panels();slots();$(b.dataset.p).classList.add("on");$(b.dataset.p).querySelector(".x").focus()}));
+document.querySelectorAll(".mb").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();panels();$(b.dataset.p).classList.add("on");$(b.dataset.p).querySelector(".x").focus()}));
 document.querySelectorAll(".panel").forEach(p=>p.addEventListener("click",e=>{if(p.id!=="pFin"&&(e.target===p||e.target.closest(".x")))p.classList.remove("on")}));
 function shop(e){const b=e.target.closest(".item");if(!b||b.disabled)return;
  if(b.dataset.o){const o=OUTFITS.find(x=>x.id===b.dataset.o);if(!s.inv.includes(o.id)){if(s.$<o.price)return;s.$-=o.price;s.inv.push(o.id);log.unshift(dateText(Math.min(turn,TURNS-1))+"｜買了「"+o.n+"」。");toast("買了"+o.n+"！")}else toast("換上了"+o.n);s.outfit=o.id;if(cls().spr)toast("換好了！轉回千金造型時就會穿上")}
  else{const it=ITEMS.find(x=>x.id===b.dataset.i);if(s.inv.includes(it.id)||s.$<it.price)return;s.$-=it.price;s.inv.push(it.id);log.unshift(dateText(Math.min(turn,TURNS-1))+"｜買了「"+it.n+"」。");toast("買了"+it.n+"！")}
  hud();bounce();panels();save();if(atPrompt)snap()}
 $("outfits").addEventListener("click",shop);$("items").addEventListener("click",shop);
+$("slots").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(b.dataset.sv){try{localStorage.setItem(slotKey(b.dataset.sv),JSON.stringify(slotState()));renderSlots();toast("已存入欄位 "+b.dataset.sv+"！")}catch(err){toast("存檔失敗，請改用匯出存檔")}}
+ else if(b.dataset.ld){const d=readSlot(b.dataset.ld);if(!applyState(d)){toast("讀取失敗");return}save();$("pSave").classList.remove("on");resumeAt();hud();drawRoom();toast("已讀取欄位 "+b.dataset.ld+"！");month()}
+ else if(b.dataset.dl){try{localStorage.removeItem(slotKey(b.dataset.dl));renderSlots();toast("已刪除欄位 "+b.dataset.dl)}catch(err){}}});
+$("expSave").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(slotState(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="青春育成計畫_存檔_"+nm()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("已匯出存檔檔案！")});
+$("impSaveBtn").addEventListener("click",()=>$("impSave").click());
+$("impSave").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!applyState(d))throw 0;save();$("pSave").classList.remove("on");resumeAt();hud();drawRoom();toast("已匯入存檔！");month()}catch(err){toast("存檔格式不正確")}};fr.readAsText(f);e.target.value=""});
 $("restart").addEventListener("click",()=>{const b=$("restart");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="再按一次確定重來";setTimeout(()=>{delete b.dataset.armed;b.textContent="從十六歲正月重新開始"},2500);return}
- delete b.dataset.armed;b.textContent="從十六歲正月重新開始";$("pSet").classList.remove("on");gen++;$("title").classList.remove("on");clearInterval(typer);typing=false;Q=[];after=null;mode="idle";atPrompt=false;$("choices").className="choices";fresh();save();month()});
+ delete b.dataset.armed;b.textContent="從十六歲正月重新開始";$("pSet").classList.remove("on");resumeAt();fresh();save();month()});
 $("nm").addEventListener("input",()=>{if(!dlg.classList.contains("narr")&&!$("face").classList.contains("npcf"))$("who").textContent=nm();save()});
-$("slots").addEventListener("click",e=>{const b=e.target.closest(".sbtn");if(!b||b.disabled)return;const i=+b.dataset.i,a=b.dataset.a,d=slotGet(i);
- if(a==="save"){if(d&&!arm(b,"確定覆蓋？"))return;try{localStorage.setItem(SK(i),JSON.stringify(ckData()));toast("已存到存檔"+"一二三"[i-1])}catch(err){toast("存檔失敗，瀏覽器空間可能不足")}slots()}
- else if(a==="load"){if(!arm(b,"確定讀取？"))return;if(resume(d))toast("已讀取存檔"+"一二三"[i-1]);else toast("這個存檔壞掉了，讀不出來")}
- else if(a==="del"){if(!arm(b,"確定刪除？"))return;try{localStorage.removeItem(SK(i))}catch(err){}toast("已刪除存檔"+"一二三"[i-1]);slots()}});
-$("exp").addEventListener("click",()=>{const d=ckData(),blob=new Blob([JSON.stringify(d)],{type:"application/json"}),a=document.createElement("a"),dt=d.turn>=TURNS?"三年期滿":dateText(d.turn).replace("・","");a.href=URL.createObjectURL(blob);a.download="青春育成計畫-"+(d.nm||"小安")+"-"+dt+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("已匯出存檔檔案")});
-$("impb").addEventListener("click",()=>$("imp").click());
-$("imp").addEventListener("change",()=>{const f=$("imp").files[0];$("imp").value="";if(!f)return;f.text().then(x=>{let d=null;try{d=JSON.parse(x)}catch(err){}if(resume(d))toast("已匯入存檔");else toast("這不是青春育成計畫的存檔檔案")})});
 const mo=new MutationObserver(drawRoom);mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 if(!load())fresh();
 buildWorld();frame();requestAnimationFrame(tick);
