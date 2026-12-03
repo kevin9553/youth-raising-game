@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>青春育成計畫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--dh:clamp(120px,24vh,190px);--navy:rgba(30,40,74,.92);--navy2:#26315a;--gold:#d9a84a;--gold2:#e8c26a;--paper:#fbf4e6;--ink:#2b1d16;--soft:#7a6455;--cin:#c8432f;--line:#e2d2b8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#140c10;color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow:hidden}
+.kai,button,.dlg,.sheet{font-family:"LXGW WenKai TC","Noto Sans TC",serif}
+.stage{position:fixed;inset:0;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.world{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 44%;overflow:hidden;background:#24140f}
+.cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.f{position:absolute;left:0;top:0;transform-style:preserve-3d;backface-visibility:hidden}
+.f>svg{display:block;width:100%;height:100%}
+.girl img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.girl .breath{width:100%;height:100%}
+.emote{position:absolute;right:2%;top:-1%;width:26%;pointer-events:none}
+.emote svg{display:block;width:100%}
+.bgs{position:absolute;inset:-4%;will-change:transform}
+.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0;transition:opacity .7s}
+.bgi.on{opacity:1}
+.world.night .bgi.day{filter:brightness(.55) saturate(.75) hue-rotate(-12deg)}
+.girl::after,.npc3::after{content:"";position:absolute;left:12%;right:12%;bottom:-2.5%;height:6%;background:radial-gradient(ellipse at center,rgba(30,15,5,.38),transparent 70%);z-index:-1}
+.shade{pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(40,18,8,.32) 100%)}
+.world.night .shade{background:radial-gradient(ellipse at 60% 40%,rgba(255,190,110,.10),transparent 45%),radial-gradient(ellipse at 50% 46%,transparent 40%,rgba(10,6,20,.55) 100%)}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}
+.hud>*{pointer-events:auto}
+.badge{background:var(--navy);color:#fff;border:1.5px solid var(--gold);border-radius:8px;padding:6px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:default}
+.badge .t{display:block;font:700 12px "LXGW WenKai TC",serif;color:var(--gold2);letter-spacing:.1em}
+.badge .d{display:block;font:700 clamp(17px,2.4vw,22px)/1.2 "LXGW WenKai TC",serif}
+.badge .bar{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:5px;overflow:hidden}
+.badge .bar i{display:block;height:100%;background:linear-gradient(90deg,#7fc4a0,var(--gold2));transition:width .5s}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.money{font:700 clamp(16px,2.2vw,20px) "LXGW WenKai TC",serif;color:var(--gold2)}
+.menu{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.mb{font:700 15px "LXGW WenKai TC",serif;color:#fff;background:var(--navy);border:1.5px solid var(--gold);border-radius:8px;min-height:40px;min-width:44px;padding:4px 12px;cursor:pointer}
+.mb:hover{background:#34427a}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.dlg{position:absolute;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(1100px,calc(100% - 24px));min-height:var(--dh);background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:6px;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 4px rgba(226,180,86,.45),0 8px 24px rgba(10,10,30,.4);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,2vw,18px);align-items:start;padding:clamp(12px,2vw,18px) clamp(22px,3vw,34px) clamp(14px,2vw,20px) clamp(12px,2vw,18px)}
+.dlg.narr{grid-template-columns:minmax(0,1fr)}
+.dlg.narr .face{display:none}
+.cn{position:absolute;width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23e2b456' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 30V4H30'/%3E%3Cpath d='M9 9c8-3 13 3 8 8s-11 0-6-4M9 9c-3 8 3 13 8 8'/%3E%3Ccircle cx='22' cy='9' r='1.6' fill='%23e2b456'/%3E%3Ccircle cx='9' cy='22' r='1.6' fill='%23e2b456'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.tl{left:2px;top:2px}.tr{right:2px;top:2px;transform:scaleX(-1)}.bl{left:2px;bottom:2px;transform:scaleY(-1)}.br{right:2px;bottom:2px;transform:scale(-1,-1)}
+.face{width:clamp(64px,12vw,112px);aspect-ratio:1;border-radius:4px;background:var(--navy2) url(face.webp) center/cover;box-shadow:0 0 0 1.5px var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;overflow:hidden;font:700 clamp(28px,4.4vw,44px)/1 "LXGW WenKai TC",serif;color:#fff;transition:filter .3s}
+.face.tired{filter:saturate(.55) brightness(.92)}
+.face.npcf{background-image:none}
+.nm{display:block;font:700 clamp(14px,1.8vw,17px) "LXGW WenKai TC",serif;color:var(--gold2);letter-spacing:.08em;margin-bottom:4px;min-height:1.2em}
+.say{margin:0;font:clamp(17px,2.4vw,22px)/1.6 "LXGW WenKai TC",serif;letter-spacing:.04em;text-shadow:0 1px 0 #10142a;white-space:pre-wrap}
+.dlg.narr .say{color:#efe6d4}
+.more{position:absolute;right:16px;bottom:10px;width:0;height:0;border:7px solid transparent;border-top:9px solid var(--gold2);animation:bob 1.2s infinite;opacity:0}
+.dlg.wait .more{opacity:1}
+@keyframes bob{50%{transform:translateY(3px)}}
+.choices{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--dh) + 12px);width:min(820px,calc(100% - 24px));display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;cursor:default}
+.choices.on{display:grid}
+.choices.two{grid-template-columns:minmax(0,1fr);width:min(520px,calc(100% - 24px))}
+@media(max-width:600px){:root{--dh:clamp(104px,17vh,150px)}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.mb{min-height:36px;padding:3px 9px;font-size:14px}.ch{padding:6px 8px;min-height:44px}.ch small{font-size:12px}}
+@media(min-aspect-ratio:5/4) and (min-width:900px){.choices{left:auto;right:max(24px,calc((100% - 1100px)/2));transform:none;width:min(640px,54%);grid-template-columns:repeat(3,minmax(0,1fr))}.choices.two{width:min(460px,46%)}}
+.ch{text-align:left;color:#fff;background:rgba(30,40,74,.9);border:1.5px solid var(--gold);border-radius:8px;padding:8px 12px;min-height:48px;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;transition:background .15s,transform .15s}
+.choices.two .ch{grid-template-columns:minmax(0,1fr);text-align:center;padding:12px}
+.ch:hover:not(:disabled){background:#3a4a86;transform:translateY(-1px)}
+.ch:disabled{opacity:.45;cursor:not-allowed}
+.ch .g{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font:700 17px "LXGW WenKai TC",serif}
+.ch b{display:block;font:700 17px/1.25 "LXGW WenKai TC",serif}
+.ch small{display:block;font:13px/1.3 "Noto Sans TC",sans-serif;color:#cfd6ee}
+.title{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .45s}
+.title.on{opacity:1}
+.title div{background:rgba(20,14,18,.72);color:#fff;border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);width:100%;text-align:center;padding:18px 0;font:700 clamp(26px,5vw,44px) "LXGW WenKai TC",serif;letter-spacing:.2em}
+.title small{display:block;font-size:.42em;letter-spacing:.3em;color:var(--gold2);margin-top:4px}
+.toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--navy);color:#fff;border:1.5px solid var(--gold);border-radius:8px;padding:8px 16px;font:700 16px "LXGW WenKai TC",serif;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+.panel{position:fixed;inset:0;background:rgba(14,8,10,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10;cursor:default}
+.panel.on{display:flex}
+.sheet{background:var(--paper);color:var(--ink);border:3px double var(--gold);border-radius:12px;width:min(560px,100%);max-height:min(86vh,760px);overflow:auto;padding:18px 18px 20px;position:relative}
+.sheet h3{font:700 24px "LXGW WenKai TC",serif;color:#6b2f22;margin:0 0 12px}
+.sheet h4{font:700 18px "LXGW WenKai TC",serif;color:#6b2f22;margin:16px 0 8px}
+.x{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--soft)}
+.stat{display:grid;grid-template-columns:30px 3em minmax(0,1fr) 2.8em;align-items:center;gap:8px;margin:9px 0;font-size:15px}
+.glyph{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font:700 17px "LXGW WenKai TC",serif}
+.sbar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:99px}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.npc{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+.npc b{display:block;font:700 15px "LXGW WenKai TC",serif}.npc small{color:var(--soft);font-size:13px}
+.hearts{display:flex;gap:3px}.hearts i{width:12px;height:11px;background:var(--line);clip-path:path("M6 11 L0.9 5.7 A2.9 2.9 0 0 1 6 1.8 A2.9 2.9 0 0 1 11.1 5.7Z")}
+.hearts i.half{background:linear-gradient(90deg,#e46a86 50%,var(--line) 50%)}.hearts i.on{background:#e46a86}
+.badge .c{display:block;font:700 13px "LXGW WenKai TC",serif;color:var(--gold2);margin-top:2px}
+.job{margin:0 0 12px}.jc{background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:8px;padding:10px 14px}
+.jc .jl{display:block;font-size:12px;color:var(--gold2);letter-spacing:.1em}.jc b{font:700 22px "LXGW WenKai TC",serif}.jc small{display:block;color:#cfd6ee;font-size:13px}
+.jlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.jlist span{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;font:700 14px "LXGW WenKai TC",serif;color:var(--soft)}
+.jlist span.ok{border-color:var(--gold);color:var(--ink)}.jlist em{display:block;font:12px "Noto Sans TC",sans-serif;font-style:normal;color:var(--soft)}
+.brank{margin-top:8px;background:#fff4f6;border:1.5px solid #e4a8b8;border-radius:8px;padding:7px 10px;font-size:13px;color:#7a2b42}
+.brank b{font:700 15px "LXGW WenKai TC",serif;color:#b03a5a}
+.girl.cut img,.npc3 img{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.npc3{opacity:0;transition:opacity .5s;pointer-events:none}.npc3.on{opacity:1}
+.npc3 img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.et{display:inline-block;font:700 11px "Noto Sans TC",sans-serif;font-style:normal;color:#fff;border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px}
+.et.good{background:#c8432f}.et.nor{background:#8a7a68}.et.hid{background:#6a4aa0}.et.bad{background:#4a4a4a}
+.endcard .tag.bad{color:#4a4a4a;border-color:#4a4a4a}.endcard .tag.hid{color:#6a4aa0;border-color:#6a4aa0}.endcard .tag.nor{color:#8a7a68;border-color:#8a7a68}
+.love{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:12px;background:#fff;border:1.5px solid var(--line);border-radius:12px;margin:8px 0}
+.love.lover{border-color:#e46a86;background:#fff5f7}
+.lg{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 28px "LXGW WenKai TC",serif}
+.love b{font:700 18px "LXGW WenKai TC",serif}.love small{display:block;color:var(--soft);font-size:13px}
+.love .hearts{margin:4px 0}.love .hint{color:#a0566a}
+.stg{display:inline-block;font:700 12px "LXGW WenKai TC",serif;color:#fff;background:#e46a86;border-radius:99px;padding:1px 8px;vertical-align:2px}
+.love:not(.lover) .stg{background:#c9a24a}
+.items{display:grid;gap:8px}
+.item{text-align:left;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:48px;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center}
+.item:hover:not(:disabled){border-color:var(--gold)}
+.item:disabled{cursor:default}
+.item .sw,.item .g{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;font:700 18px "LXGW WenKai TC",serif}
+.item .sw{border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.item b{display:block;font:700 16px "LXGW WenKai TC",serif}.item small{color:var(--soft);font:13px "Noto Sans TC",sans-serif}
+.item em{font-style:normal;font-weight:700;font-size:14px;color:#b8892f;white-space:nowrap}
+.item em.own{color:var(--soft)}.item em.on{color:var(--cin)}
+.item.poor{opacity:.5}
+.log{list-style:none;margin:0;padding:0;font-size:15px}
+.log li{padding:8px 0;border-bottom:1px solid var(--line)}
+.log li:first-child{font-weight:700}
+.ends{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font:14px "LXGW WenKai TC",serif}
+.ends li{background:#fff;border-radius:8px;padding:6px 8px;color:var(--soft)}
+.ends li.got{color:var(--ink);font-weight:700;background:#f6e7c4}
+.field{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.field input{font:16px "LXGW WenKai TC",serif;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);width:10em}
+.btn{font:700 17px "LXGW WenKai TC",serif;background:var(--cin);color:#fff6e6;border:0;border-radius:10px;padding:9px 18px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--soft);border:1.5px solid var(--line)}
+.endcard{text-align:center}
+.endcard .tag{display:inline-block;color:var(--cin);border:2px solid var(--cin);border-radius:6px;padding:2px 12px;font:700 15px "LXGW WenKai TC",serif}
+.endcard h3{font-size:30px;margin:14px 0 8px}
+.endcard p{color:var(--soft);margin:0 0 14px}
+.endstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.endstats div{background:#fff;border-radius:10px;padding:8px;font-size:14px}
+.endstats b{display:block;font:700 20px "LXGW WenKai TC",serif}
+.muted{color:var(--soft);font-size:14px;margin:4px 0 0}
+.world .breath{transform-origin:50% 100%;animation:breath 4s ease-in-out infinite}
+@keyframes breath{50%{transform:scaleY(1.01)}}
+.world .smoke{stroke-dasharray:5 9;animation:smoke 3s linear infinite}
+@keyframes smoke{to{stroke-dashoffset:-28}}
+.world .breath.hop{animation:hop .45s ease-out}
+@keyframes hop{40%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="world" id="world" role="img" aria-label="遊戲場景"><div class="bgs" id="bgs"><img class="bgi on day" id="bgA" alt="" src="bg_room.webp"><img class="bgi" id="bgB" alt=""></div><div class="cam" id="cam"></div></div>
+  <div class="hud">
+    <div class="badge"><span class="t">青春育成計畫</span><span class="d" id="date">十六歲・正月</span><span class="c" id="clsl">閨閣千金</span><span class="bar"><i id="term"></i></span></div>
+    <div class="right">
+      <div class="badge money" id="money">500 文</div>
+      <nav class="menu" aria-label="選單">
+        <button class="mb" data-p="pStat">能力</button><button class="mb" data-p="pLove">戀愛</button><button class="mb" data-p="pShop">商店</button><button class="mb" data-p="pLog">日記</button><button class="mb" data-p="pEnd">結局</button><button class="mb" data-p="pSet">設定</button>
+      </nav>
+    </div>
+  </div>
+  <div class="title" id="title"><div id="titletxt"></div></div>
+  <div class="choices" id="choices"></div>
+  <div class="dlg" id="dlg" role="button" tabindex="0" aria-label="點擊繼續"><span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span><div class="face" id="face" aria-hidden="true"></div><div><span class="nm" id="who">小安</span><p class="say" id="say" aria-live="polite"></p></div><span class="more"></span></div>
+  <div class="toast" id="toast"></div>
+</div>
+<div class="panel" id="pStat"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>女兒的能力</h3><div class="job" id="job"></div><div id="stats"></div><p class="muted" id="warn"></p><h4>人物</h4><div id="npcs"></div></div></div>
+<div class="panel" id="pLove"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>戀愛</h3><p class="muted">好感到「好感」階段就能約會；好感滿了，對方會鼓起勇氣告白。成為戀人後還和別人約會，他會吃醋。</p><div id="loves"></div></div></div>
+<div class="panel" id="pShop"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>商店</h3><p class="muted">家中銀錢：<b id="money2">500 文</b></p><h4>襦裙</h4><div class="items" id="outfits"></div><h4>用品</h4><div class="items" id="items"></div></div></div>
+<div class="panel" id="pLog"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>成長日記</h3><ul class="log" id="log"></ul></div></div>
+<div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 44</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
+<div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
+<div class="panel" id="pFin"><div class="sheet endcard" id="endcard"></div></div>
+<script>
+{
+const MONTHS=["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","冬月","臘月"];
+const STATS=[["智","學識","#3a6ea5","學"],["體","武藝","#3f8f6e","武"],["藝","才藝","#8a5aa8","藝"],["緣","人緣","#d8708a","緣"],["壓","疲勞","#c8432f","疲"]];
+const SN={智:"學識",體:"武藝",藝:"才藝",緣:"人緣",壓:"疲勞"};
+const ACTS=[
+ {id:"school",v:"去書院上課",n:"上書院",g:"書",c:"#3a6ea5",cost:50,d:"學識↑↑ 疲勞↑",gain:{智:[7,10],壓:8},npc:"墨"},
+ {id:"self",v:"在家讀書",n:"在家讀書",g:"讀",c:"#2d5683",d:"學識↑ 疲勞↑",gain:{智:[4,6],壓:6}},
+ {id:"martial",v:"到武館習武",n:"武館習武",g:"武",c:"#3f8f6e",cost:80,d:"武藝↑↑ 疲勞↑",gain:{體:[8,11],壓:9},npc:"青"},
+ {id:"music",v:"跟先生學琴棋書畫",n:"學琴棋書畫",g:"琴",c:"#8a5aa8",cost:100,d:"才藝↑↑",gain:{藝:[8,11],壓:4}},
+ {id:"embroid",v:"跟著繡娘學女紅",n:"學女紅刺繡",g:"繡",c:"#b0568a",d:"才藝↑ 人緣↑ 小賺",gain:{藝:[4,6],緣:[2,4],壓:5},earn:[60,100],npc:"蓮"},
+ {id:"market",v:"到市集幫忙",n:"市集幫忙",g:"市",c:"#b8892f",d:"賺錢 人緣↑ 疲勞↑",gain:{緣:[3,5],體:[0,2],壓:10},earn:[220,320],npc:"蘇"},
+ {id:"clinic",v:"到醫館幫忙",n:"醫館幫忙",g:"醫",c:"#4d8a7a",d:"學識↑ 人緣↑ 小賺",gain:{智:[3,5],緣:[3,5],壓:9},earn:[60,120],npc:"顧"},
+ {id:"outing",v:"出城踏青",n:"踏青遊玩",g:"遊",c:"#d8708a",cost:50,d:"人緣↑↑ 疲勞↓",gain:{緣:[6,9],壓:-10},npc:"蓮"},
+ {id:"busk",v:"到廟口街頭賣藝",n:"街頭賣藝",g:"演",c:"#c0702a",d:"才藝或武藝越高 賺越多 疲勞↑",gain:{藝:[1,3],體:[1,2],壓:7}},
+ {id:"dance",v:"到舞坊學劍舞",n:"舞坊學舞",g:"舞",c:"#4f86b0",cost:80,d:"才藝↑ 武藝↑ 疲勞↑",gain:{藝:[5,7],體:[3,5],壓:8},npc:"霜"},
+ {id:"brothel",v:"到醉月樓獻藝",n:"醉月樓",g:"樓",c:"#b03a5a",d:"高收入 才藝↑ 人緣↑ 疲勞↑↑",gain:{藝:[4,7],緣:[4,7],壓:13},npc:"花"},
+ {id:"date",v:"去赴約",n:"約會",g:"戀",c:"#e46a86",cost:50,d:"和意中人相處 疲勞↓",gain:{壓:-6}},
+ {id:"rest",v:"在家歇息",n:"在家歇息",g:"憩",c:"#7a6455",d:"疲勞↓↓",gain:{壓:-25}}
+];
+const SAY={school:["先生今天講了《論語》。","我把〈蘭亭集序〉背起來了！"],self:["把書讀完一遍了。","燈下讀書，眼睛有點酸。"],martial:["今天練了一套劍法！","紮馬步紮到腿都軟了…"],music:["學會一首新的琴曲了。","畫了一幅自己滿意的山水。"],embroid:["繡好一對鴛鴦了！","手指被針扎了一下…"],market:["幫忙賣糖葫蘆，一下就賣光了！","掌櫃說我算盤打得好。"],clinic:["幫大夫抓藥，認識了好多藥材。","今天幫忙照顧一個中暑的老伯。"],outing:["去郊外放紙鳶，好開心！","和大家去河邊踏青了。"],busk:["我在廟口撫了一曲，大家都拍手了！","耍了一套劍法，銅板叮叮噹噹掉進碗裡～"],dance:["今天學會了一段劍舞！","水袖甩得手都痠了……"],brothel:["今晚撫了一曲〈霓裳羽衣〉，滿堂賓客都拍手叫好！","樓裡燈火通明，花娘說我今天表現得很好，多給了賞錢。"],rest:["睡到日上三竿～","在院子裡曬太陽，好舒服。"]};
+const BRANK=[
+ {n:"端茶侍女",earn:[180,260]},
+ {n:"撫琴清倌",earn:[280,380]},
+ {n:"紅牌藝伎",earn:[420,560]},
+ {n:"傾城花魁",earn:[600,820]}
+];
+const NPCS=[
+ {id:"墨",n:"沈墨",role:"書院的書生",c:"#3a6ea5",lines:[["書院裡有個總坐在窗邊的書生，叫沈墨。","沈公子借了我一本詩集。"],["沈公子誇我的文章寫得好。","和沈公子對對子，他每次都讓我。"],["沈公子說，等他考取功名……（臉紅）","沈公子送了我一支親手做的毛筆。"]]},
+ {id:"青",n:"陸青",role:"武館的霸氣刀客",c:"#3f8f6e",lines:[["武館來了個愛笑的師兄，叫陸青。","陸師兄教我怎麼紮馬步。"],["陸師兄說我出劍越來越快了！","和陸師兄比試，差一點就贏了。"],["陸師兄說，想帶我去看看江湖……","陸師兄把他的劍穗送給我了。"]]},
+ {id:"蕭",n:"蕭景",role:"微服出遊的世子",c:"#b8892f",lines:[]},
+ {id:"顧",n:"顧言",role:"醫館的少年大夫",c:"#4d8a7a",lines:[]},
+ {id:"霜",n:"柳飛霜",role:"雲遊四方的舞姬",c:"#4f86b0",lines:[]},
+ {id:"蘇",n:"蘇媚",role:"渡口茶寮的老闆娘",c:"#3a2a30",lines:[]},
+ {id:"芷",n:"白芷",role:"藥谷出身的採藥師姐",c:"#4f8a5a",lines:[]},
+ {id:"凌",n:"凌寒",role:"武館裡的冷面劍客",c:"#2d3f6b",lines:[]},
+ {id:"鶯",n:"聞鶯",role:"雲遊四方的琵琶樂師",c:"#a8323a",lines:[]},
+ {id:"玄",n:"玄清子",role:"神出鬼沒的雲遊道長",c:"#6a7aa0",lines:[]},
+ {id:"花",n:"花娘",role:"醉月樓的當家掌櫃",c:"#b03a5a",lines:[]},
+ {id:"舅",n:"自稱表舅的男子",role:"",c:"#7a6a58",lines:[],hide:1},
+ {id:"蓮",n:"阿蓮",role:"隔壁的閨中密友",c:"#d8708a",lines:[["隔壁的阿蓮來找我玩。","阿蓮教我繡了一朵小花。"],["阿蓮說我是她最好的朋友。","和阿蓮交換了手帕。"],["阿蓮說以後要和我一起開繡坊！","我和阿蓮結拜成金蘭姐妹了。"]]}
+];
+const OUTFITS=[
+ {id:"red",n:"朱紅襦裙",img:"girl.webp",sw:"#c8432f",price:0,b:{緣:1},d:"人緣類 +1"},
+ {id:"blue",n:"天青襦裙",img:"girl_blue.webp",sw:"#4a86c0",price:600,b:{智:2},d:"學識類 +2"},
+ {id:"green",n:"碧綠襦裙",img:"girl_green.webp",sw:"#3fa070",price:600,b:{體:2},d:"武藝類 +2"},
+ {id:"purple",n:"藕紫襦裙",img:"girl_purple.webp",sw:"#9a6ac8",price:600,b:{藝:2},d:"才藝類 +2"}
+];
+const ITEMS=[
+ {id:"brush",n:"文房四寶",g:"筆",c:"#3a6ea5",price:350,b:{智:2},d:"讀書時學識 +2"},
+ {id:"sword",n:"青鋼木劍",g:"劍",c:"#3f8f6e",price:350,b:{體:2},d:"習武時武藝 +2"},
+ {id:"qin",n:"桐木古琴",g:"琴",c:"#8a5aa8",price:450,b:{藝:2},d:"才藝增加時 +2"},
+ {id:"jade",n:"羊脂玉佩",g:"玉",c:"#d8708a",price:400,b:{緣:2},d:"人緣增加時 +2"},
+ {id:"fan",n:"描金團扇",g:"扇",c:"#b03a5a",price:420,b:{緣:1},d:"人緣 +1，醉月樓賞銀 +15%"},
+ {id:"tea",n:"安神香茶",g:"茶",c:"#7a6455",price:250,b:{},d:"每月疲勞自動 -3"}
+];
+const FEST={
+ 0:{t:"元宵燈會",d:"正月十五，街上花燈如晝。今晚要怎麼過？",o:[{n:"帶女兒去猜燈謎",d:"學識+4 人緣+4 花30文",f:s=>{s.智+=4;s.緣+=4;s.$-=30},say:"我猜中了三個燈謎！"},{n:"在家煮湯圓",d:"疲勞-15",f:s=>{s.壓-=15},say:"芝麻湯圓好好吃～"}]},
+ 4:{t:"端午龍舟",d:"五月初五，河邊鑼鼓喧天。",o:[{n:"去河邊看龍舟",d:"人緣+6 疲勞-8",f:s=>{s.緣+=6;s.壓-=8},say:"龍舟划得好快！"},{n:"包粽子送鄰居",d:"人緣+5 才藝+3",f:s=>{s.緣+=5;s.藝+=3},say:"街坊都說我的粽子包得漂亮。"}]},
+ 6:{t:"七夕乞巧",d:"七月初七，姑娘們都在月下乞巧。",o:[{n:"參加穿針乞巧",d:"才藝+8",f:s=>{s.藝+=8},say:"我第一個把線穿過七孔針！"},{n:"到月老廟走走",d:"人緣+4 疲勞-6 好感+5",f:s=>{s.緣+=4;s.壓-=6;const k=topNpc();s.aff[k]+=5},say:"廟裡人好多，還遇到了熟人。"}]},
+ 7:{t:"中秋賞月",d:"八月十五，月圓人團圓。",o:[{n:"賞月吟詩",d:"學識+4 才藝+4",f:s=>{s.智+=4;s.藝+=4},say:"我作了一首詠月的詩！"},{n:"闔家吃月餅",d:"疲勞-20",f:s=>{s.壓-=20},say:"和爹娘一起吃月餅，好幸福。"}]},
+ 8:{t:"重陽登高",d:"九月初九，正是登高望遠的時節。",o:[{n:"一家人去登山",d:"武藝+6 疲勞+4",f:s=>{s.體+=6;s.壓+=4},say:"爬到山頂，整座城都看得見！"},{n:"去探望外婆",d:"人緣+5 銀錢+100",f:s=>{s.緣+=5;s.$+=100},say:"外婆偷偷塞了零用錢給我。"}]},
+ 11:{t:"除夕守歲",d:"臘月三十，家家戶戶守歲。給了女兒 200 文壓歲錢。",o:[{n:"陪她守歲到天亮",d:"人緣+3 疲勞+5",f:s=>{s.$+=200;s.緣+=3;s.壓+=5},say:"新年快樂！謝謝爹娘的壓歲錢！"},{n:"早早歇息",d:"疲勞-10",f:s=>{s.$+=200;s.壓-=10},say:"謝謝爹娘的壓歲錢，晚安～"}]}
+};
+const EVENTS=[
+ ["下了一場大雪，女兒在院子裡堆雪人。",s=>{s.壓-=8}],
+ ["在路上撿到錢袋，交還失主後被街坊稱讚。",s=>{s.緣+=5}],
+ ["鄰家王大娘送來一籃桃子。",s=>{s.壓-=5}],
+ ["書院先生出了道難題，女兒想了一整晚……",s=>{s.壓+=8;s.智+=2}],
+ ["外婆捎來 200 文。",s=>{s.$+=200}],
+ ["畫的牡丹被路過的畫師稱讚。",s=>{s.藝+=6}],
+ ["染了風寒，休養了幾天。",s=>{s.體-=3;s.壓+=5}],
+ ["幫迷路的小孩找到了爹娘。",s=>{s.緣+=4}]
+];
+const ENDS=[
+ {id:"missed",t:"錯過的緣分",d:"心上人漸行漸遠，那段青澀的感情，最後只留在一封沒寄出的信裡。",ok:s=>!!s.lover&&s.aff[s.lover]<50},
+ {id:"ruined",t:"家道中落",d:"那一場騙局讓家裡元氣大傷，一家人只好搬到城外的小屋，從頭來過。",ok:s=>s.scam==="lost"&&s.$<100},
+ {id:"scholar",t:"狀元夫人",d:"沈墨高中狀元，第一件事就是回來提親。",ok:s=>s.lover==="墨"&&s.智>=100},
+ {id:"wander",t:"仗劍走天涯",d:"和陸青一起行俠仗義，成了江湖上傳頌的一對俠侶。",ok:s=>s.lover==="青"&&s.體>=100},
+ {id:"prince",t:"王府世子妃",d:"蕭景不顧旁人議論，以十里紅妝把她迎進王府。",ok:s=>s.lover==="蕭"&&s.緣>=100},
+ {id:"healer",t:"杏林伉儷",d:"和顧言一起經營醫館，夫唱婦隨，救了一城的百姓。",ok:s=>s.lover==="顧"&&s.智>=80},
+ {id:"constable",t:"衙門第一女捕快",d:"當年抓騙子的機靈勁兒被知縣記住了，她成了衙門裡第一位女捕快。",ok:s=>s.scam==="caught"&&s.體>=80},
+ {id:"darling",t:"人見人愛的萬人迷",d:"書生、俠客、樂師、道長……城裡數得出名號的人，都把她當成知己。",ok:s=>Object.keys(s.aff).filter(k=>s.aff[k]>=60).length>=4},
+ {id:"consort",t:"入宮為妃",d:"才貌雙全、名動京城，被選入宮中，成為一代賢妃。",ok:s=>s.智>=120&&s.體>=120&&s.藝>=120&&s.緣>=120},
+ {id:"official",t:"一品女官",d:"在女科中拔得頭籌，入朝為官，為百姓做了許多好事。",ok:s=>s.智>=200&&s.緣>=100},
+ {id:"courtesan_top",t:"絕代花魁",d:"一曲名動江南，王公貴族一擲千金只求見她一面；但她始終賣藝不賣身，成了傳奇般的傾城花魁。",ok:s=>!!s.bWin&&s.藝>=120&&s.緣>=100},
+ {id:"brothel_boss",t:"醉月樓東家",d:"憑著多年積攢的銀錢與人脈，她從花娘手中接下整座醉月樓，成了江南最有手腕的酒樓女東家。",ok:s=>(s.cnt.brothel||0)>=6&&s.$>=3500&&s.aff.花>=50},
+ {id:"talent",t:"天下第一才女",d:"詩畫雙絕，作品被文人爭相傳抄。",ok:s=>(s.智>=160&&s.藝>=150)||(s.cls==="talent"&&s.智>=120&&s.藝>=120)},
+ {id:"allround",t:"文武雙全的奇女子",d:"提筆能寫策論，提劍能退強敵，人人都說她是百年難得一見的奇女子。",ok:s=>s.智>=120&&s.體>=120},
+ {id:"qinjian",t:"琴劍雙絕",d:"一手撫琴、一手持劍，她的劍舞配琴音，成了江南一絕。",ok:s=>s.藝>=120&&s.體>=100},
+ {id:"virtue",t:"才德兼備的大家閨秀",d:"學識、才藝、人品樣樣出眾，是全城人家口中「別人家的女兒」。",ok:s=>s.智>=100&&s.藝>=100&&s.緣>=100},
+ {id:"sisters",t:"金蘭繡坊",d:"和阿蓮開了一間繡坊，繡品連宮裡都來訂。",ok:s=>s.aff.蓮>=70&&s.藝>=100},
+ {id:"dancer",t:"名動天下的舞姬",d:"隨柳飛霜走遍大江南北，一支飛霜劍舞名動天下。",ok:s=>s.aff.霜>=70&&s.藝>=100&&s.體>=60},
+ {id:"spy",t:"江湖第一情報娘子",d:"長大成人後，她接下了蘇媚的情報網。天下大小消息，都逃不過她手中那把黑檀摺扇。",ok:s=>s.aff.蘇>=70&&s.緣>=110&&(s.su||0)>=3},
+ {id:"herbal",t:"藥谷傳人",d:"隨白芷回到藥谷，認遍百草，成了遠近馳名的藥師。",ok:s=>s.aff.芷>=70&&s.智>=80},
+ {id:"twinblade",t:"江湖雙劍",d:"和凌寒並肩行走江湖，兩把劍成了人人敬畏的「江湖雙劍」。",ok:s=>s.aff.凌>=70&&s.體>=110},
+ {id:"pipa",t:"琵琶聖手",d:"抱著聞鶯留下的琵琶走遍天下，一曲〈春江花月夜〉傳唱大江南北。",ok:s=>s.aff.鶯>=70&&s.藝>=110},
+ {id:"doctor",t:"妙手女神醫",d:"跟著大夫學了一身醫術，開了醫館懸壺濟世。",ok:s=>((s.cnt.clinic||0)>=8||s.cls==="medic")&&s.智>=90},
+ {id:"brothel_bad",t:"紅塵飄零",d:"為了生計頻繁在樓裡獻藝，終究熬壞了身子，只能在燈紅酒綠裡日復一日地消磨青春。",ok:s=>(s.cnt.brothel||0)>=8&&s.sickN>=2},
+ {id:"sickly",t:"病弱的千金",d:"從小操勞過度，身子骨弱，只能在家靜養。",ok:s=>s.sickN>=3},
+ {id:"general",t:"巾幗女將軍",d:"武藝冠絕一方，披甲上陣守護邊關。",ok:s=>s.體>=200},
+ {id:"merchant",t:"富甲一方的女商人",d:"從市集小攤做起，最後成了城裡最大的商號東家。",ok:s=>s.$>=5000},
+ {id:"musician",t:"宮廷樂師",d:"一曲琴音驚四座，被請進宮中擔任樂師。",ok:s=>s.藝>=180},
+ {id:"pure_artist",t:"江南第一清倌",d:"雖身在風月樓閣，卻只論琴棋詩畫，文人雅士皆以能聽她一曲為榮。",ok:s=>(s.cnt.brothel||0)>=5&&s.智>=90&&s.藝>=110},
+ {id:"rogue",t:"劫富濟貧的俠盜",d:"白天是街坊口中的乖女兒，夜裡是讓貪官頭疼的神祕俠盜。",ok:s=>s.cls==="thief"&&s.體>=80&&s.緣>=80},
+ {id:"heroine",t:"江湖俠女",d:"獨自闖蕩江湖，路見不平拔刀相助。",ok:s=>s.體>=130||(s.cls==="hero"&&s.體>=100)},
+ {id:"overwork",t:"累倒的小掌櫃",d:"太早扛起家計，年紀輕輕就落下一身病，連算盤都快打不動了。",ok:s=>(s.cnt.market||0)>=12&&s.sickN>=1},
+ {id:"troupe",t:"走江湖的賣藝班主",d:"從廟口的小攤子做起，最後帶著一班藝人走遍大江南北。",ok:s=>(s.cnt.busk||0)>=8},
+ {id:"traveler",t:"遊遍山水的旅人",d:"背起行囊踏遍名山大川，寫下的遊記被人爭相傳抄。",ok:s=>(s.cnt.outing||0)>=8&&s.緣>=70},
+ {id:"teacher",t:"私塾女先生",d:"開了一間私塾，教街坊的孩子們讀書寫字。",ok:s=>s.智>=130},
+ {id:"embroider",t:"名滿京城的繡娘",d:"一手好女紅，城裡的嫁衣都排隊等她繡。",ok:s=>s.藝>=120},
+ {id:"lady",t:"名門閨秀",d:"知書達禮、人見人愛，上門提親的人踏破門檻。",ok:s=>s.緣>=150},
+ {id:"sweet",t:"青梅竹馬的新娘",d:"雖然沒有轟轟烈烈，但和心上人過著甜甜蜜蜜的小日子。",ok:s=>!!s.lover},
+ {id:"taoist",t:"飄然出塵的女冠",d:"拜玄清子為師，從此雲遊四海、修道問心。",ok:s=>(s.daoN||0)>=4&&s.智>=70},
+ {id:"spender",t:"愛漂亮的散財千金",d:"衣櫃裡的襦裙比書架上的書還多，荷包卻永遠是空的。",ok:s=>s.inv.length>=7&&s.$<100},
+ {id:"lazy",t:"貓一樣慵懶的千金",d:"最喜歡在院子裡曬太陽、睡午覺，日子悠悠哉哉。",ok:s=>(s.cnt.rest||0)>=12},
+ {id:"childish",t:"還沒長大的姑娘",d:"三年過去了，好像什麼都沒學成。不過爹娘說，慢慢來也沒關係。",ok:s=>s.智<50&&s.體<50&&s.藝<50&&s.緣<50},
+ {id:"neighbor",t:"溫柔的鄰家姑娘",d:"街坊都喜歡她，日子平凡又溫暖。",ok:s=>s.緣>=80},
+ {id:"free",t:"自在的山野人生",d:"沒有什麼遠大志向，但每天都過得開開心心。",ok:()=>true}
+];
+const ETAG={bad:["missed","ruined","sickly","overwork","childish","brothel_bad"],hidden:["consort","darling","constable","taoist","rogue","spy","sweet","brothel_boss"],normal:["free","neighbor","lazy","spender","troupe","traveler","embroider","teacher","lady","pure_artist"]};
+const etag=id=>ETAG.bad.includes(id)?["壞結局","bad"]:ETAG.hidden.includes(id)?["隱藏結局","hid"]:ETAG.normal.includes(id)?["普通結局","nor"]:["良緣結局","good"];
+const SPR={
+ hero:{img:"cls_hero.webp",full:460,ar:.4346},
+ thief:{img:"cls_thief.webp",full:409,ar:.493},
+ courtesan:{img:"cls_courtesan.webp",full:460,ar:0.6282},
+ 墨:{img:"npc_mo.webp",full:465,ar:.3639,face:"face_mo.webp"},
+ 青:{img:"npc_qing.webp",full:473,ar:.4829,face:"face_qing.webp"},
+ 蘇:{img:"npc_su.webp",full:470,ar:502/1100,face:"face_su.webp"},
+ 芷:{img:"npc_zhi.webp",full:455,ar:540/1100,face:"face_zhi.webp"},
+ 玄:{img:"npc_xuan.webp",full:480,ar:547/1100,face:"face_xuan.webp"},
+ 凌:{img:"npc_ling.webp",full:478,ar:552/1100,face:"face_ling.webp"},
+ 鶯:{img:"npc_ying.webp",full:468,ar:570/1100,face:"face_ying.webp"},
+ 花:{img:"npc_hua.webp",full:468,ar:0.6173,face:"face_hua.webp"}
+};
+const LIFT=55;
+const CLS=[
+ {id:"lady",n:"閨閣千金",d:"知書達禮的大家閨秀。",bd:"人緣、才藝 +1",b:{緣:1,藝:1},req:()=>true,reqd:"一開始就是",say:"我還是喜歡現在的自己。"},
+ {id:"hero",n:"英氣女俠",spr:"hero",face:"face_hero.webp",d:"一身俠氣，習武事半功倍。",bd:"武藝 +3",b:{體:3},req:s=>s.體>=50,reqd:"武藝 50",say:"從今天起，我要行俠仗義！"},
+ {id:"thief",n:"俏皮俠盜",spr:"thief",face:"face_thief.webp",d:"身手靈巧、人脈廣，市集幫忙多賺三成。",bd:"武藝、人緣 +1，市集收入 ×1.3",b:{體:1,緣:1},req:s=>s.體>=35&&s.緣>=35,reqd:"武藝 35、人緣 35",say:"嘿嘿，誰也抓不到我！"},
+ {id:"medic",n:"溫婉醫女",d:"懂醫理、心思細。",bd:"學識 +2",b:{智:2},req:s=>s.智>=45&&(s.cnt.clinic||0)>=3,reqd:"學識 45、醫館幫忙 3 次",say:"我想用醫術幫助更多人。"},
+ {id:"talent",n:"書香才女",d:"琴棋書畫樣樣精通。",bd:"才藝 +2、學識 +1",b:{藝:2,智:1},req:s=>s.藝>=50||s.智>=60,reqd:"才藝 50 或學識 60",say:"我要寫出最美的詩、畫出最美的畫。"},
+ {id:"courtesan",n:"絕代清倌",spr:"courtesan",face:"face_courtesan.webp",d:"賣藝不賣身，才情出眾，醉月樓賞銀大增。",bd:"才藝 +2、人緣 +2，醉月樓收入 ×1.4",b:{藝:2,緣:2},req:s=>s.藝>=55&&s.緣>=45&&(s.cnt.brothel||0)>=3,reqd:"才藝 55、人緣 45、醉月樓 3 次",say:"琴棋書畫皆是本事，我會守住自己的心。"}
+];
+const cls=()=>CLS.find(x=>x.id===s.cls)||CLS[0];
+function bRank(){const c=s.cnt.brothel||0;if(s.bWin||(c>=8&&s.藝>=110&&s.緣>=90))return 3;if(c>=5&&s.藝>=70&&s.緣>=50)return 2;if(c>=2&&s.藝>=35)return 1;return 0}
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const $=id=>document.getElementById(id);
+const TURNS=36,PROMPT="爹、娘，這個月的課業是……？";
+const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
+const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
+let s,turn,sick,log,festDone,hop=false,typer=0;
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
+function save(){try{localStorage.setItem("raise2",JSON.stringify({s,turn,sick,log,festDone,nm:$("nm").value}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem("raise2"));if(d&&d.s&&d.s.aff){({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花"])if(s.aff[k]==null)s.aff[k]=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;$("nm").value=d.nm||"小安";return true}}catch(e){}return false}
+function seen(){try{return JSON.parse(localStorage.getItem("raise2_ends"))||[]}catch(e){return[]}}
+function addSeen(id){const a=seen();if(!a.includes(id)){a.push(id);try{localStorage.setItem("raise2_ends",JSON.stringify(a))}catch(e){}}}
+function clamp(){for(const k of["智","體","藝","緣"])s[k]=Math.max(0,s[k]);s.壓=Math.max(0,Math.min(100,s.壓));s.$=Math.max(0,s.$);for(const k in s.aff)s.aff[k]=Math.max(0,Math.min(100,s.aff[k]))}
+function dateText(t){return["十六","十七","十八"][Math.min(2,Math.floor(t/12))]+"歲・"+MONTHS[t%12]}
+function topStat(){return ["智","體","藝","緣"].reduce((a,k)=>s[k]>s[a]?k:a,"智")}
+function topNpc(){return s.lover||["墨","青","蕭","顧"].reduce((a,k)=>s.aff[k]>s.aff[a]?k:a,"墨")}
+function nm(){return $("nm").value.trim()||"小安"}
+function bonus(k){let b=0;for(const it of ITEMS)if(s.inv.includes(it.id))b+=it.b[k]||0;const o=OUTFITS.find(x=>x.id===s.outfit);return b+(o.b[k]||0)+(cls().b[k]||0)}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isNight(){const t=document.documentElement.dataset.theme;return t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)}
+const RW=1000,RH=600,RD=900,GX=-150,GZ=-140,GH=440;
+function buildWorld(){
+ $("cam").innerHTML=""
+  +`<div class="f girl" style="width:${Math.round(GH*.631)}px;height:${GH}px;transform:translate(-50%,-50%) translate3d(${GX}px,${RH/2-GH/2}px,${GZ}px)"><div class="breath" id="gb"><img id="sprite" alt="" src="girl.webp"></div><div class="emote" id="emote"></div></div>`
+  +`<div class="f npc3" id="npc3"><img id="npcimg" alt=""></div>`
+  +`<div class="f shade" style="width:${RW*1.6}px;height:${RH*1.6}px;transform:translate(-50%,-50%) translate3d(0,0,${RD/2-60}px)"></div>`;
+ drawRoom();
+}
+function emote(st){
+ if(st>=70)return`<svg viewBox="0 0 60 50"><path d="M40 8 q8 13 0 18 q-8 -5 0 -18z" fill="#cfe9ff" stroke="#5f9ad0" stroke-width="1.5"/><path d="M52 24 q6 9 0 13 q-6 -4 0 -13z" fill="#cfe9ff" stroke="#5f9ad0" stroke-width="1.3"/><path d="M6 8v12M16 4v14M26 6v12" stroke="#6a62b0" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>`;
+ if(st>=40)return`<svg viewBox="0 0 60 50"><ellipse cx="34" cy="20" rx="22" ry="14" fill="#fff" stroke="#3a2228" stroke-width="1.6"/><circle cx="16" cy="40" r="4" fill="#fff" stroke="#3a2228" stroke-width="1.2"/><circle cx="26" cy="20" r="2.6" fill="#3a2228"/><circle cx="34" cy="20" r="2.6" fill="#3a2228"/><circle cx="42" cy="20" r="2.6" fill="#3a2228"/></svg>`;
+ if(st<15)return`<svg viewBox="0 0 60 50"><g fill="#f7c948" stroke="#c9902a" stroke-width=".8"><path d="M24 6 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M44 26 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2z"/></g></svg>`;
+ return"";
+}
+let lastNight=null,lastMotto=null;
+function drawRoom(){
+ if(!$("cam"))return;
+ const n=isNight(),mt=Math.floor(turn/12)%3;
+ if(lastNight!==n||lastMotto!==mt||!$("sprite")){lastNight=n;lastMotto=mt;buildWorld();return}
+ const c=cls(),sp=c.spr?SPR[c.spr]:null,img=sp?sp.img:OUTFITS.find(x=>x.id===s.outfit).img;
+ if(!$("sprite").src.endsWith(img))$("sprite").src=img;
+ place($("sprite").closest(".girl"),sp,GX,GZ);
+ $("emote").innerHTML=emote(s.壓);
+ const gb=$("gb");if(hop){gb.classList.remove("hop");void gb.offsetWidth;gb.classList.add("hop")}
+ $("world").classList.toggle("night",n);
+}
+const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:"bg_tea.webp",brothel:"bg_brothel.webp"};let curBg="room";
+function setBg(k){if(!BG[k]||k===curBg)return;curBg=k;const a=$("bgA"),b=$("bgB"),on=a.classList.contains("on")?a:b,off=on===a?b:a;off.src=BG[k];off.classList.toggle("day",k==="room"||k==="market");off.classList.add("on");on.classList.remove("on")}
+function place(el,sp,x,z){let w,hh,y;if(sp&&sp.full){hh=sp.full;w=hh*sp.ar;y=RH/2-hh/2}else if(sp){hh=sp.vis;w=hh*sp.ar;y=RH/2-LIFT-hh/2}else{hh=GH;w=GH*.631;y=RH/2-GH/2}
+ el.style.width=w.toFixed(0)+"px";el.style.height=hh.toFixed(0)+"px";el.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y.toFixed(0)}px,${z}px)`;el.classList.toggle("cut",!!sp&&!sp.full)}
+function showNpc(id){const el=$("npc3"),sp=SPR[id];if(!el)return;if(!sp){hideNpc();return}$("npcimg").src=sp.img;place(el,sp,125,-120);el.classList.add("on");CAM.npc=true}
+function hideNpc(){const el=$("npc3");if(el)el.classList.remove("on");CAM.npc=false}
+const CAM={rx:-2,ry:0,tx:0,ty:0,px:0,py:0,dolly:0,npc:false,k:1,fx:0,fy:0,bk:1,bfx:0,tall:false};
+function frame(){const W=stage.clientWidth,H=stage.clientHeight,a=W/H;
+ CAM.tall=a<.8;if(CAM.tall){CAM.bk=Math.min(H/760,W/380);CAM.bfx=GX+10;CAM.fy=40}else{CAM.bk=Math.min(W/1000,H/640)*1.08;CAM.bfx=a>1.5?0:-60;CAM.fy=10}
+ if(!CAM.k||calm||!CAM.init){CAM.k=CAM.bk;CAM.fx=CAM.bfx;CAM.init=1}applyCam()}
+function applyCam(){const c=$("cam");if(!c)return;const bg=$("bgs");if(bg)bg.style.transform=`translate3d(${(-(CAM.ry+CAM.px*3)*5).toFixed(1)}px,${((CAM.rx+2-CAM.py*2)*4).toFixed(1)}px,0)`;if(calm){CAM.k=CAM.bk*(CAM.npc&&CAM.tall?.78:1);CAM.fx=CAM.npc&&CAM.tall?-15:CAM.bfx}const ry=CAM.ry+CAM.px*3,rx=CAM.rx-CAM.py*2;c.style.transform=`scale3d(${CAM.k},${CAM.k},${CAM.k}) translate3d(${-CAM.fx}px,${-CAM.fy}px,${CAM.dolly}px) rotateX(${rx}deg) rotateY(${ry}deg)`}
+let t0=performance.now();
+function tick(t){if(!calm){CAM.ry=Math.sin((t-t0)/4200)*1.6;CAM.rx=-2+Math.sin((t-t0)/5300)*.6;CAM.px+=(CAM.tx-CAM.px)*.05;CAM.py+=(CAM.ty-CAM.py)*.05;CAM.dolly*=.94;const tk=CAM.bk*(CAM.npc&&CAM.tall?.78:1),tf=CAM.npc&&CAM.tall?-15:CAM.bfx;CAM.k+=(tk-CAM.k)*.06;CAM.fx+=(tf-CAM.fx)*.06;applyCam()}requestAnimationFrame(tick)}
+addEventListener("pointermove",e=>{CAM.tx=e.clientX/innerWidth-.5;CAM.ty=e.clientY/innerHeight-.5});
+const ROM={墨:{likes:"智",hint:"欣賞有學識、能對詩的姑娘"},青:{likes:"體",hint:"喜歡會武藝、有活力的姑娘"},蕭:{likes:"緣",hint:"欣賞知書達禮、人緣好的姑娘"},顧:{likes:"智",hint:"喜歡細心、懂醫理的姑娘"}};
+const DATES={
+ 墨:[{p:"書院後的竹林",L:[["旁白","竹林小徑，沈墨捧著一卷書等在那裡。"],["墨","今日想與你談談詩。"]],q:"沈墨問：「你最喜歡哪一句詩？」",o:[{n:"「但願人長久，千里共嬋娟」",good:1,r:[["墨","（眼睛一亮）我也最愛這句。"]]},{n:"「我比較喜歡吃的……」",good:0,r:[["墨","（失笑）你倒是坦率。"]]}]},
+  {p:"城南書肆",L:[["旁白","兩人在書肆裡翻著新到的書。"],["墨","這本《花間集》，送你。"]],q:"要怎麼回應？",o:[{n:"「我也挑了一本要送你」",good:1,r:[["墨","……我會好好收著。"]]},{n:"「書好重，你幫我拿」",good:0,r:[["墨","好、好吧。"]]}]}],
+ 青:[{p:"城外河邊",L:[["旁白","河邊的大石上，陸青正在擦劍。"],["青","來得正好，陪我練兩招？"]],q:"要怎麼回答？",o:[{n:"「好啊，這次我不會手下留情」",good:1,r:[["青","哈哈！這才是我認識的你！"]]},{n:"「打打殺殺的好可怕……」",good:0,r:[["青","呃……那我們看看風景就好。"]]}]},
+  {p:"夜市",L:[["旁白","夜市燈火通明，陸青買了兩串糖葫蘆。"],["青","給你，最紅的那串。"]],q:"要怎麼回應？",o:[{n:"「謝謝！我們去看雜耍吧」",good:1,r:[["青","走！我帶你擠到最前面。"]]},{n:"「我不吃甜的」",good:0,r:[["青","啊……那我自己吃兩串好了。"]]}]}],
+ 蕭:[{p:"茶樓雅座",L:[["旁白","茶樓雅座裡，蕭景親手為她斟茶。"],["蕭","這是今年的明前龍井。"]],q:"要怎麼做？",o:[{n:"雙手接過，細細品茶",good:1,r:[["蕭","（微笑）你很懂茶道。"]]},{n:"一口喝光",good:0,r:[["蕭","……燙不燙？"]]}]},
+  {p:"王府花園",L:[["旁白","蕭景帶她到王府花園賞花。"],["蕭","你喜歡哪一種花？"]],q:"要怎麼回答？",o:[{n:"「路邊的小野花也很好看」",good:1,r:[["蕭","你和京城裡的千金都不一樣。"]]},{n:"「最貴的那一種！」",good:0,r:[["蕭","（苦笑）"]]}]}],
+ 顧:[{p:"後山採藥",L:[["旁白","兩人一起上山採藥。"],["顧","小心，這邊路滑。"]],q:"要怎麼做？",o:[{n:"牽住他伸過來的手",good:1,r:[["顧","（耳朵紅了）……走、走吧。"]]},{n:"「我自己可以！」結果滑了一跤",good:0,r:[["顧","有沒有摔傷？我看看。"]]}]},
+  {p:"打烊後的醫館",L:[["旁白","醫館打烊後，顧言還在燈下抄藥方。"],["顧","你怎麼還沒回去？"]],q:"要怎麼回答？",o:[{n:"「我陪你一起抄」",good:1,r:[["顧","……謝謝你。"]]},{n:"「我肚子餓了」",good:0,r:[["顧","那……我請你吃碗麵吧。"]]}]}]
+};
+const CONF={
+ 墨:[["旁白","月下，沈墨難得地有些侷促。"],["墨","我……心悅於你。等我高中，必來提親。你可願意等我？"]],
+ 青:[["旁白","陸青抓了抓頭，難得沒有笑。"],["青","我不會說好聽的話。我只想說，以後讓我保護你，好不好？"]],
+ 蕭:[["旁白","花燈下，蕭景收起了平日的從容。"],["蕭","我想要的不是門當戶對，而是你。你願意嗎？"]],
+ 顧:[["旁白","藥香裡，顧言把一個香囊放在她手心。"],["顧","我想和你一起，看這間醫館救更多的人。你……願意嗎？"]]
+};
+function stageOf(k){const v=s.aff[k];if(s.lover===k)return"戀人";if(v<=0)return"未相遇";if(v<30)return"相識";if(v<60)return"好感";if(v<80)return"心動";return"情投意合"}
+function pending(){if(s.lover)return null;const c=Object.keys(ROM).filter(k=>s.aff[k]>=80&&!s.conf[k]).sort((a,b)=>s.aff[b]-s.aff[a]);return c[0]||null}
+function confess(next){const id=pending(),p=NPCS.find(x=>x.id===id),n=nm();
+ play(CONF[id],()=>choose([{n:"答應他",d:"成為戀人"},{n:"婉拒",d:"好感會下降"}],true,k=>{s.conf[id]=1;
+  if(k===0){s.lover=id;s.aff[id]+=5;log.unshift(dateText(turn)+"｜"+n+"和"+p.n+"兩情相悅。");clamp();hud();save();play([["女兒","……我願意。",bounce],["旁白",n+"和"+p.n+"成了一對戀人。"]],next)}
+  else{s.aff[id]-=15;log.unshift(dateText(turn)+"｜"+n+"婉拒了"+p.n+"的心意。");clamp();hud();save();play([["女兒","對不起……我現在還不想談這些。"],["旁白",p.n+"愣了一下，勉強笑了笑。"]],next)}}))}
+function dateFlow(){const el=Object.keys(ROM).filter(k=>s.aff[k]>=30);
+ speaker("女兒");type("「要約誰呢……」");
+ choose(el.map(k=>{const p=NPCS.find(x=>x.id===k);return{n:p.n+"（"+stageOf(k)+"）",d:p.role}}),true,j=>{
+  const id=el[j],p=NPCS.find(x=>x.id===id),D=DATES[id][r(0,1)],n=nm(),when=dateText(turn);setBg(/竹林|花園|醫館/.test(D.p)?"court":/茶樓/.test(D.p)?"tea":"market");
+  s.$-=50;s.壓-=6;s.cnt.date=(s.cnt.date||0)+1;hud();
+  play([["旁白",when+"，"+n+"和"+p.n+"約在"+D.p+"。"],...D.L,["旁白",D.q]],()=>choose(D.o.map(o=>({n:o.n})),true,q=>{const o=D.o[q];let g=o.good?r(9,12):r(1,3);if(s[ROM[id].likes]>=80)g+=3;s.aff[id]+=g;
+   const L=[...o.r];
+   if(s.lover&&s.lover!==id){s.aff[s.lover]-=8;L.push(["旁白","（"+NPCS.find(x=>x.id===s.lover).n+"聽說了這件事，好像有點不高興……）"])}
+   L.push(["旁白","（"+p.n+"好感 +"+g+"、疲勞 -6）"]);clamp();log.unshift(when+"｜和"+p.n+"在"+D.p+"約會（好感 +"+g+"）");hud();save();
+   play(L,()=>{turn++;month()})}))})}
+function loves(){
+ $("loves").innerHTML=Object.keys(ROM).map(k=>{const p=NPCS.find(x=>x.id===k),v=s.aff[k],met=v>0,st=stageOf(k);
+  return`<div class="love${s.lover===k?" lover":""}"><span class="lg" style="background:${met?p.c:"#b8ab9a"}">${met?k:"？"}</span><div><b>${met?p.n:"？？？"}</b> <span class="stg">${st}</span><small>${met?p.role:"尚未相遇"}</small><span class="hearts" aria-label="好感 ${v}">${[20,40,60,80,100].map(t=>`<i class="${v>=t?"on":v>=t-10?"half":""}"></i>`).join("")}</span>${met?`<small class="hint">${ROM[k].hint}</small>`:""}</div></div>`}).join("");
+}
+const SCN={
+ 墨:[[[["旁白","書院窗邊，一個清瘦的書生正低頭寫字。"],["墨","在下沈墨。姑娘的字……很有骨氣。"],["女兒","（臉一紅）沈、沈公子過獎了。"]],[["墨","這本詩集借你，看完再還我便是。"],["女兒","謝謝沈公子！"]]],
+  [[["墨","你這篇文章，比書院裡多數人寫得都好。"],["女兒","真的嗎？那下次還要請沈公子指點。"]],[["墨","上聯：「風吹竹影」。"],["女兒","下聯……「月照梅香」！"],["墨","（輕笑）好對。"]]],
+  [[["墨","等我考取功名……我想到府上拜訪。"],["女兒","……（低頭不語，耳根都紅了）"]],[["墨","這支筆是我親手做的，送你。"],["女兒","我會好好珍惜的。"]]]],
+ 青:[[[["旁白","武館裡傳來爽朗的笑聲。"],["青","新來的師妹？我是陸青，有什麼不懂的儘管問我！"],["女兒","陸師兄好！"]],[["青","馬步要穩，腰別塌——對，就是這樣！"],["女兒","腿、腿好酸……"]]],
+  [[["青","喔？你出劍變快了嘛！"],["女兒","都是師兄教得好。"]],[["青","來比一場！……哇，差點就輸給你了。"],["女兒","下次一定贏你！"]]],
+  [[["青","等你成年，要不要跟我去看看江湖？"],["女兒","……我得先問問爹娘。"]],[["青","這劍穗跟了我好幾年，送給你。"],["女兒","陸師兄……"]]]],
+ 蕭:[[[["旁白","踏青途中，一位衣著華貴的公子走了過來。"],["蕭","在下蕭景，姑娘的紙鳶掉在我這兒了。"],["女兒","多、多謝公子。"]],[["蕭","又見面了，看來我們很有緣。"],["女兒","蕭公子也來踏青？"]]],
+  [[["蕭","其實……我是王府的世子，希望你別因此疏遠我。"],["女兒","不管你是誰，你都是蕭公子。"]],[["蕭","京城的牡丹開了，改日帶你去看。"],["女兒","一言為定。"]]],
+  [[["蕭","我想讓父王見見你。"],["女兒","（心跳得好快）……"]],[["蕭","這塊玉珮是母妃留給我的，我想交給你。"],["女兒","這太貴重了……"]]]],
+ 顧:[[[["旁白","醫館裡，一個少年大夫正在替病人包紮。"],["顧","我是顧言。你是新來幫忙的？藥櫃在那邊。"],["女兒","是！請多指教。"]],[["顧","這是當歸，這是黃耆……記住了嗎？"],["女兒","嗯！"]]],
+  [[["顧","你包紮的手法越來越熟練了。"],["女兒","都是顧大夫教得好。"]],[["顧","天冷了，這帖暖身湯給你。"],["女兒","謝謝……好暖。"]]],
+  [[["顧","以後……醫館裡想要有你在。"],["女兒","顧大夫……"]],[["顧","我做了一個香囊，裡面是安神的藥草。"],["女兒","我會天天帶著。"]]]],
+ 霜:[[[["旁白","舞坊裡，一位素衣女子正在練劍，衣袖翻飛如雲。"],["霜","小姑娘，看得這麼入神？我是柳飛霜，想學嗎？"],["女兒","想！請柳姐姐教我！"]],[["霜","腳步要輕，像踩在水面上。"],["女兒","像、像這樣嗎？"]]],
+  [[["霜","不錯嘛，劍和袖子總算不打架了。"],["女兒","柳姐姐教得好！"]],[["霜","我年輕時走過大漠和江南，下次說給你聽。"],["女兒","好想跟柳姐姐一樣到處看看。"]]],
+  [[["霜","我把壓箱底的『飛霜劍舞』傳給你吧。"],["女兒","柳姐姐……謝謝你！"]],[["霜","等你成年，要不要跟我一起去巡演？"],["女兒","真的可以嗎？我得先問爹娘！"]]]],
+ 蘇:[[[["旁白","市集街角，一位黑衣女子搖著摺扇，笑吟吟地看她打算盤。"],["蘇","小丫頭，算盤打得挺快嘛。我是蘇媚，在渡口開了間小茶寮。"],["女兒","蘇、蘇姐姐好……"]],[["蘇","跟人講價之前，先看他的眼睛，就知道他心不心虛。"],["女兒","原來還有這種學問！"]]],
+  [[["蘇","今天教你一招：笑著聽人說話，對方什麼都會告訴你。"],["女兒","蘇姐姐知道的事情好多。"]],[["蘇","（扇子一收）有人在跟著你，別回頭……好了，已經走了。"],["女兒","咦？剛剛發生什麼事了？"]]],
+  [[["蘇","這把扇子裡藏著七根飛針，以後就交給你保管。"],["女兒","這、這麼重要的東西……"]],[["蘇","江湖上的消息，十條有八條會先傳到我這兒。將來要不要來幫我？"],["女兒","我……我會好好考慮的！"]]]],
+ 芷:[[[["旁白","醫館後門，一位揹著藥簍的綠衣姑娘正把新採的藥草攤開曬。"],["芷","你就是師弟常說的那個小幫手？我是白芷，在藥谷長大的。"],["女兒","白芷姐姐好！這些都是藥草嗎？"]],[["芷","這株是薄荷，那株是紫蘇，聞聞看，味道不一樣吧？"],["女兒","真的耶！好神奇。"]]],
+  [[["芷","你認藥的眼力越來越好了，比師弟當年還快。"],["女兒","都是白芷姐姐教得好。"]],[["芷","下回上山，我帶你去看一片只在清晨開花的草藥田。"],["女兒","好想去！"]]],
+  [[["芷","這本藥谷的手抄本，我想留給你。"],["女兒","這麼珍貴的東西……我一定好好讀。"]],[["芷","等你長大，要不要跟我回藥谷看看？那裡的百草，比書上寫的還要多。"],["女兒","我想去！我得先問爹娘。"]]]],
+ 凌:[[[["旁白","武館角落，一個圍著白圍巾的少年獨自練劍，劍風凌厲。"],["凌","……看什麼？新來的？"],["女兒","你、你的劍好快！"],["凌","哼。練到你接得住我三招，再來說話。"]],[["凌","出劍太慢。再來。"],["女兒","可惡……再來就再來！"]]],
+  [[["凌","……剛才那一劍，還算有點樣子。"],["女兒","你是在稱讚我嗎？"],["凌","別多想。"]],[["旁白","比試結束，凌寒默默遞過來一壺水。"],["凌","下個月，再比一次。"]]],
+  [[["凌","我師父說，劍是用來守護的。我以前不懂。"],["女兒","那現在呢？"],["凌","……現在好像有點懂了。"]],[["凌","這條圍巾，是我娘留給我的。借你圍著，天冷。"],["女兒","凌寒……謝謝你。"]]]],
+ 鶯:[[[["旁白","廟口傳來一陣清脆的琵琶聲，一位紅衣女子正在樹下彈奏，圍觀的人都聽得入了迷。"],["鶯","小姑娘，你也喜歡琵琶？我是聞鶯，走到哪彈到哪。"],["女兒","聞鶯姐姐彈得好好聽！"]],[["鶯","手腕放鬆，指尖像珠子落在玉盤上。"],["女兒","嗯……叮、叮叮！"]]],
+  [[["鶯","你的耳朵很好，聽一遍就能哼出調子。"],["女兒","因為聞鶯姐姐彈得太好聽了！"]],[["鶯","這首〈春江花月夜〉，我在江南學的，教你吧。"],["女兒","好！"]]],
+  [[["鶯","我走過很多地方，難得遇到懂我曲子的人。"],["女兒","聞鶯姐姐……還會再回來嗎？"]],[["鶯","這把琵琶跟了我十年，以後就交給你了。"],["女兒","不行，這太貴重了……"],["鶯","（笑）傻孩子，好琴要給懂它的人。"]]]],
+ 花:[[[["旁白","醉月樓朱紅欄杆旁，一位手執團扇、氣韻雍容的婦人笑迎上來。"],["花","喲，這姑娘生得真是水靈！我是這兒的掌櫃花娘。我們醉月樓講究賣藝不賣身，來這兒撫琴沏茶，賞錢可少不了。"],["女兒","花、花娘好，請多關照。"]],[["花","待客之道，三分靠容貌，七分靠談吐。脊背挺直些，笑要笑進人心坎裡。"],["女兒","我記住了！"]]],
+  [[["花","聽說城南的王公子點名要聽你的曲子呢，你的名聲已經傳開囉。"],["女兒","都是花娘平時提點得好。"]],[["花","這壺桂花釀是我私藏的，累了就歇會兒，別把身子熬壞了。"],["女兒","謝謝花娘……"]]],
+  [[["花","我看人看了一輩子，像你這樣既有才情又守得住本心的姑娘，十幾年才出一個。"],["女兒","花娘過獎了。"]],[["花","我這把年紀也快管不動了，將來這醉月樓要是交到你手裡，我才放心哪。"],["女兒","咦？花娘您說笑了……"]]]],
+ 蓮:[[[["旁白","隔壁的姑娘從牆頭探出頭來。"],["蓮","我叫阿蓮，就住隔壁！一起玩好不好？"],["女兒","好呀！"]],[["蓮","你看，這朵花要這樣繡。"],["女兒","哇，阿蓮好厲害。"]]],
+  [[["蓮","你是我最好的朋友！"],["女兒","你也是我最好的朋友。"]],[["蓮","我們交換手帕吧！"],["女兒","好，我會一直帶在身上。"]]],
+  [[["蓮","以後我們一起開間繡坊好不好？"],["女兒","一言為定！"]],[["蓮","從今天起，我們就是金蘭姐妹了。"],["女兒","嗯！有福同享，有難同當。"]]]]
+};
+let Q=[],after=null,typing=false,full="",mode="idle";
+const stage=$("stage"),dlg=$("dlg");
+const ro=new ResizeObserver(frame);ro.observe(stage);
+function hud(){clamp();const done=turn>=TURNS;
+ $("date").textContent=done?"三年期滿":dateText(turn);$("clsl").textContent="職業："+cls().n;$("term").style.width=(turn/TURNS*100)+"%";
+ const m=s.$.toLocaleString()+" 文";$("money").textContent=m;$("money2").textContent=m;$("face").classList.toggle("tired",s.壓>=70&&!$("face").classList.contains("npcf"))}
+function panels(){
+ loves();
+ const c=cls(),bc=s.cnt.brothel||0;
+ $("job").innerHTML=`<div class="jc"><span class="jl">職業</span><b>${c.n}</b><small>${c.d}（${c.bd}）</small></div>${bc?`<div class="brank">醉月樓頭銜：<b>${BRANK[bRank()].n}</b>（已登台 ${bc} 次${s.bWin?"・花魁奪冠":""}）</div>`:""}<div class="jlist">${CLS.filter(x=>x.id!==c.id).map(x=>`<span class="${x.req(s)?"ok":""}">${x.n}<em>${x.req(s)?"可轉職":"需"+x.reqd}</em></span>`).join("")}</div><p class="muted">每半年（正月、七月）有一次轉職機會。</p>`;
+ $("stats").innerHTML=STATS.map(([k,n,c,g])=>{const v=s[k],w=k==="壓"?v:Math.min(100,v/2.4);return`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${w}%;background:${c}"></i></span><span class="num">${v}</span></div>`}).join("");
+ $("warn").textContent=s.壓>=70?"女兒很累了，記得讓她歇息。疲勞到 100 會病倒一個月。":"疲勞到 100 會病倒一個月。";
+ $("npcs").innerHTML=NPCS.filter(p=>!p.hide).map(p=>{const v=s.aff[p.id],met=v>0;return`<div class="npc"><span class="glyph" style="background:${met?p.c:"#b8ab9a"}">${p.id}</span><span><b>${met?p.n:"？？？"}</b><small>${met?p.role:"尚未相遇"}</small></span><span class="hearts" aria-label="好感 ${v}">${[20,40,60,80,100].map(t=>`<i class="${v>=t?"on":v>=t-10?"half":""}"></i>`).join("")}</span></div>`}).join("");
+ $("outfits").innerHTML=OUTFITS.map(o=>{const own=s.inv.includes(o.id),on=s.outfit===o.id,poor=!own&&s.$<o.price;return`<button class="item${poor?" poor":""}" data-o="${o.id}" ${on||poor?"disabled":""}><span class="sw" style="background:${o.sw}"></span><span><b>${o.n}</b><small>${o.d}</small></span><em class="${on?"on":own?"own":""}">${on?"穿著中":own?"換上":o.price+" 文"}</em></button>`}).join("");
+ $("items").innerHTML=ITEMS.map(it=>{const own=s.inv.includes(it.id),poor=!own&&s.$<it.price;return`<button class="item${poor?" poor":""}" data-i="${it.id}" ${own||poor?"disabled":""}><span class="g" style="background:${it.c}">${it.g}</span><span><b>${it.n}</b><small>${it.d}</small></span><em class="${own?"own":""}">${own?"已擁有":it.price+" 文"}</em></button>`}).join("");
+ const ul=$("log");ul.innerHTML="";(log.length?log.slice(0,60):["還沒有紀錄。"]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
+ const sn=seen();
+ const ord={good:0,nor:1,hid:2,bad:3},cnt={};ENDS.forEach(e=>{const t=etag(e.id)[1];cnt[t]=cnt[t]||[0,0];cnt[t][1]++;if(sn.includes(e.id))cnt[t][0]++});$("endn").textContent=sn.length+" / "+ENDS.length+"（良緣 "+cnt.good.join("/")+"、普通 "+cnt.nor.join("/")+"、隱藏 "+cnt.hid.join("/")+"、壞 "+cnt.bad.join("/")+"）";
+ $("ends").innerHTML=[...ENDS].sort((x,y)=>ord[etag(x.id)[1]]-ord[etag(y.id)[1]]).map(e=>{const g=sn.includes(e.id),[tl,tc]=etag(e.id);return`<li class="${g?"got":""}"><i class="et ${tc}">${tl.slice(0,2)}</i>${g?esc(e.t):"？？？"}</li>`}).join("");
+}
+function speaker(w){const f=$("face");f.className="face";f.textContent="";f.style.background="";dlg.classList.toggle("narr",w==="旁白");
+ if(w==="女兒"){$("who").textContent=nm();if(s.壓>=70)f.classList.add("tired");if(cls().face)f.style.backgroundImage=`url(${cls().face})`}
+ else if(w==="旁白"){$("who").textContent=""}
+ else{const p=NPCS.find(x=>x.id===w);$("who").textContent=p.n;if(SPR[w]){f.style.backgroundImage=`url(${SPR[w].face})`;showNpc(w)}else{f.classList.add("npcf");f.style.background=p.c;f.innerHTML="<span>"+p.id+"</span>"}}}
+function type(t){full=t;const el=$("say");clearInterval(typer);dlg.classList.remove("wait");if(calm){el.textContent=t;typing=false;dlg.classList.add("wait");return}
+ typing=true;let i=0;el.textContent="";typer=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(typer);typing=false;dlg.classList.add("wait")}},32)}
+function play(lines,then){Q=lines.slice();after=then||null;mode="talk";next()}
+function next(){
+ if(typing){clearInterval(typer);$("say").textContent=full;typing=false;dlg.classList.add("wait");return}
+ if(mode!=="talk")return;
+ if(!Q.length){mode="idle";const f=after;after=null;f&&f();return}
+ const [w,t,fx]=Q.shift();speaker(w);if(fx)fx();type(w==="旁白"?t:"「"+t+"」")}
+function bounce(){hop=true;drawRoom();hop=false}
+function choose(opts,two,cb){const c=$("choices");c.className="choices on"+(two?" two":"");mode="choose";
+ c.innerHTML=opts.map((o,i)=>`<button class="ch" data-k="${i}" ${o.off?"disabled":""}>${o.g?`<span class="g" style="background:${o.c}">${o.g}</span>`:""}<span><b>${esc(o.n)}</b>${o.d?`<small>${esc(o.d)}</small>`:""}</span></button>`).join("");
+ c.onclick=e=>{const b=e.target.closest(".ch");if(!b||b.disabled)return;e.stopPropagation();c.className="choices";c.innerHTML="";mode="idle";cb(+b.dataset.k)}}
+function titleCard(t,sub,cb){const el=$("title");$("titletxt").innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:"");el.classList.add("on");mode="busy";setTimeout(()=>{el.classList.remove("on");setTimeout(()=>{mode="idle";cb()},calm?0:350)},calm?700:1300)}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
+function month(){hideNpc();setBg("room");hud();drawRoom();save();CAM.dolly=calm?0:90;
+ if(turn>=TURNS){finale();return}
+ const f=FEST[turn%12];
+ titleCard(dateText(turn),f&&festDone!==turn?f.t:"第 "+(turn+1)+" / "+TURNS+" 個月",()=>{const go=()=>{if(f&&festDone!==turn)fest();else prompt()};const go2=()=>{if(pending())confess(go);else go()};const go3=()=>{if(clsDue())clsScene(go2);else go2()};if(scamDue())scam(go3);else if(suDue())suScene(go3);else if(brothelCompDue())brothelComp(go3);else if(daoDue())daoScene(go3);else go3()})}
+function prompt(){
+ hideNpc();setBg("room");if(sick){sickMonth();return}
+ speaker("女兒");type("「"+PROMPT+"」");mode="choose";
+ const canDate=Object.keys(ROM).some(k=>s.aff[k]>=30);
+ choose(ACTS.map(a=>({n:a.n,d:a.id==="date"&&!canDate?"先和某人培養好感":a.d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)})),false,k=>act(ACTS[k].id))}
+function sickMonth(){const n=nm(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
+ play([["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]],()=>{turn++;month()})}
+function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].includes(id)?"market":"room");
+ if(id==="date"){dateFlow();return}
+ const n=nm(),when=dateText(turn),a=ACTS.find(x=>x.id===id),L=[["旁白",when+"，"+n+a.v+"。"]];
+ if(a.cost)s.$-=a.cost;
+ const got=[],bx=[];
+ const oldRank=id==="brothel"?bRank():0;
+ for(const k in a.gain){const g=a.gain[k];let v=Array.isArray(g)?r(g[0],g[1]):g;if(k!=="壓"&&v>0)v+=bonus(k);s[k]+=v;if(k!=="壓"&&v>0)got.push(SN[k]+" +"+v);if(k==="壓")got.push("疲勞 "+(v>0?"+":"")+v)}
+ if(id==="busk"){let m=r(60,110)+Math.round(Math.min(220,Math.max(s.藝,s.體)*1.4));const ev=Math.random()<.45?r(0,3):-1;
+  if(ev===0){m=Math.round(m/2);bx.push(["旁白","表演到一半下起大雨，圍觀的人一哄而散。"])}
+  else if(ev===1){if(s.體>=60){s.緣+=2;bx.push(["旁白","幾個地痞說這是他們的地盤，"+n+"把竹竿一橫，他們就摸摸鼻子走了。"]);got.push("人緣 +2")}else{m=Math.max(0,m-30);bx.push(["旁白","幾個地痞說這是他們的地盤，"+n+"只好換到冷清的角落。"])}}
+  else if(ev===2){m+=80;bx.push(["旁白","一對白髮的老夫婦看得入迷，多賞了一串銅錢。"])}
+  else if(ev===3){s.緣+=3;bx.push(["旁白","一群孩子圍著拍手叫好，非要她再演一次。"]);got.push("人緣 +3")}
+  s.$+=m;got.push("賞錢 "+m+" 文")}
+ if(id==="brothel"){
+  const rk=BRANK[bRank()];let m=r(rk.earn[0],rk.earn[1]);
+  if(s.cls==="courtesan")m=Math.round(m*1.4);
+  if(s.inv.includes("fan"))m=Math.round(m*1.15);
+  const ev=Math.random()<.6?r(0,4):-1;
+  if(ev===0){m+=160;bx.push(["旁白","樓上雅座的富商聽得入迷，命人送來一錠碎銀作為打賞。"])}
+  else if(ev===1){if(s.智>=60){m+=120;s.智+=3;bx.push(["旁白","幾位江南才子邀她飛花令，"+n+"對答如流，贏得滿堂喝采。"]);got.push("學識 +3")}else{s.壓+=4;bx.push(["旁白","雅座的文人出了幾道冷僻詩題，"+n+"應付得有些吃力。"])}}
+  else if(ev===2){if(s.體>=50||s.緣>=60){s.緣+=4;bx.push(["旁白","一名醉客出言輕佻，"+n+"巧笑周旋、從容避開，反而贏得旁人稱讚。"]);got.push("人緣 +4")}else{s.壓+=10;bx.push(["旁白","遇到一名無理取鬧的醉客，幸好花娘及時解圍，但"+n+"還是嚇出一身冷汗。"]);got.push("疲勞 +10")}}
+  else if(ev===3){s.藝+=3;s.aff.花+=3;bx.push(["花","方才那段轉音甚妙，下回眼神再多留三分給台下，便更勾人了。"]);got.push("才藝 +3")}
+  else if(ev===4){
+   if(s.aff.蘇>=30){s.aff.蘇+=3;s.智+=2;bx.push(["蘇","（在屏風後輕搖摺扇）小丫頭，二樓靠窗那位客人的話，記在心裡就好。"]);got.push("學識 +2")}
+   else if(s.aff.蕭>=30){s.aff.蕭+=3;m+=100;bx.push(["蕭","（微服坐在雅座裡含笑鼓掌）這曲子，比京城樂坊彈得還動人。"]);got.push("蕭景好感 ↑")}
+   else{m+=90;s.緣+=2;bx.push(["旁白","鄰座的茶商聽罷一曲，連聲讚嘆，又多賞了些茶錢。"]);got.push("人緣 +2")}
+  }
+  if(s.lover){s.aff[s.lover]-=2;bx.push(["旁白","（"+NPCS.find(x=>x.id===s.lover).n+"聽說她常去醉月樓，眉頭微皺，似是有些擔憂……）"])}
+  s.$+=m;got.push(rk.n+"賞銀 "+m+" 文");
+ }
+ if(a.earn){let m=r(a.earn[0],a.earn[1]);if(s.cls==="thief"&&id==="market")m=Math.round(m*1.3);if(id==="market"&&s.aff.蘇>=40){s.緣+=2;got.push("察言觀色：人緣 +2")}if(id==="clinic"&&s.aff.芷>=40){s.智+=2;got.push("白芷教認藥：學識 +2")}if(id==="martial"&&s.aff.凌>=40){s.體+=2;got.push("和凌寒切磋：武藝 +2")}if(id==="music"&&s.aff.鶯>=40){s.藝+=2;got.push("聞鶯指點：才藝 +2")}s.$+=m;got.push("賺了 "+m+" 文")}
+ s.cnt[id]=(s.cnt[id]||0)+1;
+ if(id==="brothel"&&bRank()>oldRank){bx.push(["旁白","✨ 憑著出眾才情，"+n+"在醉月樓晉升為「"+BRANK[bRank()].n+"」！"])}
+ L.push(["女兒",SAY[id][r(0,1)],bounce],...bx);
+ let line=when+"｜"+a.n;
+ let npc=a.npc;if(id==="clinic"&&s.aff.顧>0&&(s.aff.芷===0||Math.random()<.45))npc="芷";if(id==="martial"&&s.aff.青>0&&(s.aff.凌===0||Math.random()<.45))npc="凌";if(id==="music")npc="鶯";if(id==="busk"&&s.藝>=40&&Math.random()<.35)npc="霜";if(id==="outing"&&s.緣>=40&&Math.random()<(s.aff.蕭>0?.5:.6))npc="蕭";
+ if(s.lover&&id!=="brothel")s.aff[s.lover]+=2;
+ if(npc){const p=NPCS.find(x=>x.id===npc),first=s.aff[p.id]===0;s.aff[p.id]+=r(5,8)+(s.緣>=80?2:0);
+  if(first||Math.random()<.45){const tier=first?0:s.aff[p.id]<30?0:s.aff[p.id]<60?1:2;const sc=SCN[p.id][tier][first?0:r(0,1)];L.push(...sc);got.push(p.n+"好感 ↑");line+="（遇見"+p.n+"）"}}
+ if(Math.random()<.2){const e=EVENTS[r(0,EVENTS.length-1)];e[1](s);L.push(["旁白",e[0]]);line+="。"+e[0]}
+ if(s.inv.includes("tea"))s.壓-=3;
+ L.push(["旁白","（"+got.join("、")+"）"]);
+ clamp();log.unshift(line+"。"+got.join("、"));
+ if(s.壓>=100){sick=true;L.push(["女兒","我……我好累……"],["旁白","⚠ "+n+"累過頭了，下個月會病倒。"]);log.unshift("⚠ "+n+"累過頭了！")}
+ hud();play(L,()=>{turn++;month()})}
+function brothelCompDue(){return turn>=20&&!s.bComp&&(s.cnt.brothel||0)>=4&&!FEST[turn%12]&&turn%6!==0}
+function brothelComp(next){const n=nm(),when=dateText(turn);setBg("brothel");s.bComp=1;
+ play([["旁白","江南三年一度的「花魁才藝大賽」即將在醉月樓舉行，滿城名流雅士齊聚一堂。"],["花","丫頭，這回只比琴棋詩舞，不問出身。以你如今的本事，要不要代表醉月樓登台露一手？"]],
+  ()=>choose([{n:"登台參加花魁大賽",d:"才藝、人緣越高越容易奪魁"},{n:"婉拒登台",d:"保持低調，疲勞 -5"}],true,k=>{
+   if(k===0){
+    if(s.藝>=95&&s.緣>=75){s.bWin=1;s.$+=800;s.藝+=8;s.緣+=10;s.aff.花+=10;log.unshift(when+"｜參加江南花魁大賽，一舉奪魁！（賞銀 800 文）");clamp();hud();save();
+     play([["旁白","紅燭高照，"+n+"一曲終了，滿座鴉雀無聲，隨即爆出雷鳴般的喝采！"],["花","（喜極而泣）贏了！從今日起，你就是名動江南的「傾城花魁」！"],["女兒","謝謝花娘，也謝謝爹娘一直支持我！",bounce],["旁白","（銀錢 +800、才藝 +8、人緣 +10、花娘好感 +10）"]],next)}
+    else{s.$+=250;s.藝+=4;s.緣+=4;s.壓+=8;log.unshift(when+"｜參加江南花魁大賽，雖未奪魁但頗受好評（賞銀 250 文）。");clamp();hud();save();
+     play([["旁白",n+"盡力獻藝，雖未能摘下桂冠，但清雅氣質仍讓不少客人留下深刻印象。"],["花","別灰心，你還年輕，這場歷練比什麼都寶貴。"],["旁白","（銀錢 +250、才藝 +4、人緣 +4、疲勞 +8）"]],next)}
+   }else{s.壓-=5;log.unshift(when+"｜婉拒了江南花魁大賽的登台邀請。");clamp();hud();save();
+    play([["女兒","我還是想安安靜靜地練藝就好。"],["花","也罷，人各有志，我不勉強你。"],["旁白","（疲勞 -5）"]],next)}}))}
+function daoDue(){return turn>=4&&!FEST[turn%12]&&turn%6!==0&&Math.random()<(s.daoN?0.14:0.3)}
+function daoScene(next){const n=nm(),first=s.aff.玄===0;setBg("market");
+ const L=first?[["旁白","市集口的老柳樹下，一位白衣道長倚樹而立，腰間的葫蘆輕輕晃著。"],["玄","小姑娘，貧道玄清子。相逢即是有緣，可要算上一卦？"]]:[["旁白","那位白衣道長又出現在街角，拂塵一甩，朝"+n+"微微一笑。"],["玄","又見面了。今日，可要再問一卦？"]];
+ play(L,()=>choose([{n:"請道長算一卦",d:"花 30 文"},{n:"謝過道長",d:"改日再說"}],true,k=>{
+  if(k===0){s.$-=Math.min(s.$,30);s.daoN=(s.daoN||0)+1;s.aff.玄+=10;s.壓-=5;const e=ENDS.find(x=>x.ok(s));
+   const say=e.id==="free"?"此女前路未定，一切尚在你們手中。":"依貧道看，照這樣走下去，她將來會是「"+e.t+"」。";
+   log.unshift(dateText(turn)+"｜請玄清子算了一卦："+(e.id==="free"?"前路未定":e.t)+"。");clamp();hud();save();
+   play([["旁白","道長捻著卦錢，閉目片刻。"],["玄",say],["玄","不過，命由心造，路還是要自己走。"],["旁白","（疲勞 -5）"]],next)}
+  else{s.aff.玄+=3;clamp();save();play([["玄","無妨，有緣自會再見。"]],next)}}))}
+function suDue(){const st=s.su||0;if(FEST[turn%12]||turn%6===0)return false;return(st===0&&s.aff.蘇>=35)||(st===1&&s.aff.蘇>=55)||(st===2&&s.aff.蘇>=75)}
+function suScene(next){const n=nm(),when=dateText(turn),st=s.su||0;setBg(st>=2?"court":st===1?"tea":"market");
+ const done=(L,txt)=>{s.su=st+1;log.unshift(when+"｜"+txt);clamp();hud();save();play(L,next)};
+ if(st===0){s.緣+=3;s.智+=2;
+  play([["旁白","細雨的傍晚，"+n+"替家裡把一匹剛染好的布送到渡口，卻被幾個喝得微醺的客商擋住了去路。"],["旁白","身後傳來一陣極輕的環佩聲。"],["蘇","幾位爺，外頭雨涼，再站下去，酒可要醒了。"],["旁白","她手中的黑檀摺扇輕輕一合，客商們的臉色頓時軟了下來，拱拱手便散了。"],["蘇","小丫頭，江湖可不光是打打殺殺。人心裡想什麼，都寫在臉上、眼裡，甚至一抬手的動作裡。"],["女兒","謝謝蘇姐姐！我……我記住了。",bounce]],()=>done([["旁白","（人緣 +3、學識 +2）"]],"在渡口被蘇媚解圍，學到了察言觀色的第一課。"))}
+ else if(st===1){
+  play([["旁白","黃昏的渡口茶寮裡點起了燈籠。蘇媚遞給"+n+"一碟蜜餞，倚著臨江的欄杆搖扇。"],["蘇","你看靠窗那位穿青衫的客人。茶涼了三回也沒動一口，眼睛卻總往渡口瞟。越是坐得端正的人，心裡越是裝著急事。"],["女兒","真的耶……他在等誰呢？"],["旁白","再回頭時，蘇媚正把一張折得極小的素紙收進袖口。扇骨間，似乎閃過一絲極淡的冷光。"]],
+   ()=>choose([{n:"假裝什麼都沒看見",d:"蘇媚好感 +5"},{n:"問她那是什麼",d:"學識 +3"}],true,k=>{if(k===0){s.aff.蘇+=5;done([["女兒","（低頭吃蜜餞，什麼也沒問）"],["蘇","（輕笑）懂事的孩子，大姐姐喜歡。"],["旁白","（蘇媚好感 +5）"]],"在茶寮看見蘇媚收起一張密信，假裝沒看見。")}
+    else{s.智+=3;s.aff.蘇+=2;done([["女兒","蘇姐姐，剛剛那張紙是什麼呀？"],["蘇","（用扇子輕敲她的額頭）小孩子問太多，會長不高喔。"],["旁白","（學識 +3）"]],"在茶寮看見蘇媚收起一張密信，忍不住問了一句。")}}))}
+ else{
+  play([["旁白","月夜，"+n+"替娘送一罐醃梅子到蘇媚的小院。正要敲門，卻聽見院裡有人低聲說話。"],["旁白","一名黑衣夜行客單膝跪地，蘇媚的摺扇在指尖飛轉，月光下，扇骨裡透出細如牛毛的針芒。"],["蘇","這封信，十日之內送到塞外。少一天，我這扇子可不長眼睛。"],["旁白","夜行客一閃便沒了蹤影。蘇媚轉過頭，正好對上門縫外"+n+"的眼睛。"],["蘇","……進來吧。都看見了？"],["蘇","大姐姐我啊，做的是消息買賣。江南一帶的風吹草動，最後都會傳到這間小院。"]],
+   ()=>choose([{n:"替她保守秘密",d:"蘇媚好感大增"},{n:"勸她別做危險的事",d:"蘇媚好感 +4"}],true,k=>{if(k===0){s.aff.蘇+=8;done([["女兒","我什麼都沒看見。蘇姐姐的秘密，我一輩子都不說。"],["蘇","（愣了一下，隨即笑出聲）……好丫頭。這把扇子的用法，以後我慢慢教你。"],["旁白","（蘇媚好感 +8）"]],"撞見蘇媚的真實身分，答應替她保守秘密。")}
+    else{s.aff.蘇+=4;done([["女兒","蘇姐姐，這樣很危險吧？我不想你出事。"],["蘇","傻丫頭，大姐姐不做虧本生意。倒是你，可別折了，不然以後誰陪我喝茶解悶？"],["旁白","（蘇媚好感 +4）"]],"撞見蘇媚的真實身分，擔心地勸了她。")}}))}
+}
+function scamDue(){return turn>=17&&turn<=30&&!s.scam&&!FEST[turn%12]&&turn%6!==0}
+function scam(next){const n=nm(),when=dateText(turn);
+ const intro=[["旁白","一個風塵僕僕的中年男子敲開了家門，臉上堆滿了笑。"],["舅","哎呀，這就是外甥女吧？都長這麼大了！我是你們家遠房的表舅啊。"],["舅","我在京城做茶葉生意，正缺本錢。只要先投五百文，年底保證翻三倍還給你們！"],["女兒","爹、娘……要相信他嗎？"]];
+ const clues=[];
+ if(s.智>=60)clues.push(["女兒","（小聲）他拿出來的契約……上面的官印字是歪的。"]);
+ if(s.aff.蘇>=30)clues.push(["旁白","窗外傳來三聲輕輕的扇子敲擊聲。"],["蘇","（壓低聲音）這人上個月才在鄰縣騙走一戶人家的積蓄，畫像還貼在衙門口呢。"]);
+ if(s.緣>=80)clues.push(["旁白","隔壁的王大娘探頭進來，悄悄說：「我從沒聽說你們家有這門親戚。」"]);
+ const pay=()=>{const lost=Math.min(s.$,500);s.$-=lost;s.壓+=10;s.scam="lost";log.unshift(when+"｜被自稱表舅的人騙走了 "+lost+" 文。");clamp();hud();save();
+  play([["舅","好好好！年底等我的好消息！"],["旁白","一個月、兩個月過去了，京城那邊音訊全無。那人再也沒有出現過。"],["女兒","爹、娘……我們好像被騙了。"],["旁白","（銀錢 -"+lost+"、疲勞 +10）"]],next)};
+ const refuse=()=>{s.緣+=3;s.scam="safe";log.unshift(when+"｜婉拒了自稱表舅的人。");clamp();hud();save();
+  play([["舅","哼，不識好歹！"],["旁白","那人罵罵咧咧地走了。後來聽說，他正是衙門通緝的騙子。"],["女兒","還好我們沒上當！"],["旁白","（人緣 +3）"]],next)};
+ const expose=()=>{const catchHim=s.aff.蘇>=30||s.體>=60;let L=[["女兒","表舅，您說的茶行在京城哪條街？掌櫃叫什麼名字？這契約上的官印，又是哪個衙門蓋的？"],["舅","這、這個嘛……"],["旁白","那人支支吾吾，見苗頭不對，拔腿就跑。"]];
+  if(catchHim){s.$+=300;s.緣+=10;s.scam="caught";L.push(s.aff.蘇>=30?["旁白","巷口一道黑影閃過，那人「哎喲」一聲撲倒在地，腿上插著一根細細的銀針。"]:["旁白",n+"一個箭步追上去，把他攔了下來。"],["旁白","衙役趕到，把騙子押回了衙門。知縣還發了賞銀。"],["女兒","爹、娘，我們抓到壞人了！",bounce],["旁白","（銀錢 +300、人緣 +10）"]);log.unshift(when+"｜識破騙子，協助官府抓人，得賞銀 300 文。")}
+  else{s.緣+=6;s.scam="safe";L.push(["女兒","哼，跑得真快。不過他再也不敢來了！",bounce],["旁白","（人緣 +6）"]);log.unshift(when+"｜識破了自稱表舅的騙子。")}
+  clamp();hud();save();play(L,next)};
+ play(intro,()=>{if(clues.length){play(clues,()=>choose([{n:"當面拆穿他",d:"問出破綻"},{n:"把錢交給他",d:"投五百文"},{n:"客氣地請他離開",d:"不冒險"}],true,k=>[expose,pay,refuse][k]()))}
+  else{play([["旁白","他說得頭頭是道，還拿出一張蓋著紅印的契約……"]],()=>choose([{n:"把錢交給他",d:"投五百文"},{n:"客氣地請他離開",d:"不冒險"}],true,k=>[pay,refuse][k]()))}});
+}
+function clsDue(){return turn>0&&turn%6===0&&s.clsAsk!==turn&&CLS.some(c=>c.id!==s.cls&&c.req(s))}
+function clsScene(next){const n=nm(),cur=cls(),el=CLS.filter(c=>c.id!==s.cls&&c.req(s));s.clsAsk=turn;
+ play([["旁白","半年過去了，"+n+"的本事漸漸有了模樣。"],["女兒","爹、娘，我想……換個方向試試看。"]],()=>choose([...el.map(c=>({n:"成為「"+c.n+"」",d:c.bd})),{n:"維持「"+cur.n+"」",d:cur.bd}],true,k=>{const c=k<el.length?el[k]:cur;
+  if(c.id!==s.cls){s.cls=c.id;log.unshift(dateText(turn)+"｜"+n+"轉職為「"+c.n+"」。");hud();save();bounce();play([["旁白",n+"成為了「"+c.n+"」！"],["女兒",c.say,bounce]],next)}else play([["女兒",c.say]],next)}))}
+function fest(){hideNpc();setBg({0:"court",6:"court",7:"court",4:"market",8:"market"}[turn%12]||"room");const f=FEST[turn%12],L=[["旁白",f.d]];
+ if(turn%12===6){const k=topNpc();if(s.aff[k]>=60){const p=NPCS.find(x=>x.id===k);L.push(["旁白",p.n+"託人送來一盞精緻的花燈。"],["女兒","這是……給我的？"])}}
+ L.push(["女兒",["爹、娘，我們怎麼過呢？","今天要做什麼呢？"][r(0,1)]]);
+ play(L,()=>choose(f.o.map(o=>({n:o.n,d:o.d})),true,k=>{const o=f.o[k];o.f(s);clamp();festDone=turn;log.unshift(dateText(turn)+"｜"+f.t+"："+o.n+"。");hud();save();
+  play([["女兒",o.say,bounce],["旁白","（"+o.d+"）"]],prompt)}))}
+function finale(){const n=nm(),e=ENDS.find(x=>x.ok(s));addSeen(e.id);
+ titleCard("十九歲","三年過去了",()=>play([["旁白","三年過去，"+n+"已經長成亭亭玉立的姑娘。"],["女兒","爹、娘，謝謝你們這些年的照顧。"],["旁白",e.d]],()=>{
+  const c=$("endcard");c.innerHTML=`<span class="tag">成長結局</span><h3></h3><p></p><div class="endstats">${STATS.slice(0,4).map(([k,nn])=>`<div>${nn}<b>${s[k]}</b></div>`).join("")}<div>疲勞<b>${s.壓}</b></div><div>銀錢<b>${s.$.toLocaleString()}</b></div></div><p class="muted">已收集結局 ${seen().length} / ${ENDS.length}</p><p style="margin-top:14px"><button class="btn" id="again">再養一次</button></p>`;
+  c.querySelector("h3").textContent=n+"成了「"+e.t+"」";{const[tl,tc]=etag(e.id);const tg=c.querySelector(".tag");tg.textContent="成長結局・"+tl;tg.classList.add(tc)}c.querySelector("p").textContent=e.d;$("pFin").classList.add("on");
+  $("again").onclick=()=>{$("pFin").classList.remove("on");fresh();save();month()}}))}
+stage.addEventListener("click",e=>{if(e.target.closest(".hud,.choices"))return;next()});
+dlg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();next()}});
+document.addEventListener("keydown",e=>{if(document.querySelector(".panel.on")){if(e.key==="Escape")document.querySelectorAll(".panel.on").forEach(p=>{if(p.id!=="pFin")p.classList.remove("on")});return}
+ if((e.key==="Enter"||e.key===" ")&&e.target===document.body){e.preventDefault();next()}});
+document.querySelectorAll(".mb").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();panels();$(b.dataset.p).classList.add("on");$(b.dataset.p).querySelector(".x").focus()}));
+document.querySelectorAll(".panel").forEach(p=>p.addEventListener("click",e=>{if(p.id!=="pFin"&&(e.target===p||e.target.closest(".x")))p.classList.remove("on")}));
+function shop(e){const b=e.target.closest(".item");if(!b||b.disabled)return;
+ if(b.dataset.o){const o=OUTFITS.find(x=>x.id===b.dataset.o);if(!s.inv.includes(o.id)){if(s.$<o.price)return;s.$-=o.price;s.inv.push(o.id);log.unshift(dateText(Math.min(turn,TURNS-1))+"｜買了「"+o.n+"」。");toast("買了"+o.n+"！")}else toast("換上了"+o.n);s.outfit=o.id;if(cls().spr)toast("換好了！轉回千金造型時就會穿上")}
+ else{const it=ITEMS.find(x=>x.id===b.dataset.i);if(s.inv.includes(it.id)||s.$<it.price)return;s.$-=it.price;s.inv.push(it.id);log.unshift(dateText(Math.min(turn,TURNS-1))+"｜買了「"+it.n+"」。");toast("買了"+it.n+"！")}
+ hud();bounce();panels();save()}
+$("outfits").addEventListener("click",shop);$("items").addEventListener("click",shop);
+$("restart").addEventListener("click",()=>{const b=$("restart");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="再按一次確定重來";setTimeout(()=>{delete b.dataset.armed;b.textContent="從十六歲正月重新開始"},2500);return}
+ delete b.dataset.armed;b.textContent="從十六歲正月重新開始";$("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";fresh();save();month()});
+$("nm").addEventListener("input",()=>{if(!dlg.classList.contains("narr")&&!$("face").classList.contains("npcf"))$("who").textContent=nm();save()});
+const mo=new MutationObserver(drawRoom);mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+if(!load())fresh();
+buildWorld();frame();requestAnimationFrame(tick);
+if(turn===0&&!log.length)titleCard("青春育成計畫","爹娘養女兒的三年",()=>play([["旁白","這一年，女兒"+nm()+"十六歲了。"],["旁白","從今天起，每個月都由你們為她安排課業。三年之後，她會長成什麼樣的姑娘呢？"],["女兒","爹、娘，請多指教！",bounce]],month));
+else month();
+}
+</script>
+</body>
+</html>
