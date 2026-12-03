@@ -190,6 +190,7 @@ const ACTS=[
  {id:"busk",v:"到廟口街頭賣藝",n:"街頭賣藝",g:"演",c:"#c0702a",d:"才藝或武藝越高 賺越多 疲勞↑",gain:{藝:[1,3],體:[1,2],壓:7}},
  {id:"dance",v:"到舞坊學劍舞",n:"舞坊學舞",g:"舞",c:"#4f86b0",cost:80,d:"才藝↑ 武藝↑ 疲勞↑",gain:{藝:[5,7],體:[3,5],壓:8},npc:"霜"},
  {id:"brothel",v:"到醉月樓獻藝",n:"醉月樓",g:"樓",c:"#b03a5a",d:"高收入 才藝↑ 人緣↑ 疲勞↑↑",gain:{藝:[4,7],緣:[4,7],壓:13},npc:"花"},
+ {id:"emp_summon",v:"奉旨應召入宮",n:"奉旨覲見",g:"召",c:"#b8860b",d:"天子召見 賞銀↑ 趙珩好感↑",gain:{壓:-4},empOnly:1},
  {id:"date",v:"去赴約",n:"約會",g:"戀",c:"#e46a86",cost:50,d:"和意中人相處 疲勞↓",gain:{壓:-6}},
  {id:"rest",v:"在家歇息",n:"在家歇息",g:"憩",c:"#7a6455",d:"疲勞↓↓",gain:{壓:-25}}
 ];
@@ -330,9 +331,9 @@ const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
 const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 let s,turn,sick,log,festDone,hop=false,typer=0,ckpt=null,atPrompt=false,gen=0;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
+function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,ts:Date.now(),ends:seen()}}
-function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
+function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
 function snap(){ckpt=JSON.stringify({s,turn,sick,log,festDone})}
 function slotState(){const d=packState();if(ckpt)Object.assign(d,JSON.parse(ckpt));return d}
 function resumeAt(){gen++;$("title").classList.remove("on");clearInterval(typer);typing=false;Q=[];after=null;mode="idle";atPrompt=false;$("choices").className="choices";$("choices").innerHTML=""}
@@ -512,16 +513,18 @@ function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");cl
 function month(){hideNpc();setBg("room");hud();drawRoom();save();snap();atPrompt=false;CAM.dolly=calm?0:90;
  if(turn>=TURNS){finale();return}
  const f=FEST[turn%12];
- titleCard(dateText(turn),f&&festDone!==turn?f.t:"第 "+(turn+1)+" / "+TURNS+" 個月",()=>{const go=()=>{if(f&&festDone!==turn)fest();else prompt()};const go2=()=>{if(pending())confess(go);else go()};const go3=()=>{if(clsDue())clsScene(go2);else go2()};if(scamDue())scam(go3);else if(empDue())empScene(go3);else if(suDue())suScene(go3);else if(brothelCompDue())brothelComp(go3);else if(daoDue())daoScene(go3);else go3()})}
+ titleCard(dateText(turn),f&&festDone!==turn?f.t:"第 "+(turn+1)+" / "+TURNS+" 個月",()=>{const go=()=>{if(f&&festDone!==turn)fest();else prompt()};const go2=()=>{if(pending())confess(go);else go()};const go3=()=>{if(clsDue())clsScene(go2);else go2()};if(scamDue())scam(go3);else if(empDue())empScene(go3);else if(empSummonDue())empSummon(go3,false);else if(suDue())suScene(go3);else if(brothelCompDue())brothelComp(go3);else if(daoDue())daoScene(go3);else go3()})}
 function prompt(){
  hideNpc();setBg("room");if(sick){sickMonth();return}
  atPrompt=true;snap();speaker("女兒");type("「"+PROMPT+"」");mode="choose";
  const canDate=Object.keys(ROM).some(k=>s.aff[k]>=30);
- choose(ACTS.map(a=>({n:a.n,d:a.id==="date"&&!canDate?"先和某人培養好感":a.d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)})),false,k=>{atPrompt=false;act(ACTS[k].id)})}
+ const list=ACTS.filter(a=>!a.empOnly||s.emp===2);
+ choose(list.map(a=>({n:a.n,d:a.id==="date"&&!canDate?"先和某人培養好感":a.d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)})),false,k=>{atPrompt=false;act(list[k].id)})}
 function sickMonth(){const n=nm(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
  play([["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]],()=>{turn++;month()})}
 function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].includes(id)?"market":"room");if(id==="brothel")showNpc("花");
  if(id==="date"){dateFlow();return}
+ if(id==="emp_summon"){empSummon(()=>{turn++;month()},true);return}
  const n=nm(),when=dateText(turn),a=ACTS.find(x=>x.id===id),L=[["旁白",when+"，"+n+a.v+"。"]];
  if(a.cost)s.$-=a.cost;
  const got=[],bx=[];
@@ -589,6 +592,54 @@ function empScene(next){const n=nm(),when=dateText(turn);setBg("court");showNpc(
     play(L,next)}
    else{s.emp=-1;s.aff.帝+=5;s.$+=500;s.壓-=10;log.unshift(when+"｜皇上趙珩親自上門求娶為寵妃，婉拒入宮，獲賞銀 500 文。");clamp();hud();save();
     play([["女兒","民女慣了民間自在的日子，恐怕辜負聖上隆恩，請陛下成全。"],["帝","（沉默片刻，無奈一笑）深宮確實鎖不住你這隻自由的雀兒。這五百文算朕的賞賜，願你一世平安喜樂。"],["旁白","（銀錢 +500、疲勞 -10）"]],next)}}))}
+const EMP_SUMMONS=[
+ {bg:"court",t:"御花園賞花品茗",
+  intro:["內侍捧著明黃手諭登門，原來是聖上在御花園設了茶席，特召進宮陪伴賞花。","御花園中牡丹盛放，趙珩屏退左右，親自為她斟上一杯雨前龍井。"],
+  say:"今日政務繁雜，唯有見了你，朕心裡才覺得舒坦。",
+  q:"聖上含笑看著你，要怎麼回應？",
+  o:[
+   {n:"撫琴一曲為陛下解憂",d:"才藝 +5、趙珩好感 +10、賞銀 300 文",f:s=>{s.藝+=5;s.aff.帝+=10;s.$+=300},r:[["旁白","琴音清越流轉，趙珩閉目聆聽，眉間倦色一掃而空。"],["帝","（溫柔一笑）有你在側，勝過千金良藥。來人，賞！"]]},
+   {n:"輕聲寬慰，陪他漫步花間",d:"人緣 +4、疲勞 -10、趙珩好感 +12",f:s=>{s.緣+=4;s.壓-=10;s.aff.帝+=12},r:[["女兒","陛下日理萬機，也要多保重龍體才是。"],["帝","（輕握住她的手）嗯，都聽你的。"]]}
+  ]},
+ {bg:"room",t:"御書房紅袖添香",
+  intro:["宮中快馬傳旨，聖上在御書房批閱奏摺，召她入宮研墨伴讀。","燭火搖曳，趙珩放下朱筆，見她走進來，眼底頓時染上笑意。"],
+  say:"這幾道江南水患的摺子看得頭疼，你來陪朕說說話吧。",
+  q:"要怎麼陪伴聖上？",
+  o:[
+   {n:"細心研墨，順口談起民間見聞",d:"學識 +6、趙珩好感 +10、賞銀 250 文",f:s=>{s.智+=6;s.aff.帝+=10;s.$+=250},r:[["帝","（眼睛一亮）你說的這些市井實情，比朝臣的摺子還管用！"],["旁白","趙珩大為讚賞，又命內侍賞了一匣金珠。"]]},
+   {n:"端上親手泡的安神茶，替他揉肩",d:"疲勞 -8、趙珩好感 +12、人緣 +3",f:s=>{s.壓-=8;s.aff.帝+=12;s.緣+=3},r:[["帝","（靠在椅背上輕嘆）這宮裡，也就只有你敢這般待朕了。"],["女兒","那陛下以後累了，隨時傳召便是。",bounce]]}
+  ]},
+ {bg:"tea",t:"行宮夜宴獨賞",
+  intro:["暮色四合，宮中派來軟轎，原是聖上在臨江行宮設下私宴，特召她前來共賞月色。","行宮燈火如晝，案上擺滿江南珍饈，趙珩舉杯相邀。"],
+  say:"今夜沒有君臣之禮，只有你我二人。",
+  q:"良辰美景，要做些什麼？",
+  o:[
+   {n:"月下起舞助興",d:"才藝 +4、武藝 +3、趙珩好感 +12、賞銀 400 文",f:s=>{s.藝+=4;s.體+=3;s.aff.帝+=12;s.$+=400},r:[["旁白","衣袂翻飛如驚鴻，趙珩看得目不轉睛，連連拍手叫好。"],["帝","此舞只應天上有！來人，重重有賞！"]]},
+   {n:"與陛下對飲賞月，閒話家常",d:"疲勞 -12、趙珩好感 +10、銀錢 +200",f:s=>{s.壓-=12;s.aff.帝+=10;s.$+=200},r:[["旁白","兩人倚欄賞月，從市井小吃聊到童年趣事，笑聲不斷。"],["帝","真希望時間能停在這一刻。"]]}
+  ]},
+ {bg:"market",t:"天子微服同遊",
+  intro:["一輛低調的青布馬車停在門前，車簾掀開，竟是換上常服的趙珩親自來接人！","原來他難得偷閒半日，特地微服出宮，想帶她重遊初遇的街市。"],
+  say:"今日朕不是皇上，只是陪你逛街的趙公子。",
+  q:"要帶他去哪裡逛逛？",
+  o:[
+   {n:"去買糖葫蘆、看廟口雜耍",d:"疲勞 -15、人緣 +5、趙珩好感 +12",f:s=>{s.壓-=15;s.緣+=5;s.aff.帝+=12},r:[["旁白","趙珩像個尋常少年般替她買下整串最紅的糖葫蘆，兩人並肩看雜耍笑得開懷。"],["帝","原來民間的日子，和你在一起時竟這麼有趣。"]]},
+   {n:"去茶樓聽書、品嚐江南點心",d:"學識 +4、才藝 +3、趙珩好感 +10、銀錢 +200",f:s=>{s.智+=4;s.藝+=3;s.aff.帝+=10;s.$+=200},r:[["旁白","說書人正講著俠客故事，兩人邊聽邊笑，臨別前趙珩又塞給她一包沉甸甸的賞銀。"],["帝","下回有空，朕再來找你。"]]}
+  ]}
+];
+function empSummonDue(){return s.emp===2&&turn>s.empSumT&&!FEST[turn%12]&&turn%6!==0&&Math.random()<.35}
+function empSummon(next,direct){const n=nm(),when=dateText(turn),E=EMP_SUMMONS[r(0,EMP_SUMMONS.length-1)];s.empSumT=turn;
+ const go=()=>{setBg(E.bg);showNpc("帝");
+  play([["旁白",E.intro[0]],["旁白",E.intro[1]],["帝",E.say],["旁白",E.q]],()=>choose(E.o.map(o=>({n:o.n,d:o.d})),true,k=>{
+   const o=E.o[k];o.f(s);s.cnt.emp_summon=(s.cnt.emp_summon||0)+1;clamp();
+   log.unshift(when+"｜天子召見（"+E.t+"）："+o.n+"。");hud();save();
+   play([...o.r,["旁白","（"+o.d+"）"]],next)}))};
+ if(direct){go();return}
+ setBg("court");
+ play([["旁白","門外傳來一陣清脆馬蹄聲，宮中內侍捧著金印手諭前來傳旨——"],["旁白","「聖上口諭：特召"+n+"姑娘即刻入宮伴駕——"+E.t+"！」"]],
+  ()=>choose([{n:"奉旨赴召",d:"立即前往伴駕，獲得賞賜與好感"},{n:"稱身子不適，改日再赴",d:"留在家中歇息，疲勞 -5"}],true,k=>{
+   if(k===0)go();
+   else{s.壓-=5;s.aff.帝-=2;log.unshift(when+"｜天子傳旨召見，稱病婉拒，在家歇息。");clamp();hud();save();
+    play([["旁白","內侍恭敬應下，回宮稟報。聖上聽聞她身子不適，反倒派人送來一帖安神湯。"],["旁白","（疲勞 -5、趙珩好感 -2）"]],next)}}))}
 function brothelCompDue(){return turn>=20&&!s.bComp&&(s.cnt.brothel||0)>=4&&!FEST[turn%12]&&turn%6!==0}
 function brothelComp(next){const n=nm(),when=dateText(turn);setBg("brothel");showNpc("花");s.bComp=1;
  play([["旁白","江南三年一度的「花魁才藝大賽」即將在醉月樓舉行，滿城名流雅士齊聚一堂。"],["花","丫頭，這回只比琴棋詩舞，不問出身。以你如今的本事，要不要代表醉月樓登台露一手？"]],
