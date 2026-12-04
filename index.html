@@ -196,6 +196,7 @@ const ACTS=[
  {id:"gov_people",v:"微服巡視、體察民情",n:"體察民情",g:"民",c:"#3f8f6e",d:"民心↑↑ 人緣↑ 疲勞↑",gain:{壓:6},govOnly:1},
  {id:"gov_army",v:"巡視邊防、操練禁軍",n:"整軍經武",g:"軍",c:"#8a3a3a",d:"軍威↑↑ 武藝↑ 國庫↓",gain:{壓:8},govOnly:1},
  {id:"gov_edu",v:"興辦文教、廣開女科",n:"興辦文教",g:"文",c:"#3a6ea5",d:"民心↑ 國庫↑ 才藝↑",gain:{壓:5},govOnly:1},
+ {id:"prince_edu",v:"親自教導小皇子",n:"教導皇子",g:"子",c:"#c87a2f",d:"培養皇子才智／武藝／仁德 好感↑",gain:{壓:4},prOnly:1},
  {id:"date",v:"去赴約",n:"約會",g:"戀",c:"#e46a86",cost:50,d:"和意中人相處 疲勞↓",gain:{壓:-6}},
  {id:"rest",v:"在家歇息",n:"在家歇息",g:"憩",c:"#7a6455",d:"疲勞↓↓",gain:{壓:-25}}
 ];
@@ -252,7 +253,13 @@ const EVENTS=[
  ["外婆捎來 200 文。",s=>{s.$+=200}],
  ["畫的牡丹被路過的畫師稱讚。",s=>{s.藝+=6}],
  ["染了風寒，休養了幾天。",s=>{s.體-=3;s.壓+=5}],
- ["幫迷路的小孩找到了爹娘。",s=>{s.緣+=4}]
+ ["幫迷路的小孩找到了爹娘。",s=>{s.緣+=4}],
+ ["茶樓說書人講起江南奇聞，聽得津津有味。",s=>{s.智+=3;s.壓-=4}],
+ ["在廟會攤子淘到一本舊曲譜，愛不釋手。",s=>{s.藝+=5}],
+ ["晨起在院中練了套吐納心法，神清氣爽。",s=>{s.體+=4;s.壓-=5}],
+ ["幫忙調解了鄰居的口角，大家誇她懂事。",s=>{s.緣+=5}],
+ ["城中米價小跌，家裡省下了一筆開銷。",s=>{s.$+=150}],
+ ["夜裡夢見滿園桃花，醒來心情特別好。",s=>{s.壓-=10}]
 ];
 const ENDS=[
  {id:"emp_consort",t:"御前寵妃",d:"當年廟口驚鴻一瞥，讓微服出巡的天子一見鍾情。三年期滿，十里明黃儀仗親迎入宮，她成了集萬千寵愛於一身的御前寵妃。",ok:s=>s.emp===2&&s.aff.帝>=60},
@@ -336,9 +343,9 @@ const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
 const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 let s,turn,sick,log,festDone,hop=false,typer=0,ckpt=null,atPrompt=false,gen=0;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
+function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,ts:Date.now(),ends:seen()}}
-function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
+function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
 function snap(){ckpt=JSON.stringify({s,turn,sick,log,festDone})}
 function slotState(){const d=packState();if(ckpt)Object.assign(d,JSON.parse(ckpt));return d}
 function resumeAt(){gen++;$("title").classList.remove("on");clearInterval(typer);typing=false;Q=[];after=null;mode="idle";atPrompt=false;$("choices").className="choices";$("choices").innerHTML=""}
@@ -491,7 +498,8 @@ function panels(){
  const c=cls(),bc=s.cnt.brothel||0;
  $("job").innerHTML=`<div class="jc"><span class="jl">職業</span><b>${c.n}</b><small>${c.d}（${c.bd}）</small></div>${bc?`<div class="brank">醉月樓頭銜：<b>${BRANK[bRank()].n}</b>（已登台 ${bc} 次${s.bWin?"・花魁奪冠":""}）</div>`:""}<div class="jlist">${CLS.filter(x=>x.id!==c.id).map(x=>`<span class="${x.req(s)?"ok":""}">${x.n}<em>${x.req(s)?"可轉職":"需"+x.reqd}</em></span>`).join("")}</div><p class="muted">每半年（正月、七月）有一次轉職機會。</p>`;
  const gHtml=s.post===2?`<h4>國政指標</h4>`+[["t","國庫","#b8860b","庫"],["p","民心","#3f8f6e","民"],["a","軍威","#8a3a3a","軍"]].map(([k,n,c,g])=>`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${s.gov[k]}%;background:${c}"></i></span><span class="num">${s.gov[k]}</span></div>`).join(""):"";
- $("stats").innerHTML=STATS.map(([k,n,c,g])=>{const v=s[k],w=k==="壓"?v:Math.min(100,v/2.4);return`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${w}%;background:${c}"></i></span><span class="num">${v}</span></div>`}).join("")+gHtml;
+ const prHtml=s.prince>=2?`<h4>皇子・${esc(s.prName)}${s.prince===3?"（東宮太子）":""}</h4>`+[["智","才智","#3a6ea5","智"],["武","武藝","#8a3a3a","武"],["德","仁德","#3f8f6e","德"]].map(([k,n,c,g])=>`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${Math.min(100,s.prS[k])}%;background:${c}"></i></span><span class="num">${s.prS[k]}</span></div>`).join(""):"";
+ $("stats").innerHTML=STATS.map(([k,n,c,g])=>{const v=s[k],w=k==="壓"?v:Math.min(100,v/2.4);return`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${w}%;background:${c}"></i></span><span class="num">${v}</span></div>`}).join("")+gHtml+prHtml;
  $("warn").textContent=s.壓>=70?"女兒很累了，記得讓她歇息。疲勞到 100 會病倒一個月。":"疲勞到 100 會病倒一個月。";
  $("npcs").innerHTML=NPCS.filter(p=>!p.hide).map(p=>{const v=s.aff[p.id],met=v>0;return`<div class="npc"><span class="glyph" style="background:${met?p.c:"#b8ab9a"}">${p.id}</span><span><b>${met?p.n:"？？？"}</b><small>${met?p.role:"尚未相遇"}</small></span><span class="hearts" aria-label="好感 ${v}">${[20,40,60,80,100].map(t=>`<i class="${v>=t?"on":v>=t-10?"half":""}"></i>`).join("")}</span></div>`}).join("");
  $("outfits").innerHTML=OUTFITS.map(o=>{const own=s.inv.includes(o.id),on=s.outfit===o.id,poor=!own&&s.$<o.price;return`<button class="item${poor?" poor":""}" data-o="${o.id}" ${on||poor?"disabled":""}><span class="sw" style="background:${o.sw}"></span><span><b>${o.n}</b><small>${o.d}</small></span><em class="${on?"on":own?"own":""}">${on?"穿著中":own?"換上":o.price+" 文"}</em></button>`}).join("");
@@ -524,14 +532,14 @@ function month(){hideNpc();setBg("room");hud();drawRoom();save();snap();atPrompt
  if(s.post===1&&turn>=48){postFinale();return}
  if(s.post===2&&!s.endless&&turn>=60){govFinale();return}
  if(s.post===4&&turn>=60){grandFinale();return}
- const f=FEST[turn%12];
+ const f=FEST[turn%12]?getFest(turn%12):null;
  const sub=f&&festDone!==turn?f.t:(s.post===5?("自由模式 第 "+(turn-60+1)+" 個月"):s.post===4?("第二續章 第 "+(turn-48+1)+" / 12 個月"):s.post===2?(s.endless?"盛世治國・無盡篇":"治國篇 第 "+(turn-48+1)+" / 12 個月"):s.post===1?("續章 第 "+(turn-TURNS+1)+" / 12 個月"):("第 "+(turn+1)+" / "+TURNS+" 個月"));
- titleCard(dateText(turn),sub,()=>{const go=()=>{if(f&&festDone!==turn)fest();else prompt()};const go2=()=>{if(pending())confess(go);else go()};const go3=()=>{if(clsDue())clsScene(go2);else go2()};if(govEvDue())govEvent(go3);else if(postEvDue())postEvent(go3);else if(scamDue())scam(go3);else if(empDue())empScene(go3);else if(empSummonDue())empSummon(go3,false);else if(suDue())suScene(go3);else if(brothelCompDue())brothelComp(go3);else if(daoDue())daoScene(go3);else go3()})}
+ titleCard(dateText(turn),sub,()=>{const go=()=>{if(f&&festDone!==turn)fest();else prompt()};const go2=()=>{if(pending())confess(go);else go()};const go3=()=>{if(clsDue())clsScene(go2);else go2()};if(princeEvDue())princeEvent(go3);else if(govEvDue())govEvent(go3);else if(postEvDue())postEvent(go3);else if(scamDue())scam(go3);else if(annualEvDue())annualEvent(go3);else if(empDue())empScene(go3);else if(empSummonDue())empSummon(go3,false);else if(suDue())suScene(go3);else if(brothelCompDue())brothelComp(go3);else if(daoDue())daoScene(go3);else go3()})}
 function prompt(){
  hideNpc();setBg("room");if(sick){sickMonth();return}
  atPrompt=true;snap();speaker("女兒");type("「"+PROMPT+"」");mode="choose";
  const canDate=Object.keys(ROM).some(k=>s.aff[k]>=30);
- const list=ACTS.filter(a=>(!a.empOnly||s.emp===2)&&(!a.postOnly||s.post===1||s.post>=4)&&(!a.govOnly||s.post===2));
+ const list=ACTS.filter(a=>(!a.empOnly||s.emp===2)&&(!a.postOnly||s.post===1||s.post>=4)&&(!a.govOnly||s.post===2)&&(!a.prOnly||s.prince>=2));
  choose(list.map(a=>{let n=a.n,d=a.d;if(a.id==="post_act"){const pa=postActInfo();n=pa.n;d=pa.d}return{n,d:a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}}),false,k=>{atPrompt=false;act(list[k].id)})}
 function sickMonth(){const n=nm(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
  play([["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]],()=>{turn++;month()})}
@@ -540,6 +548,7 @@ function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].inclu
  if(id==="emp_summon"){empSummon(()=>{turn++;month()},true);return}
  if(id==="post_act"){postActFlow(()=>{turn++;month()});return}
  if(id.startsWith("gov_")){govActFlow(id,()=>{turn++;month()});return}
+ if(id==="prince_edu"){princeEduFlow(()=>{turn++;month()});return}
  const n=nm(),when=dateText(turn),a=ACTS.find(x=>x.id===id),L=[["旁白",when+"，"+n+a.v+"。"]];
  if(a.cost)s.$-=a.cost;
  const got=[],bx=[];
@@ -712,9 +721,79 @@ function clsDue(){return turn>0&&turn%6===0&&s.clsAsk!==turn&&CLS.some(c=>c.id!=
 function clsScene(next){const n=nm(),cur=cls(),el=CLS.filter(c=>c.id!==s.cls&&c.req(s));s.clsAsk=turn;
  play([["旁白","半年過去了，"+n+"的本事漸漸有了模樣。"],["女兒","爹、娘，我想……換個方向試試看。"]],()=>choose([...el.map(c=>({n:"成為「"+c.n+"」",d:c.bd})),{n:"維持「"+cur.n+"」",d:cur.bd}],true,k=>{const c=k<el.length?el[k]:cur;
   if(c.id!==s.cls){s.cls=c.id;log.unshift(dateText(turn)+"｜"+n+"轉職為「"+c.n+"」。");hud();save();bounce();play([["旁白",n+"成為了「"+c.n+"」！"],["女兒",c.say,bounce]],next)}else play([["女兒",c.say]],next)}))}
-function fest(){hideNpc();setBg({0:"court",6:"court",7:"court",4:"market",8:"market"}[turn%12]||"room");const f=FEST[turn%12],L=[["旁白",f.d]];
- if(turn%12===6){const k=topNpc();if(s.aff[k]>=60){const p=NPCS.find(x=>x.id===k);L.push(["旁白",p.n+"託人送來一盞精緻的花燈。"],["女兒","這是……給我的？"])}}
- L.push(["女兒",["爹、娘，我們怎麼過呢？","今天要做什麼呢？"][r(0,1)]]);
+function getFest(m){
+ const yr=Math.floor(turn/12),rt=s.post?postRoute():"",pn=s.prName||"趙瑜";
+ if(yr===0)return FEST[m];
+ if(yr===1){
+  const F1={
+   0:{t:"十七歲・花燈夜市",d:"正月十五，今年城南新開了燈河，遊人如織、比去年更熱鬧。",o:[{n:"提燈夜遊燈河，與熟人同樂",d:"人緣+6 疲勞-8 花40文",f:s=>{s.緣+=6;s.壓-=8;s.$-=40},say:"河面上全是倒映的花燈，好像天上的星星掉下來了！"},{n:"參加書院燈謎擂台",d:"學識+6 銀錢+120",f:s=>{s.智+=6;s.$+=120},say:"我連破五關，贏了彩頭回來！"}]},
+   4:{t:"十七歲・端午競渡",d:"五月初五，江面鼓聲震天，各坊龍舟正要鳴鑼開賽。",o:[{n:"替城東龍舟隊吶喊助威",d:"武藝+5 人緣+5 疲勞-5",f:s=>{s.體+=5;s.緣+=5;s.壓-=5},say:"嗓子都喊啞了，不過奪冠那一刻好過癮！"},{n:"親手縫製艾草香囊送給熟人",d:"才藝+6 人緣+4",f:s=>{s.藝+=6;s.緣+=4},say:"大家收到香囊都誇我手巧呢。"}]},
+   6:{t:"十七歲・七夕水燈",d:"七月初七，河畔點起千盞蓮花水燈，少女們紛紛寫下心願。",o:[{n:"放一盞蓮花水燈許願",d:"才藝+5 人緣+5 疲勞-8",f:s=>{s.藝+=5;s.緣+=5;s.壓-=8},say:"水燈漂得好遠，願望一定會實現的。"},{n:"與阿蓮舉辦乞巧茶會",d:"才藝+7 蓮好感+8",f:s=>{s.藝+=7;s.aff.蓮+=8},say:"和阿蓮聊了整晚，真開心！"}]},
+   7:{t:"十七歲・中秋詩酒會",d:"八月十五，江邊畫舫張燈結綵，城中文人舉辦了中秋雅集。",o:[{n:"登舟赴會、即席賦詩",d:"學識+6 才藝+6",f:s=>{s.智+=6;s.藝+=6},say:"好幾位先生都稱讚我的詩有靈氣！"},{n:"在院中親手釀製桂花蜜",d:"才藝+4 疲勞-15 銀錢+100",f:s=>{s.藝+=4;s.壓-=15;s.$+=100},say:"滿院都是桂花香，好療癒～"}]},
+   8:{t:"十七歲・重陽採菊",d:"九月初九，山坡上黃菊盛開，秋風送爽。",o:[{n:"採菊釀酒、製菊花糕",d:"才藝+5 人緣+5",f:s=>{s.藝+=5;s.緣+=5},say:"這壇菊花酒留到明年再開吧！"},{n:"與武館同窗比賽登頂",d:"武藝+8 疲勞+2",f:s=>{s.體+=8;s.壓+=2},say:"我比去年更快爬到山頂了！"}]},
+   11:{t:"十七歲・歲末辦年貨",d:"臘月三十，街市張燈結綵。爹娘又給了 250 文壓歲錢。",o:[{n:"親筆寫春聯送給左鄰右舍",d:"學識+4 才藝+4 銀錢+250",f:s=>{s.智+=4;s.藝+=4;s.$+=250},say:"街坊都把我的春聯貼在大門上呢！"},{n:"買新花燈佈置家裡，早早歇息",d:"疲勞-18 銀錢+250",f:s=>{s.壓-=18;s.$+=250},say:"家裡喜氣洋洋的，新年快樂！"}]}
+  };
+  return F1[m]||FEST[m];
+ }
+ if(yr===2){
+  const F2={
+   0:{t:"十八歲・滿城煙火",d:"正月十五，十八歲的元宵夜，城樓上綻放前所未有的漫天煙火。",o:[{n:"登上城樓看煙火、展望前程",d:"人緣+6 疲勞-12 學識+3",f:s=>{s.緣+=6;s.壓-=12;s.智+=3},say:"再過一年就十九歲了，我一定會活出最棒的人生！"},{n:"在廟口看舞龍舞獅、順便獻藝",d:"武藝+5 才藝+5 銀錢+200",f:s=>{s.體+=5;s.藝+=5;s.$+=200},say:"熱鬧極了，還賺了一筆紅包！"}]},
+   4:{t:"十八歲・江畔夏祭",d:"五月初五，今年端午格外炎熱，河畔市集擺滿了各式涼茶與香扇。",o:[{n:"調配解暑涼茶義賣助人",d:"學識+5 人緣+8",f:s=>{s.智+=5;s.緣+=8},say:"看見大家喝完露出笑容，心裡好踏實。"},{n:"租一艘小畫舫江上納涼",d:"才藝+6 疲勞-15 花60文",f:s=>{s.藝+=6;s.壓-=15;s.$-=60},say:"江風吹來好涼快，靈感源源不絕！"}]},
+   6:{t:"十八歲・星河寄情",d:"七月初七，銀河璀璨。十八歲的姑娘，心事也比往年更深了幾分。",o:[{n:"月下撫琴一曲寄託心願",d:"才藝+9 疲勞-6",f:s=>{s.藝+=9;s.壓-=6},say:"琴音乘著晚風飄得好遠……"},{n:"與意中人或知己漫步長街",d:"人緣+5 好感+8 疲勞-10",f:s=>{s.緣+=5;s.壓-=10;const k=s.emp===2?"帝":topNpc();s.aff[k]+=8},say:"今晚的月色，我大概一輩子都不會忘記。"}]},
+   7:{t:"十八歲・桂月團圓",d:"八月十五，三年之期將近，一家人圍坐在桂花樹下話家常。",o:[{n:"畫一幅全家福月夜圖留念",d:"才藝+8 人緣+4",f:s=>{s.藝+=8;s.緣+=4},say:"要把爹娘笑得最開心的樣子永遠留住！"},{n:"陪爹娘賞月暢談未來志向",d:"學識+5 疲勞-18",f:s=>{s.智+=5;s.壓-=18},say:"謝謝爹娘一直支持我做自己想做的事。"}]},
+   8:{t:"十八歲・秋山遠眺",d:"九月初九，紅葉滿山，正是登高望遠的好時節。",o:[{n:"獨自登高練劍，磨礪心志",d:"武藝+9 學識+3",f:s=>{s.體+=9;s.智+=3},say:"山風獵獵，我覺得自己又強大了不少！"},{n:"帶一家人去山間溫泉舒緩身心",d:"疲勞-25 人緣+4 花80文",f:s=>{s.壓-=25;s.緣+=4;s.$-=80},say:"泡完溫泉全身都輕飄飄的～"}]},
+   11:{t:"十八歲・成年除夕",d:"臘月三十，這是成年之前的最後一個除夕夜。爹娘塞來 300 文壓歲錢。",o:[{n:"親手下廚做一桌團圓年夜飯",d:"才藝+5 人緣+6 銀錢+300",f:s=>{s.藝+=5;s.緣+=6;s.$+=300},say:"爹、娘，這道紅燒魚是我特地學的，快嚐嚐！"},{n:"盤點三年積蓄與心願，靜待新年",d:"學識+5 疲勞-15 銀錢+300",f:s=>{s.智+=5;s.壓-=15;s.$+=300},say:"新的一年，我準備好了！"}]}
+  };
+  return F2[m]||FEST[m];
+ }
+ // Year 3+ (19歲以上續章 / 治國篇 / 無盡模式): adapt by identity, prince status, and rotate by year
+ const rot=(yr-3)%2;
+ if(s.prince>=2&&(rt==="palace"||rt==="dual")){
+  const FP={
+   0:{t:"皇家元宵・天燈同願",d:"正月十五，宮中萬燈齊明。小皇子「"+pn+"」正拉著衣袖，嚷著要和母后一起放天燈。",o:[{n:"陪"+pn+"與趙珩共放祈福天燈",d:"皇子仁德+8 趙珩好感+8 疲勞-12",f:s=>{s.prS.德+=8;s.aff.帝+=8;s.壓-=12;if(s.post===2)s.gov.p+=4},say:"看，天燈飛得好高！願我朝歲歲平安！"},{n:rt==="dual"?"白日宮宴後，夜裡帶"+pn+"微服看醉月樓燈會":"在御花園舉辦元宵詩宴與民同樂",d:"才藝+6 皇子才智+8 銀錢+400",f:s=>{s.藝+=6;s.prS.智+=8;s.$+=400;if(s.post===2)s.gov.t+=4},say:pn+"看得眼睛都亮了，今晚真是太熱鬧了！"}]},
+   4:{t:"皇家端午・龍舟家宴",d:"五月初五，太液池上畫舫雲集，"+pn+"第一次穿上小鎧甲看龍舟競渡。",o:[{n:"教"+pn+"包粽子、賞賜宮人與禁軍",d:"皇子仁德+8 人緣+6 疲勞-8",f:s=>{s.prS.德+=8;s.緣+=6;s.壓-=8;if(s.post===2)s.gov.p+=5},say:pn+"包的粽子雖然歪歪扭扭的，但陛下全吃光了呢！"},{n:"在池畔檢閱水師龍舟演練",d:"皇子武藝+8 武藝+5",f:s=>{s.prS.武+=8;s.體+=5;if(s.post===2)s.gov.a+=6},say:"好威風的船隊，連"+pn+"都拍手叫好！"}]},
+   6:{t:"七夕・銀河星夜",d:"七月初七，御花園涼風習習。趙珩屏退左右，一家三口仰望星空。",o:[{n:"給"+pn+"講牛郎織女的故事",d:"皇子才智+8 疲勞-15",f:s=>{s.prS.智+=8;s.壓-=15},say:pn+"聽著聽著就在懷裡睡著了，真可愛。"},{n:"哄睡孩子後，與趙珩月下對飲",d:"趙珩好感+12 才藝+4",f:s=>{s.aff.帝+=12;s.藝+=4},say:"陛下，這麼多年過去，你還是跟廟口初見時一樣愛笑。"}]},
+   7:{t:"中秋・椒房團圓宴",d:"八月十五，明月如盤，宮中擺開盛大團圓家宴。",o:[{n:"與趙珩、"+pn+"共賞明月品桂花釀",d:"趙珩好感+10 皇子仁德+6 疲勞-15",f:s=>{s.aff.帝+=10;s.prS.德+=6;s.壓-=15},say:"月圓人團圓，這就是最幸福的時刻。"},{n:"賞賜百官月餅、開倉惠民",d:"人緣+8 學識+4",f:s=>{s.緣+=8;s.智+=4;if(s.post===2){s.gov.p+=6;s.gov.t-=2}},say:"天下百姓同慶中秋，朝野一片祥和！"}]},
+   8:{t:"重陽・皇家秋狩",d:"九月初九，皇家圍場秋高氣爽，趙珩打算帶"+pn+"見識秋狩大典。",o:[{n:"陪"+pn+"騎小馬射箭、體驗秋狩",d:"皇子武藝+10 武藝+5",f:s=>{s.prS.武+=10;s.體+=5;if(s.post===2)s.gov.a+=5},say:pn+"第一箭就射中靶心，滿場將領都在喝采！"},{n:"在行宮設重陽敬老宴，宴請元老重臣",d:"學識+6 人緣+6",f:s=>{s.智+=6;s.緣+=6;if(s.post===2)s.gov.p+=5},say:"老臣們感動不已，直誇後宮賢德。"}]},
+   11:{t:"除夕・天家守歲",d:"臘月三十，宮城鐘鼓齊鳴，又平安走過了輝煌的一年。",o:[{n:"給"+pn+"發壓歲金錁子，闔家守歲",d:"皇子三維各+4 疲勞-15 銀錢+500",f:s=>{s.prS.智+=4;s.prS.武+=4;s.prS.德+=4;s.壓-=15;s.$+=500},say:"新年快樂！願"+pn+"平安長大，江山永固！"},{n:"與趙珩微服出宮聽新年鐘聲",d:"趙珩好感+12 人緣+6 銀錢+400",f:s=>{s.aff.帝+=12;s.緣+=6;s.$+=400},say:"街上百姓笑聲不斷，這就是我們守護的盛世。"}]}
+  };
+  return FP[m]||FEST[m];
+ }
+ if(rt==="dual"||rt==="palace"){
+  const FI=rot===0?{
+   0:{t:"御苑元宵燈宴",d:"正月十五，紫禁城張燈結綵，百官家眷齊聚御花園賞燈。",o:[{n:"主持元宵詩宴，展現母儀風範",d:"學識+6 人緣+6 銀錢+400",f:s=>{s.智+=6;s.緣+=6;s.$+=400;if(s.post===2)s.gov.p+=4},say:"滿座命婦皆服氣，陛下更是誇我端莊大方！"},{n:rt==="dual"?"夜裡微服回醉月樓主持花燈大賽":"與趙珩微服出宮同賞京城燈海",d:"才藝+6 趙珩好感+10 銀錢+500",f:s=>{s.藝+=6;s.aff.帝+=10;s.$+=500;if(s.post===2)s.gov.t+=4},say:"宮裡宮外兩重景致，今晚過得真痛快！"}]},
+   4:{t:"太液池龍舟御賞",d:"五月初五，太液池波光粼粼，宮中舉辦皇家龍舟賽。",o:[{n:"親頒彩頭給奪冠禁軍",d:"武藝+5 人緣+6",f:s=>{s.體+=5;s.緣+=6;if(s.post===2)s.gov.a+=6},say:"禁軍士氣大振，個個精神抖擻！"},{n:"賜粽子與避暑香藥予各宮與百姓",d:"疲勞-12 人緣+8",f:s=>{s.壓-=12;s.緣+=8;if(s.post===2)s.gov.p+=5},say:"炎炎夏日，這份心意讓宮內外都清涼了許多。"}]},
+   6:{t:"御前七夕乞巧",d:"七月初七，宮中設下乞巧長席，趙珩特地推掉晚間奏摺來陪你。",o:[{n:"與趙珩在涼亭撫琴對弈",d:"才藝+7 趙珩好感+10 疲勞-10",f:s=>{s.藝+=7;s.aff.帝+=10;s.壓-=10},say:"陛下這盤棋又故意讓我三子了吧？"},{n:rt==="dual"?"微服去醉月樓看花魁乞巧夜演":"賞賜宮女銀兩，讓大家同慶七夕",d:"人緣+8 銀錢+450",f:s=>{s.緣+=8;s.$+=450},say:"大家笑聲不斷，真是個溫柔的七夕夜。"}]},
+   7:{t:"金殿中秋賜宴",d:"八月十五，明月照耀金瓦紅牆，朝廷設宴款待宗室與使節。",o:[{n:"一曲琴舞驚豔四座、揚我朝風華",d:"才藝+8 人緣+6 銀錢+500",f:s=>{s.藝+=8;s.緣+=6;s.$+=500;if(s.post===2)s.gov.t+=4},say:"連外邦使節都讚嘆我朝禮樂冠絕天下！"},{n:"與趙珩登上摘星樓獨賞明月",d:"趙珩好感+12 疲勞-18",f:s=>{s.aff.帝+=12;s.壓-=18},say:"高處不勝寒，但有陛下在身邊就很暖。"}]},
+   8:{t:"皇家重陽秋狩",d:"九月初九，旌旗蔽空，皇家車駕啟程前往秋山圍場。",o:[{n:"換上騎裝陪聖上並轡射獵",d:"武藝+8 趙珩好感+10",f:s=>{s.體+=8;s.aff.帝+=10;if(s.post===2)s.gov.a+=5},say:"箭無虛發！滿朝武將都對我刮目相看！"},{n:"在行宮品菊花茶、與學士論政",d:"學識+8 疲勞-10",f:s=>{s.智+=8;s.壓-=10;if(s.post===2)s.gov.t+=4},say:"聽了幾位大儒的見解，收穫良多。"}]},
+   11:{t:"大朝會除夕夜宴",d:"臘月三十，紫禁城爆竹聲聲，迎來嶄新的一年。",o:[{n:"核發年終俸祿與醉月樓分紅",d:"銀錢+800 學識+4",f:s=>{s.$+=800;s.智+=4;if(s.post===2)s.gov.t+=5},say:"國庫與私庫雙雙豐收，來年一定更紅火！"},{n:"與趙珩圍爐守歲，共話來年願景",d:"趙珩好感+12 疲勞-20 銀錢+400",f:s=>{s.aff.帝+=12;s.壓-=20;s.$+=400},say:"新的一年，我們也要繼續攜手同行！"}]}
+  }:{
+   0:{t:"上元萬國燈會",d:"正月十五，今年京城舉辦萬國燈會，西域與江南花燈爭奇鬥豔。",o:[{n:"巡視燈會治安、與百姓同樂",d:"人緣+8 疲勞-10",f:s=>{s.緣+=8;s.壓-=10;if(s.post===2)s.gov.p+=6},say:"萬民同樂的景象，比任何珠寶都耀眼！"},{n:"命工部與醉月樓合製巨型走馬燈",d:"才藝+8 銀錢+600",f:s=>{s.藝+=8;s.$+=600;if(s.post===2)s.gov.t+=5},say:"整條長街都擠滿了來看走馬燈的人！"}]},
+   4:{t:"端午百草藥市",d:"五月初五，京城外舉辦盛大藥市，天下名醫雲集。",o:[{n:"撥款採購藥材充實太醫院與民醫館",d:"學識+6 人緣+6",f:s=>{s.智+=6;s.緣+=6;if(s.post===2)s.gov.p+=6},say:"有備無患，百姓看病也更便宜了。"},{n:"親赴江邊觀禮端午水師操演",d:"武藝+7 疲勞-6",f:s=>{s.體+=7;s.壓-=6;if(s.post===2)s.gov.a+=6},say:"戰船破浪前行，氣勢如虹！"}]},
+   6:{t:"七夕星夜微服遊",d:"七月初七，趙珩悄悄換上玄金便服，邀你溜出皇宮重溫舊夢。",o:[{n:"重遊當年賣藝的廟口長街",d:"趙珩好感+14 疲勞-15",f:s=>{s.aff.帝+=14;s.壓-=15},say:"沒想到當年廟口回眸一笑，竟換來一世情緣。"},{n:"在茶樓包下雅座聽說書品茗",d:"學識+5 才藝+5 疲勞-10",f:s=>{s.智+=5;s.藝+=5;s.壓-=10},say:"說書人居然正在講咱們的故事，真不好意思！"}]},
+   7:{t:"中秋江南桂酒宴",d:"八月十五，江南特地進貢了上等桂花陳釀，宮中香氣四溢。",o:[{n:"設宴款待有功將士與文臣",d:"人緣+7 武藝+3",f:s=>{s.緣+=7;s.體+=3;if(s.post===2){s.gov.a+=4;s.gov.p+=4}},say:"君臣同樂，朝堂更加團結了！"},{n:"寄一盒御製月餅與家書回老家",d:"疲勞-18 銀錢+300",f:s=>{s.壓-=18;s.$+=300},say:"爹娘收到宮裡的月餅，一定笑得合不攏嘴。"}]},
+   8:{t:"重陽登高祈豐年",d:"九月初九，今年風調雨順、糧倉滿盈，朝廷舉行登高謝天大典。",o:[{n:"隨聖上登高祭天，祈求國泰民安",d:"學識+6 人緣+6",f:s=>{s.智+=6;s.緣+=6;if(s.post===2){s.gov.p+=5;s.gov.t+=4}},say:"放眼望去盡是金黃稻浪，真是豐收之年！"},{n:"在山亭舉辦重陽琴會舒緩心神",d:"才藝+8 疲勞-15",f:s=>{s.藝+=8;s.壓-=15},say:"秋風伴琴音，整年的疲憊都散去了。"}]},
+   11:{t:"歲末御前煙火夜",d:"臘月三十，金殿外煙火璀璨，迎接下一個盛世之年。",o:[{n:"盤點一年政績，頒發年終嘉獎",d:"銀錢+700 學識+5",f:s=>{s.$+=700;s.智+=5;if(s.post===2)s.gov.t+=5},say:"每一筆帳目清清楚楚，明年會更好！"},{n:"與趙珩在雪中漫步守歲",d:"趙珩好感+12 疲勞-20",f:s=>{s.aff.帝+=12;s.壓-=20},say:"願得一心人，白首不相離。"}]}
+  };
+  return FI[m]||FEST[m];
+ }
+ // Brothel / Love / Career year 3+ rotation
+ const FO={
+  0:{t:"上元盛會",d:"正月十五，又是一年花燈如晝，今年的你早已名滿一方。",o:[{n:rt==="brothel"?"舉辦醉月樓花燈才藝夜宴":"設宴款待各界好友同賞花燈",d:"才藝+6 人緣+6 銀錢+450",f:s=>{s.藝+=6;s.緣+=6;s.$+=450},say:"賓客盈門，熱鬧非凡！"},{n:"難得清閒，在家煮湯圓靜靜賞燈",d:"疲勞-20 學識+3",f:s=>{s.壓-=20;s.智+=3},say:"偶爾放慢腳步，感受這份寧靜真好。"}]},
+  4:{t:"江南端午雅集",d:"五月初五，江面畫舫連綿數里，正是江南最熱鬧的時節。",o:[{n:"包下畫舫觀賽，廣結四方豪傑",d:"人緣+8 銀錢+300",f:s=>{s.緣+=8;s.$+=300},say:"又認識了好幾位志同道合的朋友！"},{n:"在家調製端午香露歇息一日",d:"才藝+5 疲勞-18",f:s=>{s.藝+=5;s.壓-=18},say:"滿室清香，精神煥發！"}]},
+  6:{t:"七夕良宵",d:"七月初七，星河燦爛，清風徐來。",o:[{n:"與心上人或知己共度浪漫七夕",d:"好感+10 疲勞-15",f:s=>{s.壓-=15;const k=s.lover||topNpc();s.aff[k]+=10},say:"歲月靜好，有你在身邊真好。"},{n:"參與七夕才藝盛會，大放異彩",d:"才藝+8 銀錢+350",f:s=>{s.藝+=8;s.$+=350},say:"一曲終了，滿堂喝采！"}]},
+  7:{t:"中秋賞月宴",d:"八月十五，明月當空，桂香撲鼻。",o:[{n:"籌辦中秋品茗賞月雅集",d:"學識+5 才藝+5 銀錢+300",f:s=>{s.智+=5;s.藝+=5;s.$+=300},say:"今夜的月亮格外圓呢。"},{n:"回家與爹娘團聚吃月餅",d:"疲勞-22 人緣+5",f:s=>{s.壓-=22;s.緣+=5},say:"無論走多遠，家裡永遠是最溫暖的港灣。"}]},
+  8:{t:"重陽秋遊",d:"九月初九，漫山楓紅似火。",o:[{n:"登高望遠、舒展筋骨",d:"武藝+7 疲勞-10",f:s=>{s.體+=7;s.壓-=10},say:"登高一呼，心胸都開闊了！"},{n:"與商友雅士共飲菊花酒",d:"人緣+7 銀錢+250",f:s=>{s.緣+=7;s.$+=250},say:"邊賞菊邊談生意，一舉兩得！"}]},
+  11:{t:"除夕迎新",d:"臘月三十，爆竹聲中舊歲除，這一年又收穫滿滿。",o:[{n:"結算年終盈餘、犒賞身邊人",d:"人緣+8 銀錢+600",f:s=>{s.緣+=8;s.$+=600},say:"今年大豐收，來年繼續加油！"},{n:"圍爐守歲，好好犒勞自己",d:"疲勞-25 銀錢+300",f:s=>{s.壓-=25;s.$+=300},say:"新年快樂，願歲歲常歡愉！"}]}
+ };
+ return FO[m]||FEST[m];
+}
+function fest(){hideNpc();const m=turn%12,rt=s.post?postRoute():"";setBg(rt==="brothel"&&m===0?"brothel":{0:"court",6:"court",7:"court",4:"market",8:"market"}[m]||"room");
+ if((rt==="palace"||rt==="dual")&&turn>=36)showNpc("帝");
+ else if(rt==="love"&&s.lover&&SPR[s.lover]&&turn>=36)showNpc(s.lover);
+ const f=getFest(m),L=[["旁白",f.d]];
+ if(m===6&&turn<36){const k=topNpc();if(s.aff[k]>=60){const p=NPCS.find(x=>x.id===k);L.push(["旁白",p.n+"託人送來一盞精緻的花燈。"],["女兒","這是……給我的？"])}}
+ L.push(["女兒",turn>=36?["今年的"+f.t+"，該怎麼安排呢？","難得佳節，要怎麼度過呢？"][r(0,1)]:["爹、娘，我們怎麼過呢？","今天要做什麼呢？"][r(0,1)]]);
  play(L,()=>choose(f.o.map(o=>({n:o.n,d:o.d})),true,k=>{const o=f.o[k];o.f(s);clamp();festDone=turn;log.unshift(dateText(turn)+"｜"+f.t+"："+o.n+"。");hud();save();
   play([["女兒",o.say,bounce],["旁白","（"+o.d+"）"]],prompt)}))}
 function postRoute(){
@@ -1025,11 +1104,218 @@ function govFinale(){
  const desc=rt==="dual"
   ?"二十一歲的"+n+"締造了史無前例的「"+gTitle+"」——白日與天子趙珩共掌江山、讓天下海晏河清；夜裡依舊是醉月樓最傳奇的幕後樓主，江山與風雅皆在掌握！"
   :"在"+n+"與天子趙珩的齊心治理下，國庫充盈、百姓安樂、四海賓服，史官為這段輝煌歲月寫下「"+gTitle+"」的千古讚譽。";
- titleCard("二十一歲・盛世終章",gTitle,()=>play([["旁白","治國一年期滿，天下呈現一片繁榮盛世。"],["帝","這座江山因你而更加璀璨。往後歲月，你可願繼續與朕共治天下？"],["女兒","只要陛下與天下百姓需要我，我永遠都在！",bounce],["旁白",desc]],()=>{
+ const prNote=s.prince===3?"而由她親手教導長大的東宮太子「"+s.prName+"」更是仁德兼備，將這份盛世代代傳承下去。":s.prince===2?"小皇子「"+s.prName+"」在父母悉心呵護下聰慧過人，為這座皇宮增添了無盡歡笑。":"";
+ titleCard("二十一歲・盛世終章",gTitle,()=>play([["旁白","治國一年期滿，天下呈現一片繁榮盛世。"],["帝","這座江山因你而更加璀璨。往後歲月，你可願繼續與朕共治天下？"],["女兒","只要陛下與天下百姓需要我，我永遠都在！",bounce],["旁白",desc+prNote]],()=>{
   const c=$("endcard");c.innerHTML=`<span class="tag good">治國篇・盛世終局</span><h3></h3><p></p><div class="endstats"><div>國庫<b>${t}</b></div><div>民心<b>${p}</b></div><div>軍威<b>${a}</b></div><div>學識<b>${s.智}</b></div><div>人緣<b>${s.緣}</b></div><div>銀錢<b>${s.$.toLocaleString()}</b></div></div><p class="muted">已收集結局 ${seen().length} / ${ENDS.length}</p><p style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="contGov">繼續治理國家（無盡模式）</button><button class="btn ghost" id="again">重新開始新的人生</button></p>`;
-  c.querySelector("h3").textContent=n+"開創了「"+gTitle+"」";c.querySelector("p").textContent=desc;$("pFin").classList.add("on");
+  c.querySelector("h3").textContent=n+"開創了「"+gTitle+"」";c.querySelector("p").textContent=desc+prNote;$("pFin").classList.add("on");
   $("contGov").onclick=()=>{$("pFin").classList.remove("on");s.endless=1;save();month()};
   $("again").onclick=()=>{$("pFin").classList.remove("on");fresh();save();month()}}));
+}
+function princeEvDue(){
+ const rt=postRoute();
+ if(rt!=="palace"&&rt!=="dual")return false;
+ if(FEST[turn%12]||turn%6===0)return false;
+ if(s.prince===0&&s.post>=1&&turn>=41&&s.aff.帝>=70)return true;
+ if(s.prince===1&&turn>=(s.prT>=0?s.prT+3:44))return true;
+ if(s.prince===2&&s.prCnt>=3&&turn>=(s.prT>=0?s.prT+4:52))return true;
+ return false;
+}
+function princeEvent(next){
+ const n=nm(),when=dateText(turn),rt=postRoute();
+ if(s.prince===0){
+  s.prince=1;s.prT=turn;setBg("court");showNpc("帝");
+  play([
+   ["旁白","這一日清晨，"+n+"忽覺身子微倦，太醫前來把脈後，頓時滿面喜色地跪地叩賀——"],
+   ["旁白","「恭喜陛下！恭喜娘娘！這是大喜的滑脈，娘娘已有身孕了！」"],
+   ["帝","（聞言大喜，連忙小心翼翼扶住她）真的嗎？朕……朕要有皇子了！"],
+   ["帝","傳旨下去，六宮同慶！即日起賞賜黃金千兩，一切事務皆以你和腹中龍嗣為重。"]
+  ],()=>choose([
+   {n:"欣喜依偎在聖上懷中，安心靜養待產",d:"趙珩好感 +15、銀錢 +1000、疲勞 -15"},
+   {n:"笑稱身子硬朗，仍要替陛下分憂理政",d:"趙珩好感 +12、學識 +5、銀錢 +1000"}
+  ],true,k=>{
+   s.$+=1000;
+   if(k===0){s.aff.帝+=15;s.壓-=15;log.unshift(when+"｜太醫診出喜脈，懷有龍嗣！天子大喜重賞（銀錢 +1000）。");clamp();hud();save();
+    play([["女兒","陛下別太緊張啦，我會好好保重身子的。",bounce],["帝","（溫柔輕撫她的手）這幾個月，朕天天陪著你。"],["旁白","（趙珩好感 +15、銀錢 +1000、疲勞 -15）"]],next)}
+   else{s.aff.帝+=12;s.智+=5;log.unshift(when+"｜懷有龍嗣仍心繫朝政，天子既心疼又敬佩（銀錢 +1000）。");clamp();hud();save();
+    play([["女兒","有陛下照看，我哪有那麼嬌弱，偶爾批批摺子反而解悶呢。",bounce],["帝","（無奈又寵溺地一笑）真是拿你沒辦法，但絕不許累著了。"],["旁白","（趙珩好感 +12、學識 +5、銀錢 +1000）"]],next)}
+  }));
+ }else if(s.prince===1){
+  s.prince=2;s.prT=turn;setBg("court");showNpc("帝");
+  play([
+   ["旁白","十月懷胎，一朝分娩。伴隨著一聲響亮清脆的啼哭，椒房殿內傳來天大的喜訊——"],
+   ["旁白","小皇子平安降生，眉眼俊秀、哭聲洪亮，滿朝文武齊賀天家添丁！"],
+   ["帝","（抱著襁褓中的小皇子，眼中滿是柔情與驕傲）你看，他的眼睛長得真像你。"],
+   ["帝","愛妃，這孩子的名字，就由你親自來定吧。"]
+  ],()=>choose([
+   {n:"取名「趙瑜」——溫潤如玉、才智過人",d:"皇子初始才智 +15，解鎖「教導皇子」行程"},
+   {n:"取名「趙宸」——氣度恢弘、英武不凡",d:"皇子初始武藝 +15，解鎖「教導皇子」行程"},
+   {n:"取名「趙安」——仁心濟世、歲歲平安",d:"皇子初始仁德 +15，解鎖「教導皇子」行程"}
+  ],true,k=>{
+   const names=["趙瑜","趙宸","趙安"];
+   s.prName=names[k];
+   if(k===0)s.prS.智+=15;else if(k===1)s.prS.武+=15;else s.prS.德+=15;
+   s.aff.帝+=20;s.緣+=10;s.$+=1200;
+   log.unshift(when+"｜誕下皇子「"+s.prName+"」，舉國歡慶！解鎖「教導皇子」行程。");clamp();hud();save();
+   play([
+    ["女兒","就叫「"+s.prName+"」吧，願他一生平安順遂、不負天家期望。",bounce],
+    ["帝","（朗聲大笑）好名字！從今往後，我們一起把"+s.prName+"好好撫養長大。"],
+    ["旁白","（解鎖每月行程「教導皇子」！趙珩好感 +20、人緣 +10、賞銀 1200 文）"]
+   ],next);
+  }));
+ }else{
+  s.prince=3;setBg("court");showNpc("帝");
+  const {智,武,德}=s.prS;
+  const best=智>=武&&智>=德?"玉印與書卷（文治奇才）":武>=智&&武>=德?"金劍與兵書（英武明君）":"玉如意與民冊（仁德聖君）";
+  play([
+   ["旁白","轉眼間，小皇子「"+s.prName+"」在"+n+"的悉心教導下日益聰慧。這日宮中舉辦盛大抓周與宗室考核大典！"],
+   ["旁白","在滿朝文武見證下，"+s.prName+"毫不猶豫地抓起了「"+best+"」，氣度沉穩非凡，引來滿堂喝采！"],
+   ["帝","（龍顏大悅，當殿宣旨）皇子"+s.prName+"天資卓絕、深得母后真傳，今日起正式冊封為「東宮皇太子」！"],
+   ["旁白","百官齊呼萬歲，"+n+"望著身旁笑得燦爛的小太子，心中滿是欣慰與驕傲。"]
+  ],()=>{
+   s.$+=1500;s.aff.帝+=15;s.緣+=15;
+   if(s.post===2){s.gov.t+=10;s.gov.p+=10;s.gov.a+=10}
+   log.unshift(when+"｜皇子「"+s.prName+"」抓周大顯異彩，奉旨冊封為「東宮皇太子」！");clamp();hud();save();
+   play([["女兒","（摸摸"+s.prName+"的小腦袋）以後要繼續努力，做個愛民如子的好太子喔！",bounce],["旁白","（"+s.prName+"冊封東宮太子！銀錢 +1500、趙珩好感 +15"+(s.post===2?"、國庫／民心／軍威各 +10":"")+"）"]],next);
+  });
+ }
+}
+function princeEduFlow(next){
+ const n=nm(),when=dateText(turn),rt=postRoute(),pn=s.prName;
+ setBg("court");showNpc("帝");
+ play([["旁白",when+"，"+n+"來到東宮書齋，準備親自教導小皇子「"+pn+"」。"],["帝","（含笑站在門邊）今天打算教咱們"+pn+"些什麼本事？"]],
+  ()=>choose([
+   {n:"教他讀書識字、講解治國策論",d:"皇子才智 +12、學識 +3"+(s.post===2?"、國庫 +5":"")},
+   {n:"帶他到校場練習騎射與劍法",d:"皇子武藝 +12、武藝 +3"+(s.post===2?"、軍威 +5":"")},
+   {n:rt==="dual"?"偷偷帶他微服逛市集、去醉月樓聽曲吃點心":"帶他微服出宮體察民情",d:"皇子仁德 +12、人緣 +3"+(s.post===2?"、民心 +5":"")}
+  ],true,k=>{
+   s.prCnt=(s.prCnt||0)+1;s.壓+=4;s.aff.帝+=5;
+   let L=[],got=[];
+   if(k===0){
+    s.prS.智+=12;s.智+=3;if(s.post===2){s.gov.t+=5;got.push("國庫 +5")}
+    L=[["旁白",pn+"握著小毛筆一筆一劃臨摹，竟背出了一整篇《論語》，引得趙珩連連稱讚。"],["帝","這般聰慧，將來必是一代明君！"]];
+    got.unshift(pn+"才智 +12","學識 +3","趙珩好感 +5");
+   }else if(k===1){
+    s.prS.武+=12;s.體+=3;if(s.post===2){s.gov.a+=5;got.push("軍威 +5")}
+    L=[["旁白",pn+"拿著特製小木劍有模有樣地比劃，雖然滿頭大汗卻始終不喊累。"],["女兒","真勇敢！以後就能保護天下百姓了。",bounce]];
+    got.unshift(pn+"武藝 +12","武藝 +3","趙珩好感 +5");
+   }else{
+    s.prS.德+=12;s.緣+=3;if(s.post===2){s.gov.p+=5;got.push("民心 +5")}
+    if(rt==="dual"){
+     setBg("brothel");showNpc("花");
+     L=[["旁白",n+"悄悄帶"+pn+"微服溜進醉月樓雅座。花娘端上最甜的桂花糕，小皇子聽著琵琶曲拍手笑得合不攏嘴。"],["花","（笑得眉眼彎彎）小殿下真是招人疼，這模樣跟娘娘當年一模一樣！"],["旁白","回宮路上，"+pn+"還主動把零嘴分給路邊的小孩，小小年紀已懂得體恤民間。"]];
+    }else{
+     setBg("market");
+     L=[["旁白",n+"牽著"+pn+"的手走過熱鬧街市，教他認識農桑稼穡與市井百態，"+pn+"聽得津津有味。"],["女兒","將來無論身處高位，都別忘了百姓的辛苦喔。",bounce]];
+    }
+    got.unshift(pn+"仁德 +12","人緣 +3","趙珩好感 +5");
+   }
+   clamp();log.unshift(when+"｜教導皇子「"+pn+"」。"+got.join("、"));hud();save();
+   L.push(["旁白","（"+got.join("、")+"）"]);
+   play(L,next);
+  }));
+}
+function getYearEvents(){return[
+ // 青春期專屬 (16-18歲)
+ {id:"yr_poem",bg:"court",npc:"墨",ok:()=>!s.post&&turn>=5&&turn<36&&(s.智>=30||s.藝>=30),
+  intro:["江南四大書院聯合舉辦「蘭亭文會」，廣邀城中才子佳人以詩會友。","會場墨香四溢，沈墨笑著向你招手，主考官正懸出上聯徵求佳對。"],
+  o:[{n:"提筆應對，展現文采",d:"學識+8 才藝+5 沈墨好感+8",f:s=>{s.智+=8;s.藝+=5;s.aff.墨+=8},r:[["旁白","你略一思索便揮毫寫就，滿場文人齊聲叫好，主考官更贈予一方端硯！"],["墨","（眼中滿是欣賞）姑娘才思敏捷，在下佩服。"]]},
+     {n:"現場撫琴伴奏，以樂會友",d:"才藝+10 人緣+6 賞銀200文",f:s=>{s.藝+=10;s.緣+=6;s.$+=200},r:[["旁白","琴音如流水般淌過會場，眾人聽得如癡如醉，紛紛打賞稱讚。"]]}]},
+ {id:"yr_martial",bg:"market",npc:"青",ok:()=>!s.post&&turn>=8&&turn<36&&s.體>=30,
+  intro:["城郊演武場擺開了「少年英雄擂」，各路武館弟子齊聚一堂切磋武藝。","陸青扛著大刀笑得爽朗：「師妹，要不要上去露兩手，讓大家瞧瞧咱們武館的厲害！」"],
+  o:[{n:"登台比武，全力以赴",d:"武藝+10 賞銀350文 陸青好感+8",f:s=>{s.體+=10;s.$+=350;s.aff.青+=8;s.壓+=6},r:[["旁白","三招兩式乾淨俐落，對手抱拳認輸，台下爆出雷鳴般的掌聲！"],["青","哈哈！打得漂亮，這賞銀歸你了！"]]},
+     {n:"在台下觀摩各派招式、記下破綻",d:"武藝+5 學識+5 疲勞-5",f:s=>{s.體+=5;s.智+=5;s.壓-=5},r:[["旁白","你細心記下各家拳腳套路，對武學的理解又深了一層。"]]}]},
+ {id:"yr_antique",bg:"market",npc:null,ok:()=>!s.post&&turn>=10&&turn<36&&s.$>=150,
+  intro:["廟口角落來了個神祕的胡商，攤位上擺滿奇珍異寶，其中一卷泛黃古畫與一枚古玉隱隱透出不凡氣韻。","胡商見你駐足，神秘兮兮地說：「小姑娘有眼緣，一百五十文任選一件！」"],
+  o:[{n:"花 150 文買下泛黃古畫",d:"花150文 學識+8 才藝+8",f:s=>{s.$-=150;s.智+=8;s.藝+=8},r:[["旁白","回家展開細看，竟是前朝大家失傳的山水真跡，臨摹數日獲益匪淺！"]]},
+     {n:"花 150 文買下古玉轉賣行家",d:"淨賺 450 文 人緣+5",f:s=>{s.$+=450;s.緣+=5},r:[["旁白","當鋪掌櫃一眼認出這是前朝和田古玉，當場以六百文高價收購，賺得盆滿缽滿！"]]},
+     {n:"謹慎起見，看看就好不花冤枉錢",d:"學識+3 疲勞-5",f:s=>{s.智+=3;s.壓-=5},r:[["旁白","你笑著謝過胡商，省下銀錢也圖個安心。"]]}]},
+ {id:"yr_plague",bg:"room",npc:"芷",ok:()=>!s.post&&turn>=14&&turn<36,
+  intro:["入夏後城外村落爆發輕微時疫，醫館人手緊缺，白芷揹著藥簍急匆匆來尋幫手。","「藥材剛熬好，正缺人手幫忙分藥照料，你願意搭把手嗎？」"],
+  o:[{n:"隨白芷赴村義診分藥",d:"學識+6 人緣+10 白芷好感+10 疲勞+6",f:s=>{s.智+=6;s.緣+=10;s.aff.芷+=10;s.壓+=6},r:[["旁白","忙了整整三日，疫情總算控制住，村民們感激不盡，稱讚你是活菩薩。"],["芷","多虧有你幫忙，這本草藥筆記送你留念！"]]},
+     {n:"捐出 100 文買藥材資助醫館",d:"花100文 人緣+8 顧言好感+8",f:s=>{s.$-=Math.min(s.$,100);s.緣+=8;s.aff.顧+=8},r:[["旁白","顧言與白芷收下善款，及時補足了藥材，街坊鄰居都誇你們一家仁厚。"]]}]},
+ {id:"yr_bandit",bg:"market",npc:"蘇",ok:()=>!s.post&&turn>=21&&turn<36,
+  intro:["近來城外官道傳出流寇出沒，商旅人心惶惶。渡口茶寮裡，蘇媚輕搖黑檀摺扇，悄悄告訴你流寇今晚的落腳處。","「官府正懸賞捉拿呢，小丫頭，這筆功勞你要不要？」"],
+  o:[{n:"將情報密報官府，協助圍剿",d:"學識+5 人緣+8 賞銀400文 蘇媚好感+8",f:s=>{s.智+=5;s.緣+=8;s.$+=400;s.aff.蘇+=8},r:[["旁白","官兵依線報一舉成擒，知縣大喜過望，暗中送來四百文賞銀。"],["蘇","（輕笑）懂得借力打力，這丫頭越來越機靈了。"]]},
+     {n:"與武館師兄聯手夜襲流寇營寨",d:"武藝+10 賞銀500文 疲勞+8",f:s=>{s.體+=10;s.$+=500;s.壓+=8},r:[["旁白","月黑風高，你們一舉奪回被劫財物，江湖上開始流傳起你的俠名！"]]}]},
+
+ // 醉月樓與江湖線 (不分前後期，只要與醉月樓有關)
+ {id:"bro_prince",bg:"brothel",npc:"花",ok:()=>((s.cnt.brothel||0)>=3||postRoute()==="brothel"||postRoute()==="dual"),
+  intro:["京城來了一位微服親王，豪擲千金包下醉月樓二樓雅座，指名要見樓裡最出眾的才女，言談間卻暗藏試探朝局之意。","花娘悄悄扯了扯你的衣袖：「這位爺來頭不小，說話可得留三分分寸。」"],
+  o:[{n:"以琴音與詩詞巧妙周旋、不露破綻",d:"才藝+8 學識+6 賞銀700文",f:s=>{s.藝+=8;s.智+=6;s.$+=700;if(s.post===2)s.gov.t+=5},r:[["旁白","你談笑風生、滴水不漏，親王大為折服，臨走時留下七百文重賞與一枚玉珮。"],["花","這份沉著氣度，全江南找不出第二個！"]]},
+     {n:"反客為主，從隨從口中套出京城動向",d:"人緣+8 蘇媚好感+8 賞銀500文",f:s=>{s.緣+=8;s.aff.蘇+=8;s.$+=500;if(s.post===2)s.gov.p+=5},r:[["旁白","幾杯桂花釀下肚，親王隨從不知不覺說出不少京城秘辛，成了你手中最珍貴的籌碼！"]]}]},
+ {id:"bro_score",bg:"brothel",npc:"鶯",ok:()=>((s.cnt.brothel||0)>=2||s.藝>=70),
+  intro:["江南拍賣行傳出消息，失傳百年的前朝名曲《廣陵遺音》古譜重現人間！聞鶯特地趕來通知你。","「這本曲譜若落在不懂音律的富商手裡就太可惜了，咱們要不要去瞧瞧？」"],
+  o:[{n:"出資 300 文競標古譜並與聞鶯合奏",d:"花300文 才藝+14 聞鶯好感+12",f:s=>{s.$-=Math.min(s.$,300);s.藝+=14;s.aff.鶯+=12},r:[["旁白","古譜到手！當夜你與聞鶯合奏一曲，清越之音繞樑三日，技藝大進！"]]},
+     {n:"在拍賣場上即興試彈，贏得藏家贈譜",d:"才藝+10 人緣+8 銀錢+300",f:s=>{s.藝+=10;s.緣+=8;s.$+=300},r:[["旁白","老藏家聽罷你試彈的片段，激動得熱淚盈眶，當場免費贈譜並奉上潤筆銀！"]]}]},
+ {id:"bro_su_intel",bg:"brothel",npc:"蘇",ok:()=>(postRoute()==="dual"||(s.emp===2&&(s.cnt.brothel||0)>=2)),
+  intro:["深夜，醉月樓後院傳來三聲輕叩。蘇媚閃身進來，將一封火漆密信放在桌上。","「剛截獲的消息，戶部一名侍郎今晚在樓裡包廂與鹽商私下交易。娘娘，這份大禮，咱們怎麼用？」"],
+  o:[{n:"立刻密呈天子趙珩，連夜抄家充公",d:"趙珩好感+12 賞銀1000文"+(s.post===2?" 國庫+12 民心+8":""),f:s=>{s.aff.帝+=12;s.$+=1000;if(s.post===2){s.gov.t+=12;s.gov.p+=8}},r:[["旁白","禁軍連夜出動人贓俱獲！趙珩對你與醉月樓的情報網讚不絕口，貪墨銀兩全數充入國庫！"]]},
+     {n:"先敲山震虎逼鹽商吐出不義之財賑濟百姓",d:"人緣+12 蘇媚好感+10 銀錢+600",f:s=>{s.緣+=12;s.aff.蘇+=10;s.$+=600;if(s.post===2)s.gov.p+=12},r:[["旁白","鹽商嚇得連夜捐出萬石糧食修橋鋪路，江南百姓人人稱頌！"]]}]},
+ {id:"bro_branch",bg:"brothel",npc:"花",ok:()=>(postRoute()==="brothel"||postRoute()==="dual")&&turn>=40,
+  intro:["蘇州與揚州的兩位大茶商聯袂登門，願出資合夥在當地開設「醉月分樓」，只求借用你的名號與曲目編排。","花娘撥著算盤笑得合不攏嘴：「這可是躺著收銀子的買賣呀！」"],
+  o:[{n:"親自定下「賣藝不賣身」規矩，准許開設分樓",d:"銀錢+1200 人緣+10 才藝+5",f:s=>{s.$+=1200;s.緣+=10;s.藝+=5;if(s.post===2)s.gov.t+=6},r:[["旁白","三城醉月樓聯動，成了大江南北最負盛名的雅樂商號，銀錢如流水般湧入！"]]},
+     {n:"收下加盟金，並把分樓打造成情報與商貿樞紐",d:"銀錢+900 學識+8 蘇媚好感+8",f:s=>{s.$+=900;s.智+=8;s.aff.蘇+=8;if(s.post===2){s.gov.t+=5;s.gov.p+=5}},r:[["旁白","從此江南任何風吹草動，不出三日便會傳到你的案頭。"]]}]},
+
+ // 朝堂與治國線 (19歲後宮/雙面/治國篇，確保每年不重複)
+ {id:"gov_envoys",bg:"court",npc:"帝",ok:()=>(s.post>=1&&(postRoute()==="palace"||postRoute()==="dual"||s.post===2)),
+  intro:["【萬國來朝】西域與南洋六國使團齊聚京城進貢，使臣們聽聞大朝賢后才貌雙全，特地獻上一道七巧玉鎖與異域奇珍請教。","趙珩含笑看你：「這回可是揚我國威的好機會，愛卿可願代朕應對？」"],
+  o:[{n:"當殿解開七巧玉鎖並以禮相待",d:"學識+8 人緣+10 賞銀800文",f:s=>{s.智+=8;s.緣+=10;s.$+=800;if(s.post===2){s.gov.t+=8;s.gov.p+=8}},r:[["旁白","玉鎖應聲而開！六國使臣驚為天人，當場加倍進貢並簽下十年互市盟約！"],["帝","（龍顏大悅）有你在，我朝聲威遠播四海！"]]},
+     {n:"設盛大雅樂國宴款待，展示大國氣度",d:"才藝+10 趙珩好感+10 銀錢+600",f:s=>{s.藝+=10;s.aff.帝+=10;s.$+=600;if(s.post===2){s.gov.p+=10;s.gov.a+=5}},r:[["旁白","絲竹雅樂響徹金殿，各國使節讚嘆不已，回國後爭相傳頌盛世氣象。"]]}]},
+ {id:"gov_exam",bg:"court",npc:"帝",ok:()=>s.post===2||(s.post===1&&(postRoute()==="palace"||postRoute()==="dual")),
+  intro:["【春闈舞弊案】三年一度科舉放榜前夕，有寒門舉子冒死攔駕喊冤，揭發禮部考官收賄洩題！","朝中牽涉甚廣，趙珩神色凝重地問你該如何處置。"],
+  o:[{n:"徹查到底、重開殿試，還寒門公道",d:"學識+8 人緣+10"+(s.post===2?" 民心+14 國庫+6":""),f:s=>{s.智+=8;s.緣+=10;if(s.post===2){s.gov.p+=14;s.gov.t+=6}},r:[["旁白","舞弊官員全數落馬，重試選出一批真才實學的寒門棟樑，天下讀書人無不拍手稱快！"]]},
+     {n:"藉機推行「糊名謄錄」新制，杜絕後患",d:"學識+12 賞銀600文"+(s.post===2?" 國庫+10 民心+10":""),f:s=>{s.智+=12;s.$+=600;if(s.post===2){s.gov.t+=10;s.gov.p+=10}},r:[["旁白","新制一出，科舉從此公平公正，史官大書特書稱讚你深謀遠慮！"]]}]},
+ {id:"gov_silkroad",bg:"court",npc:"帝",ok:()=>s.post===2,
+  intro:["【絲路通商】西域大商隊帶著駿馬、琉璃與香料抵達邊關，請求開闢直通江南的官方商道。","戶部擔心銀兩外流，但商人們願以高價收購我朝絲綢與茶葉。"],
+  o:[{n:"大開商道並設立市舶司徵收關稅",d:"國庫+16 民心+6 銀錢+900",f:s=>{s.gov.t+=16;s.gov.p+=6;s.$+=900},r:[["旁白","絲綢與茶葉熱銷西域，關稅收入暴增，邊城與江南商號全都富了起來！"]]},
+     {n:"以絲綢換取西域良馬，充實邊防騎兵",d:"軍威+16 國庫+6 武藝+4",f:s=>{s.gov.a+=16;s.gov.t+=6;s.體+=4},r:[["旁白","三千匹西域良馬入營，我朝騎兵戰力倍增，邊關固若金湯！"]]}]},
+ {id:"gov_drought",bg:"market",npc:"帝",ok:()=>s.post===2,
+  intro:["【北方大旱】入夏以來北方三省滴雨未降，田地龜裂，糧價蠢蠢欲動。","百姓期盼朝廷救濟，你決定親自籌畫抗旱。"],
+  o:[{n:"調撥國庫修建坎兒井與水車，根治旱患",d:"民心+16 國庫-6 學識+6",f:s=>{s.gov.p+=16;s.gov.t-=6;s.智+=6},r:[["旁白","清澈地下水湧入農田，不僅救活了今年秋收，更造福北方數代百姓！"]]},
+     {n:"免除災區賦稅並從江南海運糧草北上",d:"民心+14 國庫+4 人緣+6",f:s=>{s.gov.p+=14;s.gov.t+=4;s.緣+=6},r:[["旁白","滿載稻米的漕船日夜北上，糧價迅速回穩，災民無一人流離失所。"]]}]},
+ {id:"gov_pirate",bg:"market",npc:"青",ok:()=>s.post===2,
+  intro:["【海防急報】東南沿海出現海盜流竄劫掠商船，水師提督急電京城請示對策。","恰巧舊識陸青率江湖好漢前來效力，願隨水師出海清剿。"],
+  o:[{n:"增撥軍餉打造新式戰船，徹底清剿海盜",d:"軍威+16 國庫-5 賞銀600文",f:s=>{s.gov.a+=16;s.gov.t-=5;s.$+=600;s.aff.青+=8},r:[["旁白","新式樓船威震海疆，海盜老巢一舉覆滅，東南海上商路從此暢通無阻！"]]},
+     {n:"恩威並施，招安海盜首領改編為護航水師",d:"軍威+12 國庫+10 人緣+6",f:s=>{s.gov.a+=12;s.gov.t+=10;s.緣+=6},r:[["旁白","昔日海盜成了護航尖兵，不僅省下巨額軍費，海貿稅收還翻了一番！"]]}]},
+ {id:"gov_hoard",bg:"market",npc:"蘇",ok:()=>s.post===2&&(s.gov.t<70||turn>=58),
+  intro:["【奸商囤糧】京郊幾家豪商趁著換季暗中囤積居奇，導致市井米價一日三漲，百姓怨聲載道。","蘇媚早已查清他們所有秘密糧倉的位置。"],
+  o:[{n:"派官兵查封黑倉、平價拋售官糧",d:"民心+15 國庫+10 疲勞+5",f:s=>{s.gov.p+=15;s.gov.t+=10;s.壓+=5},r:[["旁白","官糧開倉平糶，奸商血本無歸乖乖認罰，百姓敲鑼打鼓稱頌聖明！"]]},
+     {n:"罰沒不義之財改設「常平倉」永保糧價穩定",d:"國庫+14 民心+12 學識+5",f:s=>{s.gov.t+=14;s.gov.p+=12;s.智+=5},r:[["旁白","常平倉制度落地，從此豐年收糧、荒年放糧，再無奸商敢興風作浪！"]]}]},
+
+ // 皇子成長接續線 (不重複，隨皇子年齡推進)
+ {id:"pr_travel",bg:"market",npc:"帝",ok:()=>s.prince>=2&&turn>=(s.prT>=0?s.prT+6:50),
+  intro:["【皇子成長・微服遊學】轉眼小皇子「"+(s.prName||"趙瑜")+"」已長成清秀少年，讀萬卷書不如行萬里路，他主動請求微服出宮遊學半月。","趙珩既放心不下又滿眼欣慰，轉頭徵詢你的意見。"],
+  o:[{n:"准許他輕裝簡從深入民間，暗中派人護衛",d:"皇子仁德+15 才智+10"+(s.post===2?" 民心+10":""),f:s=>{s.prS.德+=15;s.prS.智+=10;if(s.post===2)s.gov.p+=10},r:[["旁白","半月後"+s.prName+"曬黑了些許，卻帶回厚厚一本民情札記，條陳十策皆切中要害！"],["帝","（撫掌大笑）虎父無犬子，更像他母后這般通透！"]]},
+     {n:"親自陪同微服南下，重遊江南故里",d:"皇子三維各+8 疲勞-15 趙珩好感+10",f:s=>{s.prS.智+=8;s.prS.武+=8;s.prS.德+=8;s.壓-=15;s.aff.帝+=10},r:[["旁白","母子二人走過你當年長大的小巷、拜訪外公外婆，"+s.prName+"笑說這是他最快樂的一趟旅程。"]]}]},
+ {id:"pr_regent",bg:"court",npc:"帝",ok:()=>s.prince===3&&s.evDone.includes("pr_travel")&&turn>=56,
+  intro:["【東宮歷練・首度監國】太子「"+(s.prName||"趙瑜")+"」日漸沉穩，趙珩決定出巡祭祖半月，將京城日常政務首度交由太子監國、由你從旁把關！","面對第一樁棘手的宗室爭產案，太子回頭望向你尋求指點。"],
+  o:[{n:"放手讓他依法公斷，自己在背後替他撐腰",d:"皇子才智+15 仁德+12"+(s.post===2?" 國庫+8 民心+8":""),f:s=>{s.prS.智+=15;s.prS.德+=12;if(s.post===2){s.gov.t+=8;s.gov.p+=8}},r:[["旁白",s.prName+"不畏權貴、秉公斷案，朝中老臣紛紛折服，讚嘆東宮已有明君之風！"]]},
+     {n:"教他恩威並施，順勢整頓宗室紀律",d:"皇子武藝+12 才智+12"+(s.post===2?" 軍威+8 國庫+8":""),f:s=>{s.prS.武+=12;s.prS.智+=12;if(s.post===2){s.gov.a+=8;s.gov.t+=8}},r:[["旁白","一場風波化作立威之舉，趙珩回京後對母子二人的默契讚不絕口！"]]}]},
+ {id:"pr_bride",bg:"court",npc:"帝",ok:()=>s.prince===3&&s.evDone.includes("pr_regent")&&turn>=62,
+  intro:["【皇家喜事・東宮大婚】光陰荏苒，太子「"+(s.prName||"趙瑜")+"」已到議親之年，滿朝名門閨秀與江湖才女皆傾慕東宮風采。","趙珩笑著將畫卷遞給你：「當初朕娶你時不問出身、只看本心，這回太子的婚事，也由你替他把關吧。」"],
+  o:[{n:"擇江南書香才女，琴瑟和鳴、輔佐文治",d:"皇子才智+15 人緣+10"+(s.post===2?" 國庫+10 民心+10":""),f:s=>{s.prS.智+=15;s.緣+=10;if(s.post===2){s.gov.t+=10;s.gov.p+=10}},r:[["旁白","十里紅妝迎入東宮，新太子妃溫婉睿智，與"+s.prName+"相敬如賓，傳為朝野佳話！"]]},
+     {n:"擇將門英氣女俠，文武雙全、守護江山",d:"皇子武藝+15 武藝+6"+(s.post===2?" 軍威+12 民心+8":""),f:s=>{s.prS.武+=15;s.體+=6;if(s.post===2){s.gov.a+=12;s.gov.p+=8}},r:[["旁白","大婚當日英姿颯爽，將門與皇室同心協力，大朝江山更加穩如泰山！"]]},
+     {n:"尊重"+(s.prName||"趙瑜")+"心意，迎娶他在民間結識的賢淑姑娘",d:"皇子仁德+18 趙珩好感+15 疲勞-15",f:s=>{s.prS.德+=18;s.aff.帝+=15;s.壓-=15;if(s.post===2)s.gov.p+=15},r:[["旁白",s.prName+"激動地跪謝母后成全！民間佳話傳遍天下，人人都說這是一門最重情義的皇室！"]]}]}
+];}
+function annualEvDue(){
+ if(FEST[turn%12]||turn%6===0)return false;
+ if(turn-s.evLastT<4)return false;
+ const pool=getYearEvents().filter(e=>!s.evDone.includes(e.id)&&e.ok());
+ return pool.length>0&&(turn%12===2||turn%12===9||Math.random()<.4);
+}
+function annualEvent(next){
+ const pool=getYearEvents().filter(e=>!s.evDone.includes(e.id)&&e.ok());
+ if(!pool.length){next();return}
+ const E=pool[r(0,pool.length-1)],when=dateText(turn);
+ s.evDone.push(E.id);s.evLastT=turn;
+ setBg(E.bg||"market");
+ if(E.npc&&SPR[E.npc])showNpc(E.npc);
+ const intro=E.intro.map(t=>["旁白",t.replace(/趙瑜/g,s.prName||"趙瑜")]);
+ play(intro,()=>choose(E.o.map(o=>({n:o.n.replace(/趙瑜/g,s.prName||"趙瑜"),d:o.d})),true,k=>{
+  const o=E.o[k];o.f(s);clamp();
+  log.unshift(when+"｜年度事件："+o.n.replace(/趙瑜/g,s.prName||"趙瑜")+"。");hud();save();
+  play([...o.r,["旁白","（"+o.d+"）"]],next);
+ }));
 }
 function finale(){const n=nm(),e=ENDS.find(x=>x.ok(s));addSeen(e.id);
  titleCard("十九歲","三年過去了",()=>play([["旁白","三年過去，"+n+"已經長成亭亭玉立的姑娘。"],["女兒","爹、娘，謝謝你們這些年的照顧。"],["旁白",e.d]],()=>{
