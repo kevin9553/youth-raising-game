@@ -358,7 +358,8 @@ function renderSlots(){
 function seen(){try{return JSON.parse(localStorage.getItem("raise2_ends"))||[]}catch(e){return[]}}
 function addSeen(id){const a=seen();if(!a.includes(id)){a.push(id);try{localStorage.setItem("raise2_ends",JSON.stringify(a))}catch(e){}}}
 function clamp(){for(const k of["智","體","藝","緣"])s[k]=Math.max(0,s[k]);s.壓=Math.max(0,Math.min(100,s.壓));s.$=Math.max(0,s.$);for(const k in s.aff)s.aff[k]=Math.max(0,Math.min(100,s.aff[k]));if(s.gov)for(const k of["t","p","a"])s.gov[k]=Math.max(0,Math.min(100,s.gov[k]))}
-function dateText(t){const y=16+Math.floor(t/12);const cn=["十六","十七","十八","十九","二十","二十一","二十二","二十三","二十四","二十五"];return(cn[y-16]||y)+"歲・"+MONTHS[t%12]}
+function ageZh(a){const d="零一二三四五六七八九";if(a<20)return"十"+(a%10?d[a%10]:"");return d[Math.floor(a/10)]+"十"+(a%10?d[a%10]:"")}
+function dateText(t){return ageZh(16+Math.floor(t/12))+"歲・"+MONTHS[t%12]}
 function topStat(){return ["智","體","藝","緣"].reduce((a,k)=>s[k]>s[a]?k:a,"智")}
 function topNpc(){return s.lover||["墨","青","蕭","顧"].reduce((a,k)=>s.aff[k]>s.aff[a]?k:a,"墨")}
 function nm(){return $("nm").value.trim()||"小安"}
@@ -480,10 +481,10 @@ const SCN={
 let Q=[],after=null,typing=false,full="",mode="idle";
 const stage=$("stage"),dlg=$("dlg");
 const ro=new ResizeObserver(frame);ro.observe(stage);
-function hud(){clamp();const maxT=s.post===2?(s.endless?999:60):s.post===1?48:TURNS,done=turn>=maxT;
- $("date").textContent=done?(s.post===2?"二十一歲・盛世":s.post===1?"二十歲・終章":"三年期滿"):dateText(turn);
- $("clsl").textContent=s.post===2?("治國｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a):s.post===1?("續章："+(s.postRank||s.endTitle||cls().n)):("職業："+cls().n);
- $("term").style.width=(s.post===2?(s.endless?100:Math.min(100,(turn-48)/12*100)):s.post===1?((turn-TURNS)/12*100):(turn/TURNS*100))+"%";
+function hud(){clamp();const maxT=s.post===5?1e9:s.post===4?60:s.post===2?(s.endless?999:60):s.post===1?48:TURNS,done=turn>=maxT;
+ $("date").textContent=done?(s.post===4?"二十一歲・圓滿":s.post===2?"二十一歲・盛世":s.post===1?"二十歲・終章":"三年期滿"):dateText(turn);
+ $("clsl").textContent=s.post>=4?((s.post===5?"自由：":"二章：")+(s.postRank||s.endTitle||cls().n)):s.post===2?("治國｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a):s.post===1?("續章："+(s.postRank||s.endTitle||cls().n)):("職業："+cls().n);
+ $("term").style.width=(s.post===5?100:s.post===4?Math.min(100,(turn-48)/12*100):s.post===2?(s.endless?100:Math.min(100,(turn-48)/12*100)):s.post===1?((turn-TURNS)/12*100):(turn/TURNS*100))+"%";
  const m=s.$.toLocaleString()+" 文";$("money").textContent=m;$("money2").textContent=m;$("face").classList.toggle("tired",s.壓>=70&&!$("face").classList.contains("npcf"))}
 function panels(){
  loves();renderSlots();
@@ -522,14 +523,15 @@ function month(){hideNpc();setBg("room");hud();drawRoom();save();snap();atPrompt
  if(!s.post&&turn>=TURNS){finale();return}
  if(s.post===1&&turn>=48){postFinale();return}
  if(s.post===2&&!s.endless&&turn>=60){govFinale();return}
+ if(s.post===4&&turn>=60){grandFinale();return}
  const f=FEST[turn%12];
- const sub=f&&festDone!==turn?f.t:(s.post===2?(s.endless?"盛世治國・無盡篇":"治國篇 第 "+(turn-48+1)+" / 12 個月"):s.post===1?("續章 第 "+(turn-TURNS+1)+" / 12 個月"):("第 "+(turn+1)+" / "+TURNS+" 個月"));
+ const sub=f&&festDone!==turn?f.t:(s.post===5?("自由模式 第 "+(turn-60+1)+" 個月"):s.post===4?("第二續章 第 "+(turn-48+1)+" / 12 個月"):s.post===2?(s.endless?"盛世治國・無盡篇":"治國篇 第 "+(turn-48+1)+" / 12 個月"):s.post===1?("續章 第 "+(turn-TURNS+1)+" / 12 個月"):("第 "+(turn+1)+" / "+TURNS+" 個月"));
  titleCard(dateText(turn),sub,()=>{const go=()=>{if(f&&festDone!==turn)fest();else prompt()};const go2=()=>{if(pending())confess(go);else go()};const go3=()=>{if(clsDue())clsScene(go2);else go2()};if(govEvDue())govEvent(go3);else if(postEvDue())postEvent(go3);else if(scamDue())scam(go3);else if(empDue())empScene(go3);else if(empSummonDue())empSummon(go3,false);else if(suDue())suScene(go3);else if(brothelCompDue())brothelComp(go3);else if(daoDue())daoScene(go3);else go3()})}
 function prompt(){
  hideNpc();setBg("room");if(sick){sickMonth();return}
  atPrompt=true;snap();speaker("女兒");type("「"+PROMPT+"」");mode="choose";
  const canDate=Object.keys(ROM).some(k=>s.aff[k]>=30);
- const list=ACTS.filter(a=>(!a.empOnly||s.emp===2)&&(!a.postOnly||s.post===1)&&(!a.govOnly||s.post===2));
+ const list=ACTS.filter(a=>(!a.empOnly||s.emp===2)&&(!a.postOnly||s.post===1||s.post>=4)&&(!a.govOnly||s.post===2));
  choose(list.map(a=>{let n=a.n,d=a.d;if(a.id==="post_act"){const pa=postActInfo();n=pa.n;d=pa.d}return{n,d:a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}}),false,k=>{atPrompt=false;act(list[k].id)})}
 function sickMonth(){const n=nm(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
  play([["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]],()=>{turn++;month()})}
@@ -776,7 +778,7 @@ function postActFlow(next){
  L.push(["旁白","（"+got.join("、")+"）"]);
  play(L,next);
 }
-function postEvDue(){return s.post===1&&((turn===39&&s.postEv<1)||(turn===42&&s.postEv<2)||(turn===45&&s.postEv<3))}
+function postEvDue(){return(s.post===1&&((turn===39&&s.postEv<1)||(turn===42&&s.postEv<2)||(turn===45&&s.postEv<3)))||(s.post===4&&((turn===51&&s.postEv<4)||(turn===55&&s.postEv<5)||(turn===58&&s.postEv<6)))}
 function postEvent(next){
  const n=nm(),when=dateText(turn),rt=postRoute();
  if(turn===39){s.postEv=1;
@@ -825,7 +827,7 @@ function postEvent(next){
      play([["女兒","還是家裡的飯菜最香了！"],["旁白","（疲勞 -20、人緣 +8）"]],next)}
     else{s.$+=400;s.緣+=10;s.壓-=10;log.unshift(when+"｜回家省親孝敬父母，爹娘欣慰不已。");clamp();hud();save();
      play([["旁白","爹娘笑著收下心意，轉頭又悄悄塞給她一包壓箱底的銀子當作盤纏。"],["女兒","爹、娘，你們也要保重身體喔！"],["旁白","（銀錢 +400、人緣 +10、疲勞 -10）"]],next)}}))}
- else{s.postEv=3;
+ else if(turn===45){s.postEv=3;
   if(rt==="dual"){setBg("brothel");showNpc("帝");
    play([["旁白","深秋十月，金殿頒下冊封大典詔書——"+n+"協理六宮有功，正式受封為「一代賢后」；與此同時，醉月樓也已在京城與江南開枝散葉！"],["帝","（夜裡微服溜進醉月樓雅座，笑著替她沏茶）白天戴鳳冠理朝政，晚上換紅衣看帳本，朕的賢后可還樂在其中？"]],
     ()=>choose([{n:"戴鳳冠、掌醉月——白日賢后，夜裡樓主！",d:"稱號「賢后兼醉月樓主」、銀錢 +2000、好感 +20"},{n:"將醉月樓升格為「御前雅樂坊」，納入皇家名下",d:"稱號「御前雅閣賢后」、銀錢 +1800、人緣 +20"}],true,k=>{
@@ -855,6 +857,76 @@ function postEvent(next){
     ()=>{s.postRank="名留青史・"+s.endTitle;s.$+=1000;s.緣+=15;log.unshift(when+"｜獲頒金字匾額，名滿天下！");clamp();hud();save();
      play([["旁白","（獲得稱號「"+s.postRank+"」、銀錢 +1000、人緣 +15）"]],next)})}
  }
+ else if(turn===51){s.postEv=4;
+  if(rt==="palace"||rt==="dual"){setBg("court");showNpc("帝");
+   play([["旁白","二十歲暮春，西域與南洋諸國使節齊聚京城朝賀。國宴之上，異邦使臣獻上一曲奇調，竟揚言大朝無人能和。"],["帝","（側首含笑望向她）愛妃，這場大國顏面，可願替朕鎮住全場？"]],
+    ()=>choose([{n:"登台撫琴和曲，壓過異邦樂師",d:"才藝 +10、趙珩好感 +15、賞銀 1000 文"},{n:"以詩詞機鋒折服使節",d:"學識 +10、人緣 +10、賞銀 800 文"}],true,k=>{
+     if(k===0){s.藝+=10;s.aff.帝+=15;s.$+=1000;log.unshift(when+"｜國宴之上以琴音壓服外邦使節，威震四夷（賞銀 1000 文）。");clamp();hud();save();
+      play([["旁白","清越琴聲響徹金殿，外邦使臣聽得目瞪口呆，紛紛起身躬身行禮。"],["帝","（龍顏大悅）好！有愛妃在，何懼四方來朝！"],["旁白","（才藝 +10、趙珩好感 +15、銀錢 +1000）"]],next)}
+     else{s.智+=10;s.緣+=10;s.$+=800;log.unshift(when+"｜國宴之上以才學折服外邦使節，揚我國威（賞銀 800 文）。");clamp();hud();save();
+      play([["旁白",n+"出口成章、氣度雍容，使節們讚嘆不已，直呼大朝人才輩出。"],["女兒","此乃我朝文風之盛，使臣過獎了。",bounce],["旁白","（學識 +10、人緣 +10、銀錢 +800）"]],next)}}))}
+  else if(rt==="brothel"){setBg("brothel");showNpc("花");
+   play([["旁白","二十歲暮春，江南「百花盛會」開鑼，各州名樓齊聚爭奪「天下第一雅閣」金匾。"],["花","丫頭，這塊金匾一掛上去，咱們醉月樓可就真正名垂青史了！"]],
+    ()=>choose([{n:"推出全新編排的壓軸歌舞大戲",d:"才藝 +10、收益 +1200 文、疲勞 +8"},{n:"廣邀文壇名家舉辦江南詩會",d:"學識 +8、人緣 +12、收益 +900 文"}],true,k=>{
+     if(k===0){s.藝+=10;s.$+=1200;s.壓+=8;log.unshift(when+"｜百花盛會壓軸大戲驚豔全場，奪下「天下第一雅閣」金匾（收益 1200 文）。");clamp();hud();save();
+      play([["旁白","燈火輝映下，醉月樓的壓軸大戲讓滿城名流流連忘返，金匾順利收入囊中！"],["女兒","花娘，我們做到了！",bounce],["旁白","（才藝 +10、銀錢 +1200、疲勞 +8）"]],next)}
+     else{s.智+=8;s.緣+=12;s.$+=900;log.unshift(when+"｜百花盛會主辦江南詩會，贏得文壇一致推崇（收益 900 文）。");clamp();hud();save();
+      play([["旁白","文人雅士紛紛題詩留念，醉月樓從此成了江南第一風雅聖地。"],["花","（欣慰大笑）這輩子能遇見你，真是我的福氣！"],["旁白","（學識 +8、人緣 +12、銀錢 +900）"]],next)}}))}
+  else if(rt==="love"){const p=NPCS.find(x=>x.id===s.lover);setBg("market");if(SPR[s.lover])showNpc(s.lover);
+   play([["旁白","二十歲暮春，春暖花開。"+p.n+"特地放下手邊事務，牽著她的手來到江南水鄉踏青散心。"],[s.lover,"這一年你辛苦了，今日什麼都別想，只管好好玩個痛快。"]],
+    ()=>choose([{n:"泛舟湖上，共賞十里桃花",d:"疲勞 -20、好感 +15、才藝 +5"},{n:"逛遍水鄉市集，添購新衣與家什",d:"疲勞 -15、好感 +12、人緣 +8"}],true,k=>{
+     if(k===0){s.壓-=20;s.aff[s.lover]+=15;s.藝+=5;log.unshift(when+"｜與"+p.n+"泛舟賞花，歲月靜好。");clamp();hud();save();
+      play([["旁白","桃花瓣隨風飄落船頭，兩人相視而笑，彷彿回到了初遇那年。"],["女兒","有你在身邊，哪裡都是最美的風景。",bounce],["旁白","（疲勞 -20、"+p.n+"好感 +15、才藝 +5）"]],next)}
+     else{s.壓-=15;s.aff[s.lover]+=12;s.緣+=8;log.unshift(when+"｜與"+p.n+"同遊水鄉市集，滿載而歸。");clamp();hud();save();
+      play([["旁白","街坊小販見兩人如此恩愛，紛紛笑著多送了些點心果子。"],[s.lover,"只要你開心，再多東西我都替你拎著。"],["旁白","（疲勞 -15、"+p.n+"好感 +12、人緣 +8）"]],next)}}))}
+  else{setBg("court");
+   play([["旁白","二十歲暮春，慕名而來的年輕學子與江湖後輩擠滿了門庭，都想拜在「"+s.endTitle+"」門下學藝！"],["女兒","沒想到當年那個懵懂的小姑娘，如今也能當人師父了呢。"]],
+    ()=>choose([{n:"開門授徒，傾囊相授",d:"學識 +8、人緣 +10、銀錢 +700"},{n:"精挑細選，只收一名關門弟子",d:"武藝 +8、才藝 +8、銀錢 +500"}],true,k=>{
+     if(k===0){s.智+=8;s.緣+=10;s.$+=700;log.unshift(when+"｜開門授徒，桃李滿江南（銀錢 +700）。");clamp();hud();save();
+      play([["旁白","門下弟子勤奮好學，她的名號隨著弟子們傳遍了大江南北。"],["旁白","（學識 +8、人緣 +10、銀錢 +700）"]],next)}
+     else{s.體+=8;s.藝+=8;s.$+=500;log.unshift(when+"｜收下天賦出眾的關門弟子，薪火相傳（銀錢 +500）。");clamp();hud();save();
+      play([["旁白","這位弟子天資聰穎，將她的拿手絕活學了個十成十。"],["旁白","（武藝 +8、才藝 +8、銀錢 +500）"]],next)}}))}
+ }
+ else if(turn===55){s.postEv=5;setBg("court");
+  const friends=NPCS.filter(p=>!p.hide&&s.aff[p.id]>=30).slice(0,3).map(p=>p.n);
+  const ftxt=friends.length?friends.join("、")+"等昔日故友":"阿蓮與昔日街坊故友";
+  play([["旁白","二十歲仲秋，月圓人團圓。"+n+"設下中秋茶宴，竟把"+ftxt+"全都請了回來！"],["旁白","眾人圍坐賞月，聊起十六歲那年剛踏出家門的青澀模樣，庭院裡笑聲此起彼落。"],["女兒","謝謝大家這幾年一直陪在我身邊，敬我們的情誼！",bounce]],
+   ()=>{s.壓-=20;s.緣+=12;s.$+=300;log.unshift(when+"｜中秋設宴與"+ftxt+"重逢共敘舊情，賓主盡歡。");clamp();hud();save();
+    play([["旁白","（疲勞 -20、人緣 +12、故友賀禮 300 文）"]],next)})}
+ else{s.postEv=6;
+  if(rt==="palace"||rt==="dual"){setBg("court");showNpc("帝");
+   play([["旁白","二十歲冬月，初雪紛飛。這兩年她與聖上勵精圖治、減免賦稅，百姓安居樂業，史官提筆將她的賢名載入青史。"],["帝","（將一件狐裘披在她肩上）這萬里山河，一半是朕的，一半是你的。"]],
+    ()=>{s.postRank=s.postRank==="一代賢后"?"千古賢后":"盛世皇貴妃";s.aff.帝+=20;s.$+=2000;log.unshift(when+"｜賢名載入史冊，獲譽「"+s.postRank+"」！" );clamp();hud();save();
+     play([["女兒","能與陛下共看這盛世白雪，臣妾此生無憾。",bounce],["旁白","（終極稱號「"+s.postRank+"」、賞銀 2000 文）"]],next)})}
+  else if(rt==="brothel"){setBg("brothel");showNpc("花");
+   play([["旁白","二十歲冬月，醉月樓已成天下第一名樓，她親手調教出的新秀也已能獨當一面。"],["花","丫頭，咱們的傳奇，往後一百年都會有人傳唱呢！"]],
+    ()=>{s.postRank="傳奇雅閣總東家";s.$+=2500;s.藝+=10;log.unshift(when+"｜醉月樓名震天下，榮登「傳奇雅閣總東家」！" );clamp();hud();save();
+     play([["女兒","敬醉月樓，也敬我們最燦爛的年華！",bounce],["旁白","（終極稱號「傳奇雅閣總東家」、分紅 2500 文）"]],next)})}
+  else if(rt==="love"){const p=NPCS.find(x=>x.id===s.lover);setBg("room");if(SPR[s.lover])showNpc(s.lover);
+   play([["旁白","二十歲冬月，屋內炭火暖融融的。一家人迎來了最圓滿的團聚時刻，笑聲傳遍整條巷子。"],[s.lover,"（滿眼溫柔）謝謝你，給了我一個這麼溫暖的家。"]],
+    ()=>{s.postRank="歲月靜好・百年佳偶";s.aff[s.lover]+=20;s.壓-=20;log.unshift(when+"｜與"+p.n+"家庭圓滿，歲月靜好。");clamp();hud();save();
+     play([["女兒","往後的每一個冬天，我們都要這樣一起過。",bounce],["旁白","（終極稱號「歲月靜好・百年佳偶」、疲勞 -20）"]],next)})}
+  else{setBg("court");
+   play([["旁白","二十歲冬月，"+n+"的名字早已家喻戶曉，無論江湖還是朝堂，無人不敬她三分。"],["女兒","回頭看看這五年，我真的活成了自己最喜歡的樣子！",bounce]],
+    ()=>{s.postRank="一代宗師・"+s.endTitle;s.$+=2000;s.緣+=15;log.unshift(when+"｜名震朝野，獲譽「"+s.postRank+"」！" );clamp();hud();save();
+     play([["旁白","（終極稱號「"+s.postRank+"」、銀錢 +2000）"]],next)})}
+ }
+}
+function startPost2(){
+ const n=nm(),rt=postRoute();s.post=4;turn=48;
+ log.unshift("二十歲・正月｜開啟第二續章：邁向二十一歲的傳奇之路。");save();
+ setBg(rt==="brothel"?"brothel":(rt==="palace"||rt==="dual")?"court":"market");
+ if(rt==="palace"||rt==="dual")showNpc("帝");else if(rt==="brothel")showNpc("花");else if(rt==="love"&&SPR[s.lover])showNpc(s.lover);
+ play([["旁白","二十歲的新年鐘聲敲響，"+n+"的故事還在繼續書寫。"],["女兒","新的一年，會有什麼樣的風景在等著我呢？",bounce],["旁白","（第二續章開啟！接下來一年將迎來更多盛大事件，並通往二十一歲大結局與自由模式。）"]],month);
+}
+function grandFinale(){
+ const n=nm(),title=s.postRank||s.endTitle||cls().n;
+ const desc="從十六歲懵懂初開，到二十一歲名動天下的「"+title+"」，整整五年的光陰裡，"+n+"留下了無數動人的回憶。接下來，您也可以開啟自由模式，繼續陪伴她度過往後的歲月。";
+ titleCard("二十一歲・大結局","五年光陰・傳奇永存",()=>play([["旁白","五載春秋轉瞬即逝，"+n+"迎來了二十一歲生辰。"],["女兒","爹、娘，無論走多遠，我永遠都是你們的小安！",bounce],["旁白",desc]],()=>{
+  const c=$("endcard");c.innerHTML=`<span class="tag hid">二十一歲・圓滿大結局</span><h3></h3><p></p><div class="endstats">${STATS.slice(0,4).map(([k,nn])=>`<div>${nn}<b>${s[k]}</b></div>`).join("")}<div>疲勞<b>${s.壓}</b></div><div>銀錢<b>${s.$.toLocaleString()}</b></div></div><p class="muted">已收集結局 ${seen().length} / ${ENDS.length}</p><p style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="freeMode">開啟自由模式（無限續玩）</button><button class="btn ghost" id="again">重新開始新的人生</button></p>`;
+  c.querySelector("h3").textContent=n+"的傳奇：「"+title+"」";c.querySelector("p").textContent=desc;$("pFin").classList.add("on");
+  $("freeMode").onclick=()=>{$("pFin").classList.remove("on");s.post=5;turn=Math.max(turn,60);log.unshift("二十一歲・正月｜開啟自由模式，無期限繼續陪伴成長。");save();toast("已開啟自由模式！");month()};
+  $("again").onclick=()=>{$("pFin").classList.remove("on");fresh();save();month()}}));
 }
 function postFinale(){
  const n=nm(),rt=postRoute(),title=s.postRank||s.endTitle||cls().n;
@@ -864,9 +936,10 @@ function postFinale(){
   :rt==="love"?"二十歲的"+n+"與心愛之人琴瑟和鳴、歲月靜好，把平凡的日子過成了人人稱羨的模樣。"
   :"二十歲的"+n+"早已獨當一面，以「"+title+"」之名走遍大江南北，活出了最耀眼的人生。";
  titleCard("二十歲・終章","四年光陰・圓滿落幕",()=>play([["旁白","轉眼又是一年，"+n+"迎來了二十歲生辰。"],["女兒","爹、娘，這四年的每一步，我都走得很開心。謝謝你們！",bounce],["旁白",desc]],()=>{
-  const c=$("endcard");c.innerHTML=`<span class="tag hid">二十歲・續章終局</span><h3></h3><p></p><div class="endstats">${STATS.slice(0,4).map(([k,nn])=>`<div>${nn}<b>${s[k]}</b></div>`).join("")}<div>疲勞<b>${s.壓}</b></div><div>銀錢<b>${s.$.toLocaleString()}</b></div></div><p class="muted">已收集結局 ${seen().length} / ${ENDS.length}</p><p style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="startGov">進入治國篇（二十歲起治理國家）</button><button class="btn ghost" id="again">重新開始新的人生</button></p>`;
+  const c=$("endcard");c.innerHTML=`<span class="tag hid">二十歲・續章終局</span><h3></h3><p></p><div class="endstats">${STATS.slice(0,4).map(([k,nn])=>`<div>${nn}<b>${s[k]}</b></div>`).join("")}<div>疲勞<b>${s.壓}</b></div><div>銀錢<b>${s.$.toLocaleString()}</b></div></div><p class="muted">已收集結局 ${seen().length} / ${ENDS.length}</p><p style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${(rt==="palace"||rt==="dual")?'<button class="btn" id="startGov">進入治國篇（二十歲起治理國家）</button>':""}<button class="btn" id="afterStory2">繼續二十歲後的故事（第二續章）</button><button class="btn ghost" id="again">重新開始新的人生</button></p>`;
   c.querySelector("h3").textContent=n+"的終章：「"+title+"」";c.querySelector("p").textContent=desc;$("pFin").classList.add("on");
-  $("startGov").onclick=()=>{$("pFin").classList.remove("on");startGov()};
+  if($("startGov"))$("startGov").onclick=()=>{$("pFin").classList.remove("on");startGov()};
+  $("afterStory2").onclick=()=>{$("pFin").classList.remove("on");startPost2()};
   $("again").onclick=()=>{$("pFin").classList.remove("on");fresh();save();month()}}));
 }
 function startGov(){
