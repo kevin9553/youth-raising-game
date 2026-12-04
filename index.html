@@ -365,9 +365,21 @@ const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
 const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 let s,turn,sick,log,festDone,hop=false,typer=0,ckpt=null,atPrompt=false,gen=0;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,宇:0,燁:0,泰:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
+function fresh(){s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,宇:0,燁:0,泰:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙承燁",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,ts:Date.now(),ends:seen()}}
-function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);if(s.prince>=2){if(s.prBorn==null)s.prBorn=s.prT>=0?s.prT:turn;s.queen=1;s.prName="趙承燁"}if(s.futT==null)s.futT=-1;for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","宇","燁","泰"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
+function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);if(s.prince>=2){if(s.prBorn==null)s.prBorn=s.prT>=0?s.prT:turn;s.queen=1;s.prName="趙承燁"}if(s.futT==null)s.futT=-1;migrateOld();for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","宇","燁","泰"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
+function migrateOld(){
+ if(s.endTitle==="御前寵妃")s.endTitle="御前貴妃";
+ const pal=s.emp===2||s.endId==="emp_consort"||s.endId==="consort";
+ if(pal&&s.post>=1&&(s.prince>=2||(s.post>=2&&s.post!==6)||/后/.test(s.postRank||"")))s.queen=1;
+ if(pal&&s.post===6)s.queen=1;
+ if(s.queen){
+  if(s.postRank)s.postRank=({"傾城皇貴妃":"一代賢后","盛世皇貴妃":"千古賢后"})[s.postRank]||s.postRank.replace("貴妃","賢后").replace("寵妃","賢后");
+  else if(s.post>=2)s.postRank=s.dual?"賢后兼醉月樓主":"一代賢后";
+ }
+ if(s.post!==6&&!s.mig2){for(const k of["shuEv","xianEv","liEv","ruEv","yeEv","taiEv"])s[k]=0;}
+ s.mig2=1;
+}
 function snap(){ckpt=JSON.stringify({s,turn,sick,log,festDone})}
 function slotState(){const d=packState();if(ckpt)Object.assign(d,JSON.parse(ckpt));return d}
 function resumeAt(){gen++;$("title").classList.remove("on");clearInterval(typer);typing=false;Q=[];after=null;mode="idle";atPrompt=false;$("choices").className="choices";$("choices").innerHTML=""}
@@ -1213,23 +1225,22 @@ function princeEvent(next){
    ["旁白","十月懷胎，一朝分娩。伴隨著一聲響亮清脆的啼哭，椒房殿內傳來天大的喜訊——"],
    ["旁白","大皇子平安降生，眉眼俊秀、哭聲洪亮，滿朝文武齊賀天家添丁！"],
    ["帝","（抱著襁褓中的大皇子，眼中滿是柔情與驕傲）你看，他的眼睛長得真像你。就叫他「趙承燁」，承繼天命、光耀四方。"],
-   ["帝","傳朕旨意——"+n+"誕育皇長子有功，即日冊立為皇后，正位中宮、母儀天下！"],
-   ["旁白","鳳冠霞帔、百官朝賀，"+n+"自此成為大朝的皇后。"],
+   ...(s.queen?[]:[["帝","傳朕旨意——"+n+"誕育皇長子有功，即日冊立為皇后，正位中宮、母儀天下！"],["旁白","鳳冠霞帔、百官朝賀，"+n+"自此成為大朝的皇后。"]]),
    ["帝","皇后，對承燁你最想許下什麼心願？"]
   ],()=>choose([
    {n:"願他才智過人、勤學明理",d:"皇子初始才智 +15，解鎖「教導皇子」行程"},
    {n:"願他英武不凡、能護家國",d:"皇子初始武藝 +15，解鎖「教導皇子」行程"},
    {n:"願他仁心濟世、愛民如子",d:"皇子初始仁德 +15，解鎖「教導皇子」行程"}
   ],true,k=>{
-   s.prName="趙承燁";s.prBorn=turn;s.queen=1;
+   const wasQ=s.queen;s.prName="趙承燁";s.prBorn=turn;s.queen=1;
    if(s.postRank)s.postRank=({"傾城皇貴妃":"一代賢后","盛世皇貴妃":"千古賢后"})[s.postRank]||s.postRank.replace("貴妃","賢后");
    if(k===0)s.prS.智+=15;else if(k===1)s.prS.武+=15;else s.prS.德+=15;
    s.aff.帝+=20;s.緣+=10;s.$+=1200;
-   log.unshift(when+"｜誕下大皇子「趙承燁」，冊立為皇后！解鎖「教導皇子」行程。");clamp();hud();save();
+   log.unshift(when+"｜誕下大皇子「趙承燁」"+(wasQ?"":"，冊立為皇后")+"！解鎖「教導皇子」行程。");clamp();hud();save();
    play([
     ["女兒",["願承燁一生平安順遂、勤學明理，不負天家期望。","願承燁長成能護家國的好男兒。","願承燁心懷百姓、仁厚待人。"][k],bounce],
     ["帝","（朗聲大笑）好！從今往後，我們一起把承燁好好撫養長大。"],
-    ["旁白","（冊立為皇后！解鎖每月行程「教導皇子」！趙珩好感 +20、人緣 +10、賞銀 1200 文）"]
+    ["旁白","（"+(wasQ?"":"冊立為皇后！")+"解鎖每月行程「教導皇子」！趙珩好感 +20、人緣 +10、賞銀 1200 文）"]
    ],next);
   }));
  }else{
