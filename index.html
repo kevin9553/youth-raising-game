@@ -448,8 +448,8 @@ function drawRoom(){
  const gb=$("gb");if(hop){gb.classList.remove("hop");void gb.offsetWidth;gb.classList.add("hop")}
  $("world").classList.toggle("night",n);
 }
-const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:"bg_tea.webp",brothel:"bg_brothel.webp"};let curBg="room",warLook=false;
-function setBg(k){if(!BG[k]||k===curBg)return;const wasB=curBg==="brothel";curBg=k;const a=$("bgA"),b=$("bgB"),on=a.classList.contains("on")?a:b,off=on===a?b:a;off.src=BG[k];off.classList.toggle("day",k==="room"||k==="market");off.classList.add("on");on.classList.remove("on");if(wasB||k==="brothel")drawRoom()}
+const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:"bg_tea.webp",brothel:"bg_brothel.webp",garden:"bg_garden.jpg",drill:"bg_drill.jpg",frontier:"bg_frontier.jpg",bedchamber:"bg_bedchamber.jpg",tent:"bg_tent.jpg"};let curBg="room",warLook=false;
+function setBg(k){if(!BG[k]||k===curBg)return;const wasB=curBg==="brothel";curBg=k;const a=$("bgA"),b=$("bgB"),on=a.classList.contains("on")?a:b,off=on===a?b:a;off.src=BG[k];off.classList.toggle("day",["room","market","garden","drill","frontier","bedchamber"].includes(k));off.classList.add("on");on.classList.remove("on");if(wasB||k==="brothel")drawRoom()}
 function place(el,sp,x,z){let w,hh,y;if(sp&&sp.full){hh=sp.full;w=hh*sp.ar;y=RH/2-hh/2}else if(sp){hh=sp.vis;w=hh*sp.ar;y=RH/2-LIFT-hh/2}else{hh=GH;w=GH*.631;y=RH/2-GH/2}
  el.style.width=w.toFixed(0)+"px";el.style.height=hh.toFixed(0)+"px";el.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y.toFixed(0)}px,${z}px)`;el.classList.toggle("cut",!!sp&&!sp.full)}
 function showNpc(id){if(id==="帝"&&s.empArc>=2)id="";const el=$("npc3"),sp=SPR[id];if(!el)return;if(!sp){hideNpc();return}$("npcimg").src=sp.img;place(el,sp,125,-120);el.classList.toggle("blend",!!sp.blend);el.classList.add("on");CAM.npc=true}
@@ -1464,7 +1464,8 @@ function annualEvent(next){
  const E=pool[r(0,pool.length-1)],when=dateText(turn);
  s.evDone.push(E.id);s.evLastT=turn;
  if(["hong_ambush","hong_couple","ye_border","ye_banquet","gov_pirate"].includes(E.id)&&s.empArc>=2){warLook=true;drawRoom()}
- setBg(E.bg||"market");
+ const eBg=E.id==="hong_ambush"?"frontier":(["hong_couple","ye_banquet"].includes(E.id)?"drill":(E.id==="li_hunt"?"tent":(["gui_clash","tai_three"].includes(E.id)?"garden":(E.bg||"market"))));
+ setBg(eBg);
  if(E.npc&&SPR[E.npc])showNpc(E.npc);
  const intro=E.intro.map(t=>["旁白",t.replace(/趙瑜/g,s.prName||"趙瑜")]);
  play(intro,()=>choose(E.o.map(o=>({n:o.n.replace(/趙瑜/g,s.prName||"趙瑜"),d:o.d})),true,k=>{
@@ -1483,7 +1484,7 @@ function shuEvDue(){
 }
 function shuStoryEvent(next){
  const n=nm(),when=dateText(turn),rt=postRoute();
- setBg("court");showNpc("淑");
+ setBg("bedchamber");showNpc("淑");
  if(s.shuEv===0){
   s.shuEv=1;
   play([
@@ -1521,7 +1522,7 @@ function shuStoryEvent(next){
 }
 function shuTeaFlow(next){
  const n=nm(),when=dateText(turn),rt=postRoute();
- setBg("court");showNpc("淑");
+ setBg("bedchamber");showNpc("淑");
  if(s.shuEv===0){shuStoryEvent(next);return}
  play([["旁白",when+"，"+n+"來到永和宮拜訪淑妃溫婉儀。殿內鎏金香爐嫋嫋生煙，清幽雅致。"],["淑","（含笑斟茶）妹妹來了？今日想學些調香醫理，還是聊聊宮裡宮外的趣事？"]],
   ()=>choose([
@@ -1650,7 +1651,7 @@ function liEvDue(){
 }
 function liStoryEvent(next){
  const n=nm(),when=dateText(turn),rt=postRoute();
- setBg("court");showNpc("麗");
+ setBg("garden");showNpc("麗");
  if(s.liEv===0){
   s.liEv=1;
   play([
@@ -1687,7 +1688,7 @@ function liStoryEvent(next){
 }
 function liDanceFlow(next){
  const n=nm(),when=dateText(turn),rt=postRoute();
- setBg("court");showNpc("麗");
+ setBg(rt==="dual"?"tent":"garden");showNpc("麗");
  if(s.liEv===0){liStoryEvent(next);return}
  play([["旁白",when+"，"+n+"來到明月殿找麗妃月華。殿內鋪著西域織金地毯，胡琴與手鼓聲熱情奔放。"],["麗","（笑著拋來一條金鈴絲帶）妹妹來得正好！今天想練西域胡旋舞，還是聊聊宮裡的八卦？"]],
   ()=>choose([
@@ -1829,7 +1830,7 @@ function yeEvDue(){
 }
 function yeStoryEvent(next){
  const n=nm(),when=dateText(turn);
- setBg("market");showNpc("燁");
+ setBg("drill");showNpc("燁");
  if(s.yeEv===0){
   s.yeEv=1;
   play([
@@ -1866,7 +1867,7 @@ function yeStoryEvent(next){
 }
 function yeDrillFlow(next){
  const n=nm(),when=dateText(turn);
- setBg("market");showNpc("燁");
+ setBg("drill");showNpc("燁");
  if(s.yeEv===0){yeStoryEvent(next);return}
  play([["旁白",when+"，"+n+"來到京郊軍營，向大皇子趙承燁請益武略。校場上將士操練聲震天，他正按劍巡視。"],["燁","（轉身見了你，神色沉穩）來了？今日要練實戰劍術，還是進帳推演沙盤兵法？"]],
   ()=>choose([
@@ -2041,7 +2042,7 @@ function empArcEvent(next){
   }));
  }else{
   s.empArc=3;
-  warLook=true;setBg("market");showNpc("燁");drawRoom();
+  warLook=true;setBg("frontier");showNpc("燁");drawRoom();
   play([
    ["旁白","【威震塞外・統領番地】連戰連捷之下，"+n+"率領的大軍已徹底擊潰番邦聯軍，西域與北疆各部首領紛紛解甲投降、獻上降表與地圖！"],
    ["燁","（單膝拱手，眼中滿是敬服）監國殿下用兵如神，自今日起，塞外千里番地盡歸我朝版圖，萬部皆尊殿下為「天可汗・女帥」！"],
@@ -2057,7 +2058,7 @@ function empArcEvent(next){
 }
 function regentWarFlow(next){
  const n=nm(),when=dateText(turn);
- warLook=true;setBg("market");showNpc("纓");drawRoom();
+ warLook=true;setBg("frontier");showNpc("纓");drawRoom();
  const targets=["北疆狼族番部","西域樓蘭古城","南疆瘴癘諸部","大漠黑水番邦"];
  const target=targets[(s.vassal||0)%targets.length];
  play([
@@ -2093,7 +2094,7 @@ function regentWarFlow(next){
 }
 function haremRuleFlow(next){
  const n=nm(),when=dateText(turn);
- setBg("court");
+ setBg("bedchamber");
  play([["旁白",when+"，"+n+"巡視後宮，皇帝親納的三位新嬪妃——貴妃秦瑤華、德妃林清漪、宸妃崔明薇各自盤踞一宮、暗潮湧動。"],["女兒","今天該先去見哪一位嬪妃呢？"]],
  ()=>choose([
   {n:"赴緋雲殿敲打「貴妃・秦瑤華」（外戚寵妃）",d:"學識 +6、人緣 +5、銀錢 +400"+(s.post===2?"、國庫 +5":"")},
@@ -2136,7 +2137,7 @@ function hongEvDue(){
 function hongStoryEvent(next){
  const n=nm(),when=dateText(turn);
  s.hongEv=1;
- setBg("market");showNpc("纓");
+ setBg("drill");showNpc("纓");
  play([
   ["旁白","京郊大營校場上傳來一陣清脆馬蹄聲。只見一名高束馬尾、繫著紅髮帶的絕色女將翻身下馬——她身披與大皇子趙承燁同款的暗紅玄金龍紋鱗甲，右手緊握紅纓長槍、左手按劍，英姿颯爽又明豔動人。"],
   ["旁白","原來她正是大皇子趙承燁最寵愛的妃子——將門出身、能陪著上陣殺敵的「霍紅纓」！"],
@@ -2154,7 +2155,7 @@ function hongStoryEvent(next){
 }
 function hongSparFlow(next){
  const n=nm(),when=dateText(turn);
- warLook=true;setBg("market");showNpc("纓");drawRoom();
+ warLook=true;setBg("drill");showNpc("纓");drawRoom();
  if(s.hongEv===0){hongStoryEvent(next);return}
  play([["旁白",when+"，"+n+"來到京郊軍營找大皇子寵妃霍紅纓。她正甩著紅纓長槍操練女騎兵，見你到來頓時展顏一笑。"],["纓","來得正好！今天想跟本妃切磋槍劍，還是商議出征番地的奇襲陣法？"]],
   ()=>choose([
