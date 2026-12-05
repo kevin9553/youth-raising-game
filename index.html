@@ -379,15 +379,16 @@ const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
 const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 let s,turn,sick,log,festDone,hop=false,typer=0,ckpt=null,atPrompt=false,gen=0;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fresh(){s={queen:0,智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
+function fresh(){s={queen:0,empForce:0,empForceT:-1,智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,ts:Date.now(),ends:seen()}}
 function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","貴","德","宸","宇","燁","纓","泰"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(s.empArc==null)s.empArc=0;if(s.empArcT==null)s.empArcT=-1;if(s.vassal==null)s.vassal=0;if(s.hongEv==null)s.hongEv=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);migrateOld();return true}
 function migrateOld(){
  if(s.queen==null)s.queen=0;
+ if(s.empForce==null){s.empForce=s.empArc>=1?1:0;s.empForceT=s.empArc>=1?s.empArcT:-1}
  if(s.endTitle==="御前貴妃")s.endTitle="御前寵妃";
  if(s.post===6)s.post=5;
  if(s.prName==="趙承燁")s.prName="趙瑜";
- if(s.empArc===1&&s.empArcT>=60){s.empArc=0;s.empArcT=-1}
+ if(s.empArc===1&&s.empArcT>=60){s.empArc=0;s.empArcT=-1;s.empForce=0;s.empForceT=-1}
  const pal=s.emp===2||s.endId==="emp_consort"||s.endId==="consort";
  if(pal&&s.prince>=2)s.queen=1;
  if(s.queen&&/貴妃/.test(s.postRank||""))s.postRank=({"傾城皇貴妃":"一代賢后","盛世皇貴妃":"千古賢后"})[s.postRank]||s.postRank.replace("皇貴妃","賢后").replace("貴妃","賢后");
@@ -1985,8 +1986,10 @@ function empArcEvDue(){
  if(FEST[turn%12]||turn%6===0)return false;
  // 階段1：皇帝花心廣納三妃，甚至連皇子的妃子（如妃）都玩弄
  if(s.empArc===0&&turn>=43&&turn<60)return true;
- // 階段2：皇帝酒色過度早逝，小安登台監國
- if(s.empArc===1&&turn>=(s.empArcT>=0?s.empArcT+3:46))return true;
+ // 階段1.5：納妃數月後，昏君更強召皇子們的妃子
+ if(s.empArc===1&&!s.empForce&&turn>=(s.empArcT>=0?s.empArcT+2:45))return true;
+ // 階段2：皇帝酒色過度，三十五歲早逝，小安登台監國
+ if(s.empArc===1&&s.empForce&&turn>=(s.empForceT>=0?s.empForceT+3:48))return true;
  // 階段3：小安親征大捷，正式統領番地
  if(s.empArc===2&&s.vassal>=2)return true;
  return false;
@@ -1997,31 +2000,54 @@ function empArcEvent(next){
   s.empArc=1;s.empArcT=turn;
   setBg("court");showNpc("貴");
   play([
-   ["旁白","【後宮風雲・昏君廣納三妃】入宮日久，當初深情款款的皇帝趙珩徹底淪為昏君，不僅大興選秀、親自廣納三位新嬪妃——嬌縱外戚「貴妃・秦瑤華」、溫婉才女「德妃・林清漪」、高傲世家「宸妃・崔明薇」日夜笙歌，更越發荒淫無度！"],
-   ["貴","（輕搖描金摺扇，倚在昏君身側嬌笑）陛下，光有臣妾與德妃、宸妃三位姐妹陪著還不夠盡興呀？聽說幾位皇子府上的妃子個個國色天香呢……"],
-   ["旁白","昏君趙珩竟真的趁著醉酒大逆不道，將原本屬於各位皇子的妃子——賢妃沈清歌、麗妃月華、淑妃溫婉儀，連同三皇子心愛的如妃柳如霜——全都強行召入後宮戲弄玩弄！"],
-   ["帝","（微醺斜倚龍榻，語氣輕佻）朕乃九五之尊，天下美人皆歸朕所有！別說朕新納的三妃，便是皇子們的妃子，朕看上了又有何不可？"],
-   ["旁白","三位皇子怒火中燒卻投鼠忌器，遭昏君玩弄的四位皇子妃更是悲憤寒心；就連皇帝親納的德妃林清漪也看不下去。"+n+"冷眼看著這一切，深知昏君已徹底失盡民心與君德。"]
+   ["旁白","【後宮風雲・昏君廣納三妃】入宮日久，當初深情款款的皇帝趙珩漸漸沉溺酒色，不僅大興選秀、親自廣納三位新嬪妃——嬌縱外戚「貴妃・秦瑤華」、溫婉才女「德妃・林清漪」、高傲世家「宸妃・崔明薇」，從此日夜笙歌、荒廢朝政！"],
+   ["貴","（輕搖描金摺扇，倚在皇帝身側嬌笑）陛下有臣妾三姐妹陪著，往後這六宮可就熱鬧了～"],
+   ["帝","（微醺斜倚龍榻，語氣輕佻）朕乃九五之尊，天下美人本就該歸朕所有！"],
+   ["旁白","朝臣們私下搖頭嘆息，就連新入宮的德妃林清漪也暗自不安。"+n+"冷眼看著這一切，隱隱察覺這位天子已開始失德。"]
   ],()=>choose([
-   {n:"暗中安撫遭昏君玩弄的四位皇子妃與德妃，悄悄收攏人心",d:"學識 +10、人緣 +12、四位皇子妃＆德妃＆三皇子好感各 +12，解鎖「周旋三妃」"},
-   {n:"冷眼看昏君與貴妃宸妃自毀長城，暗聯大皇子與二皇子布局軍政",d:"武藝 +8、學識 +8、大皇子＆二皇子好感各 +14，解鎖「周旋三妃」"}
+   {n:"暗中結交溫婉的德妃，在後宮悄悄收攏人心",d:"學識 +8、人緣 +10、德妃好感 +15，解鎖「周旋三妃」"},
+   {n:"冷眼看貴妃宸妃爭寵，暗聯大皇子與二皇子布局軍政",d:"武藝 +8、學識 +8、大皇子＆二皇子好感各 +14，解鎖「周旋三妃」"}
   ],true,k=>{
-   s.aff.帝-=30;s.aff.貴=Math.max(s.aff.貴,10);s.aff.德=Math.max(s.aff.德,15);s.aff.宸=Math.max(s.aff.宸,10);
+   s.aff.帝-=15;s.aff.貴=Math.max(s.aff.貴,10);s.aff.德=Math.max(s.aff.德,15);s.aff.宸=Math.max(s.aff.宸,10);
    if(k===0){
-    s.智+=10;s.緣+=12;s.aff.賢+=12;s.aff.麗+=12;s.aff.淑+=12;s.aff.如+=12;s.aff.德+=12;s.aff.宇+=12;
-    log.unshift(when+"｜昏君趙珩廣納貴妃秦瑤華、德妃林清漪、宸妃崔明薇，更強召玩弄皇子們的四位妃子；"+n+"暗中安撫眾人、收攏人心。");
+    s.智+=8;s.緣+=10;s.aff.德+=15;
+    log.unshift(when+"｜皇帝趙珩廣納貴妃秦瑤華、德妃林清漪、宸妃崔明薇；"+n+"暗中結交德妃、收攏人心。");
    }else{
     s.體+=8;s.智+=8;s.aff.燁+=14;s.aff.泰+=14;
-    log.unshift(when+"｜昏君趙珩廣納三妃並荒淫玩弄皇子妃子；"+n+"暗中聯絡大皇子與二皇子布局軍政。");
+    log.unshift(when+"｜皇帝趙珩廣納三妃、荒廢朝政；"+n+"暗中聯絡大皇子與二皇子布局軍政。");
    }
    clamp();hud();save();
-   play([["女兒","（眸光沉冷）昏君沉溺酒色、連皇子之妃都敢褻玩，這江山……便由我來替天下百姓守住吧。",bounce],["旁白","（新角色「貴妃・秦瑤華、德妃・林清漪、宸妃・崔明薇」正式登場！解鎖每月行程「周旋三妃」；趙珩身體日漸虧空，朝局即將劇變……）"]],next);
+   play([["女兒","（眸光微沉）天子沉溺酒色……這宮裡，怕是要不太平了。",bounce],["旁白","（新角色「貴妃・秦瑤華、德妃・林清漪、宸妃・崔明薇」正式登場！解鎖每月行程「周旋三妃」；皇帝越發荒唐，後宮風波正在醞釀……）"]],next);
+  }));
+ }else if(s.empArc===1&&!s.empForce){
+  s.empForce=1;s.empForceT=turn;
+  setBg("court");showNpc("貴");
+  play([
+   ["旁白","【後宮風雲・強召皇子妃】數月過去，三妃已滿足不了日漸昏庸的趙珩。"],
+   ["貴","（掩唇輕笑）陛下，聽說幾位皇子府上的妃子個個國色天香呢……"],
+   ["旁白","昏君竟真的趁著醉酒大逆不道，將原本屬於各位皇子的妃子——賢妃沈清歌、麗妃月華、淑妃溫婉儀，連同三皇子心愛的如妃柳如霜——全都強行召入後宮戲弄玩弄！"],
+   ["帝","（醉眼迷離）別說朕新納的三妃，便是皇子們的妃子，朕看上了又有何不可？"],
+   ["旁白","三位皇子怒火中燒卻投鼠忌器，四位皇子妃悲憤寒心；就連德妃林清漪也看不下去。"+n+"深知昏君已徹底失盡民心與君德。"]
+  ],()=>choose([
+   {n:"暗中安撫遭昏君玩弄的四位皇子妃與德妃，悄悄收攏人心",d:"學識 +10、人緣 +12、四位皇子妃＆德妃＆三皇子好感各 +12"},
+   {n:"冷眼看昏君自毀長城，與大皇子、二皇子密議後路",d:"武藝 +8、學識 +8、大皇子＆二皇子好感各 +14"}
+  ],true,k=>{
+   s.aff.帝-=20;
+   if(k===0){
+    s.智+=10;s.緣+=12;s.aff.賢+=12;s.aff.麗+=12;s.aff.淑+=12;s.aff.如+=12;s.aff.德+=12;s.aff.宇+=12;
+    log.unshift(when+"｜昏君趙珩強召玩弄皇子們的四位妃子；"+n+"暗中安撫眾人、收攏人心。");
+   }else{
+    s.體+=8;s.智+=8;s.aff.燁+=14;s.aff.泰+=14;
+    log.unshift(when+"｜昏君趙珩強召玩弄皇子妃子；"+n+"與大皇子、二皇子密議後路。");
+   }
+   clamp();hud();save();
+   play([["女兒","（眸光沉冷）昏君沉溺酒色、連皇子之妃都敢褻玩，這江山……便由我來替天下百姓守住吧。",bounce],["旁白","（趙珩身體日漸虧空，朝局即將劇變……）"]],next);
   }));
  }else if(s.empArc===1){
   s.empArc=2;s.empArcT=turn;
   setBg("court");hideNpc();
   play([
-   ["旁白","【龍馭上賓・小安監國】果不其然，花心荒淫的皇帝趙珩終日縱情聲色、掏空身子，竟在盛年之際於宴席間吐血昏厥，太醫束手無策——不數日便早早駕崩！"],
+   ["旁白","【龍馭上賓・小安監國】果不其然，花心荒淫的皇帝趙珩終日縱情聲色、掏空身子，竟在年僅三十五歲的盛年之際於宴席間吐血昏厥，太醫束手無策——不數日便早早駕崩！"],
    ["旁白","國不可一日無主，偏偏塞外與西域番邦聽聞中原皇帝早死、朝堂群龍無首，竟趁機集結大軍犯境，邊關烽火連天！"],
    ["旁白","危急關頭，重獲自由的四位皇子妃（賢妃、麗妃、淑妃、如妃）、三位皇子與歸心的德妃聯名上表，力壓企圖趁亂干政的貴妃與宸妃，滿朝文武齊聲跪請"+n+"執掌監國玉璽——"],
    ["旁白","「請娘娘登台監國！統帥三軍、退敵安邦！」"]
@@ -2032,7 +2058,7 @@ function empArcEvent(next){
    s.$+=1500;s.postRank="攝政監國・女帥";
    if(k===0){s.體+=12;s.智+=10;}else{s.體+=10;s.緣+=12;}
    if(s.post===2){s.gov.a+=12;s.gov.p+=10}
-   log.unshift(when+"｜花心皇帝趙珩酒色過度早逝，"+n+"奉百官之請正式「監國」，解鎖帶兵打仗「親征番地」！");
+   log.unshift(when+"｜花心皇帝趙珩酒色過度，三十五歲早逝，"+n+"奉百官之請正式「監國」，解鎖帶兵打仗「親征番地」！");
    warLook=true;drawRoom();
    clamp();hud();save();
    play([
