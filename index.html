@@ -174,7 +174,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 <div class="panel" id="pLog"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>成長日記</h3><ul class="log" id="log"></ul></div></div>
 <div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 45</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
 <div class="panel" id="pSave"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>存檔與讀檔</h3><p class="muted">遊戲每月會自動存檔；您也可以手動存入下方欄位，或匯出存檔檔備份。手動存檔記錄的是<b>本月開始時</b>的進度，讀取後會從那個月重新安排。</p><div class="slots" id="slots"></div><h4>檔案備份（跨裝置／換資料夾用）</h4><div class="sio"><button class="btn" id="expSave">匯出存檔 (.json)</button><button class="btn ghost" id="impSaveBtn">匯入存檔 (.json)</button><input type="file" id="impSave" accept=".json,application/json" hidden></div></div></div>
-<div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
+<div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field" id="lustQuickBox" style="gap:8px"><button class="sbtn" id="trigLust1" type="button">立即啟動：昏君強召玩弄妃子</button><button class="sbtn load" id="trigLust2" type="button">立即引爆：太子怒殺昏君・監國</button></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
 <div class="panel" id="pFin"><div class="sheet endcard" id="endcard"></div></div>
 <script>
 {
@@ -211,6 +211,7 @@ const ACTS=[
  {id:"hong_spar",v:"與大皇子寵妃霍紅纓演武陪戰",n:"紅纓陪戰",g:"纓",c:"#a82020",d:"槍劍合練、陪征番地戰術 體↑↑ 軍威↑ 霍紅纓好感↑",gain:{壓:5},hongOnly:1},
  {id:"cp_visit",v:"探望太子妃蘇宛寧（政變後改為與封地書信往來）",n:"探望太子妃",g:"宛",c:"#c96a86",d:"寬慰受辱的東宮太子妃・蘇宛寧，凝聚復仇同盟 智↑ 緣↑ 太子妃好感↑",gain:{壓:3},cpOnly:1},
  {id:"fav_pavilion",v:"赴「攬月別院」納養並寵幸眾多男寵",n:"寵幸男寵",g:"寵",c:"#b83b7a",d:"收納絕色琴師／護衛／西域舞郎／風流才子等男寵 疲勞↓↓ 才藝↑ 人緣↑",gain:{壓:-12},favOnly:1},
+ {id:"lust_play",v:"於乾清宮主持夜宴、自選妃子任昏君趙珩戲弄玩弄",n:"縱君戲妃",g:"戲",c:"#a81c48",d:"自選妃子遭昏君玩弄（縱容或暗中安撫，累積東宮怒火引爆殺君）",gain:{壓:-5},lustOnly:1},
  {id:"date",v:"去赴約",n:"約會",g:"戀",c:"#e46a86",cost:50,d:"和意中人相處 疲勞↓",gain:{壓:-6}},
  {id:"rest",v:"在家歇息",n:"在家歇息",g:"憩",c:"#7a6455",d:"疲勞↓↓",gain:{壓:-25}}
 ];
@@ -391,9 +392,9 @@ const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
 const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 let s,turn,sick,log,festDone,hop=false,typer=0,ckpt=null,atPrompt=false,gen=0;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fresh(){s={queen:0,empForce:0,empForceT:-1,智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,宛:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cpEv:0,cpRevenge:0,cnt:{},inv:["red"],outfit:"red",sickN:0,storyLastT:-3,empMode:"auto",empChecked:0,favs:[],favLv:{弦:0,梟:0,迦:0,塵:0},mileDone:[],age60Done:0};turn=0;sick=false;log=[];festDone=-1}
+function fresh(){s={queen:0,empForce:0,empForceT:-1,智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,宛:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cpEv:0,cpRevenge:0,cnt:{},inv:["red"],outfit:"red",sickN:0,storyLastT:-3,empMode:"auto",empChecked:0,favs:[],lustFury:0,favLv:{弦:0,梟:0,迦:0,塵:0},mileDone:[],age60Done:0};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,empMode:s.empMode||"auto",ts:Date.now(),ends:seen()}}
-function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","貴","德","宸","宇","燁","纓","泰","宛"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(s.empArc==null)s.empArc=0;if(s.empArcT==null)s.empArcT=-1;if(s.vassal==null)s.vassal=0;if(s.hongEv==null)s.hongEv=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(s.storyLastT==null)s.storyLastT=-3;if(!s.empMode)s.empMode=d.empMode||"auto";if(s.empChecked==null)s.empChecked=0;if(!Array.isArray(s.favs))s.favs=[];if(!s.favLv)s.favLv={弦:0,梟:0,迦:0,塵:0};if(!Array.isArray(s.mileDone))s.mileDone=[];if(s.age60Done==null)s.age60Done=0;for(const k of["弦","梟","迦","塵"])if(s.aff[k]==null)s.aff[k]=0;if($("empMode"))$("empMode").value=s.empMode;;if(Array.isArray(d.ends))d.ends.forEach(addSeen);migrateOld();return true}
+function applyState(d){if(!d||!d.s||!d.s.aff)return false;({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","貴","德","宸","宇","燁","纓","泰","宛"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(s.empArc==null)s.empArc=0;if(s.empArcT==null)s.empArcT=-1;if(s.vassal==null)s.vassal=0;if(s.hongEv==null)s.hongEv=0;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(s.storyLastT==null)s.storyLastT=-3;if(!s.empMode)s.empMode=d.empMode||"auto";if(s.empChecked==null)s.empChecked=0;if(!Array.isArray(s.favs))s.favs=[];if(!s.favLv)s.favLv={弦:0,梟:0,迦:0,塵:0};if(!Array.isArray(s.mileDone))s.mileDone=[];if(s.age60Done==null)s.age60Done=0;if(s.lustFury==null)s.lustFury=0;for(const k of["弦","梟","迦","塵"])if(s.aff[k]==null)s.aff[k]=0;if($("empMode"))$("empMode").value=s.empMode;;if(Array.isArray(d.ends))d.ends.forEach(addSeen);migrateOld();return true}
 function migrateOld(){
  if(s.queen==null)s.queen=0;
  if(s.cpEv==null)s.cpEv=s.empArc>=2?2:0;
@@ -618,7 +619,7 @@ function prompt(){
  const canRu=inPal||s.ruEv>=1;
  const canYe=s.post===2||inPal||s.yeEv>=1;
  const canTai=s.post===2||inPal||s.taiEv>=1;
- const list=ACTS.filter(a=>(!a.empOnly||(s.emp===2&&s.empArc<2))&&(!a.postOnly||s.post===1||s.post>=4)&&(!a.govOnly||s.post===2)&&(!a.prOnly||s.prince>=2)&&(!a.shuOnly||inPal)&&(!a.xianOnly||canXian)&&(!a.liOnly||inPal)&&(!a.ruOnly||canRu)&&(!a.yeOnly||canYe)&&(!a.taiOnly||canTai)&&(!a.regentOnly||s.empArc>=2)&&(!a.haremOnly||s.empArc>=1)&&(!a.hongOnly||(s.hongEv>=1||s.empArc>=2||s.yeEv>=1))&&(!a.cpOnly||s.cpEv>=1)&&(!a.favOnly||(s.post>=1&&turn>=37)));
+ const list=ACTS.filter(a=>(!a.empOnly||(s.emp===2&&s.empArc<2))&&(!a.postOnly||s.post===1||s.post>=4)&&(!a.govOnly||s.post===2)&&(!a.prOnly||s.prince>=2)&&(!a.shuOnly||inPal)&&(!a.xianOnly||canXian)&&(!a.liOnly||inPal)&&(!a.ruOnly||canRu)&&(!a.yeOnly||canYe)&&(!a.taiOnly||canTai)&&(!a.regentOnly||s.empArc>=2)&&(!a.haremOnly||s.empArc>=1)&&(!a.hongOnly||(s.hongEv>=1||s.empArc>=2||s.yeEv>=1))&&(!a.cpOnly||s.cpEv>=1)&&(!a.lustOnly||(s.post>=1&&s.empArc<2&&s.empMode!=="pure"&&(inPal||s.post===2)))&&(!a.favOnly||(s.post>=1&&turn>=37)));
  choose(list.map(a=>{let n=a.n,d=a.d;if(a.id==="post_act"){const pa=postActInfo();n=pa.n;d=pa.d}return{n,d:a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}}),false,k=>{atPrompt=false;act(list[k].id)})}
 function sickMonth(){const n=nm(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
  play([["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]],()=>{turn++;month()})}
@@ -639,6 +640,7 @@ function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].inclu
  if(id==="hong_spar"){hongSparFlow(()=>{turn++;month()});return}
  if(id==="cp_visit"){cpVisitFlow(()=>{turn++;month()});return}
  if(id==="fav_pavilion"){favPavilionFlow(()=>{turn++;month()});return}
+ if(id==="lust_play"){lustPlayFlow(()=>{turn++;month()});return}
  const n=nm(),when=dateText(turn),a=ACTS.find(x=>x.id===id),L=[["旁白",when+"，"+n+a.v+"。"]];
  if(a.cost)s.$-=a.cost;
  const got=[],bx=[];
@@ -2054,7 +2056,7 @@ function empArcEvDue(){
  // 階段1.5：納妃數月後，昏君更強召皇子們的妃子
  if(s.empArc===1&&!s.empForce&&turn>=(s.empArcT>=0?s.empArcT+3:53))return true; // 20歲六月
  // 階段2：皇帝酒色過度，三十五歲早逝，小安登台監國
- if(s.empArc===1&&s.empForce&&s.cpEv>=1&&turn>=(s.empForceT>=0?s.empForceT+3:56))return true; // 太子妃登場後 // 20歲九～十月
+ if(s.empArc===1&&s.cpEv>=1&&((s.empForce&&turn>=(s.empForceT>=0?s.empForceT+3:56))||(s.lustFury||0)>=3))return true; // 太子妃登場後 // 20歲九～十月
  // 階段3：小安親征大捷，正式統領番地
  if(s.empArc===2&&s.vassal>=2)return true;
  return false;
@@ -2243,6 +2245,56 @@ function favPavilionFlow(next){
   }
  }));
 }
+function lustPlayFlow(next){
+ const n=nm(),when=dateText(turn);
+ if(s.empMode==="auto"){s.empMode="lust";s.empChecked=1;if($("empMode"))$("empMode").value="lust";}
+ if(s.empArc===0){s.empArc=1;s.empArcT=turn;}
+ setBg("bedchamber");showNpc("帝");
+ const TARGETS=[
+  {id:"宛",title:"強召東宮太子妃・蘇宛寧入長春宮戲弄",desc:"東宮怒火 +2（累積滿 3 次或隨即可引爆太子怒殺昏君！）",scene:"昏君趙珩趁太子離京，強召東宮太子妃蘇宛寧入長春宮百般戲弄玩弄，蘇宛寧含淚忍辱、暗中記下罪證。"},
+  {id:"如",title:"強召三皇子妃・如妃柳如霜（昔日花魁）侍酒",desc:"三皇子趙承宇與如妃悲憤交加，暗網怒火 +1",scene:"昏君趙珩不顧君臣倫常，強召三皇子心愛的如妃柳如霜入殿歌舞侍酒，柳如霜強顏歡笑、暗中傳訊給蘇媚與三皇子。"},
+  {id:"賢",title:"強召皇子妃・冷豔賢妃沈清歌入殿陪宴",desc:"百年書香世家蒙羞，宗室怨聲載道，怒火 +1",scene:"素來端莊清冷的賢妃沈清歌遭昏君強行留宿乾清宮戲弄，事後她握緊白玉長笛，眸中寒意更深。"},
+  {id:"麗",title:"強召皇子妃・西域麗妃月華獻舞作樂",desc:"西域使團與皇子震怒，怒火 +1",scene:"火辣明豔的麗妃月華被昏君強逼在酒池肉林間赤足起舞戲弄，她琥珀色眼眸燃起熊熊怒火。"},
+  {id:"淑",title:"強召皇子妃・腹黑淑妃溫婉儀侍奉湯藥",desc:"淑妃暗中備下奇香，隨時準備反擊，怒火 +1",scene:"溫婉儀表面柔順地任由昏君戲弄調笑，袖中鎏金香爐卻已悄然記下昏君的一舉一動。"},
+  {id:"貴",title:"與皇帝親納三妃（貴妃秦瑤華・德妃林清漪・宸妃崔明薇）同樂",desc:"後宮酒池肉林、賞銀大增，德妃暗自垂淚求援",scene:"昏君趙珩左擁貴妃秦瑤華、右抱宸妃崔明薇日夜笙歌，連溫婉怯弱的德妃林清漪也被拉入席間戲弄。"}
+ ];
+ play([
+  ["旁白",when+"，乾清宮內絲竹靡靡、酒香四溢。昏君趙珩半倚龍榻，眼神迷離地望向"+n+"。"],
+  ["帝","（微醺舉杯，嘴角勾起荒淫笑意）愛妃最懂朕的心思……今夜，你想讓朕傳召哪位美人入殿陪朕盡興？"]
+ ],()=>choose(TARGETS.map(t=>({n:t.title,d:t.desc})),true,k=>{
+  const T=TARGETS[k];
+  if(T.id==="宛")s.cpEv=Math.max(s.cpEv,1);
+  showNpc(T.id);
+  play([
+   ["旁白",T.scene],
+   ["旁白","望著眼前一幕，"+n+"決定採取什麼態度？"]
+  ],()=>choose([
+   {n:"冷眼縱容、在旁斟酒推波助瀾",d:"賞銀 +800 文、學識 +5、東宮怒火 +2（加速觸發太子怒殺昏君）"},
+   {n:"事後暗中送藥安撫該妃、收攏其死心效忠",d:"該妃好感 +22、人緣 +10、東宮怒火 +1（後宮姐妹全數歸心）"},
+   {n:"立刻密報皇太子！直接引爆「太子怒殺昏君・小安監國」",d:"立即進入攝政監國＋親征番地階段！"}
+  ],true,m=>{
+   if(m===0){
+    s.$+=800;s.智+=5;s.lustFury=(s.lustFury||0)+2;s.aff.帝-=10;
+    log.unshift(when+"｜縱容昏君"+T.title+"，冷眼旁觀並獲賞銀 800 文。");clamp();hud();save();
+    play([
+     ["女兒","（唇角微揚，淡然舉杯）陛下盡興便是，臣妾替陛下把守殿門。"],
+     ["旁白","（銀錢 +800、學識 +5、東宮與宗室怒火累積至 "+s.lustFury+" 點）"]
+    ],next);
+   }else if(m===1){
+    s.aff[T.id]+=22;s.緣+=10;s.lustFury=(s.lustFury||0)+1;s.$+=300;
+    log.unshift(when+"｜昏君"+T.title+"後，"+n+"暗中安撫並收攏其死心效忠（好感 +22）。");clamp();hud();save();
+    play([
+     ["女兒","（輕握住她的手低語）這筆帳本宮替你記下了，昏君囂張不了多久的。",bounce],
+     ["旁白","（"+NPCS.find(x=>x.id===T.id).n+"好感 +22、人緣 +10、銀錢 +300、怒火累積至 "+s.lustFury+" 點）"]
+    ],next);
+   }else{
+    s.cpEv=Math.max(s.cpEv,1);s.empArc=1;s.empForce=1;s.lustFury=99;
+    log.unshift(when+"｜"+n+"暗中將昏君玩弄妃子與太子妃的罪證密報皇太子，宮變一觸即發！");clamp();hud();save();
+    empArcEvent(next);
+   }
+  }));
+ }));
+}
 function empArcEvent(next){
  const n=nm(),when=dateText(turn);
  if(s.empArc===0&&s.empMode==="auto"&&!s.empChecked){
@@ -2303,7 +2355,7 @@ function empArcEvent(next){
    clamp();hud();save();
    play([["女兒","（眸光微沉）天子沉溺酒色……這宮裡，怕是要不太平了。",bounce],["旁白","（新角色「貴妃・秦瑤華、德妃・林清漪、宸妃・崔明薇」正式登場！解鎖每月行程「周旋三妃」；皇帝越發荒唐，後宮風波正在醞釀……）"]],next);
   }));
- }else if(s.empArc===1&&!s.empForce){
+ }else if(s.empArc===1&&!s.empForce&&(s.lustFury||0)<3){
   s.empForce=1;s.empForceT=turn;
   setBg("court");showNpc("貴");
   play([
@@ -2532,7 +2584,21 @@ $("restart").addEventListener("click",()=>{const b=$("restart");if(!b.dataset.ar
  delete b.dataset.armed;b.textContent="從十六歲正月重新開始";$("pSet").classList.remove("on");resumeAt();fresh();save();month()});
 $("nm").addEventListener("input",()=>{if(!dlg.classList.contains("narr")&&!$("face").classList.contains("npcf"))$("who").textContent=nm();save()});
 $("empMode").addEventListener("change",e=>{s.empMode=e.target.value;if(s.empMode!=="auto")s.empChecked=1;save();const lb={auto:"自動依劇情決定",pure:"深情明君（遏止淫亂）",lust:"昏君淫亂（太子殺君・監國親征）"};toast("皇帝路線已切換為："+lb[s.empMode])});
-$("empMode").addEventListener("change",e=>{s.empMode=e.target.value;if(s.empMode!=="auto")s.empChecked=1;save();const lb={auto:"自動依劇情決定",pure:"深情明君（遏止淫亂）",lust:"昏君淫亂（太子殺君・監國親征）"};toast("皇帝路線已切換為："+lb[s.empMode])});
+$("trigLust1").addEventListener("click",()=>{
+ if(s.post<1){toast("需先進入 19 歲續章（或讀取 19 歲後存檔）才能啟動喔！");return}
+ if(s.empArc>=2){toast("目前已經進入「攝政監國・親征番地」階段囉！");return}
+ s.empMode="lust";s.empChecked=1;if($("empMode"))$("empMode").value="lust";
+ $("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";
+ lustPlayFlow(()=>{turn++;month()});
+});
+$("trigLust2").addEventListener("click",()=>{
+ if(s.post<1){toast("需先進入 19 歲續章（或讀取 19 歲後存檔）才能引爆喔！");return}
+ if(s.empArc>=2){toast("目前已經是「攝政監國・女帥」階段囉！");return}
+ s.empMode="lust";s.empChecked=1;if($("empMode"))$("empMode").value="lust";
+ s.empArc=1;s.empForce=1;s.cpEv=Math.max(s.cpEv,1);
+ $("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";
+ empArcEvent(()=>{turn++;month()});
+});
 const mo=new MutationObserver(drawRoom);mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 if(!load())fresh();
 buildWorld();frame();requestAnimationFrame(tick);
