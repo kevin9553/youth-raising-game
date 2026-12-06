@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>網頁遠端桌面</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0f1418);--card:light-dark(#fff,#182027);--ink:light-dark(#14181c,#e8edf1);--mute:light-dark(#5b6770,#93a1ab);--line:light-dark(#dde3e8,#2a343c);--acc:#0b7a6e;--acc2:light-dark(#e3f3f0,#123430);--bad:#c8402f;--warn:light-dark(#fff1d6,#3a2c10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{padding:20px max(5vw,16px) 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:26px;margin:0;line-height:1.1}
+.tabs{display:flex;gap:8px;padding:8px max(5vw,16px)}
+.tab{flex:1;max-width:240px;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-size:16px;cursor:pointer}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{padding:8px max(5vw,16px) 40px;max-width:1240px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.hide{display:none!important}
+button.b{min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-size:16px;cursor:pointer}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.r{background:var(--bad);color:#fff}
+button.s{min-height:40px;padding:6px 12px;font-size:15px}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,.pad:focus-visible{outline:3px solid #4fb3a8;outline-offset:2px}
+input[type=text],input[type=url]{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mute{color:var(--mute);font-size:14px}
+.code{font:700 clamp(36px,9vw,60px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+#qr{background:#fff;padding:8px;border-radius:10px;width:max-content}
+#qr:empty{display:none}
+.stage{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.stage video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.stage:fullscreen{border-radius:0;aspect-ratio:auto}
+.pad{position:absolute;inset:0;cursor:default}
+.pad.ctl{touch-action:none;cursor:crosshair}
+.status{padding:10px 12px;border-radius:10px;background:var(--acc2);font-size:15px;margin:0 0 14px}
+.status.err{background:light-dark(#fbe6e3,#3a1c18)}
+.warn{background:var(--warn);border:1px solid #d9a441;border-radius:12px;padding:12px;margin-bottom:14px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.list li span{flex:1}
+label.ck{display:flex;gap:8px;align-items:center;min-height:44px}
+label.ck input{width:20px;height:20px;flex:none}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--acc);color:#fff;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>網頁遠端桌面</h1><span class="mute">分享螢幕、用手機或電腦遠端操控</span></header>
+<div class="tabs">
+  <button class="tab on" id="tHost">分享我的螢幕</button>
+  <button class="tab" id="tView">觀看／操控</button>
+</div>
+<main>
+<!-- ===== 分享端 ===== -->
+<section id="host">
+  <div class="card" id="hStart">
+    <p class="status" id="helperOk">遠端助手已連接：對方可以操控這台電腦（需要你按允許）。分享時請選「整個螢幕」。</p>
+    <p class="status err" id="helperNo">目前只能讓對方觀看。要讓對方操控，請在這台電腦執行「遠端助手」，它會自動打開正確的網頁。</p>
+    <label class="ck"><input type="checkbox" id="optAudio"> 同時分享聲音</label>
+    <label class="ck"><input type="checkbox" id="optApprove" checked> 有人要觀看時先問我</label>
+    <div style="margin:6px 0 12px">
+      <div class="mute">觀看網址（用來產生給手機掃的 QR code，例如你的 GitHub Pages 網址）</div>
+      <input type="url" id="viewUrl" placeholder="https://你的帳號.github.io/remote/" style="width:100%;max-width:520px">
+    </div>
+    <button class="b" id="btnShare">開始分享</button>
+    <p class="status err hide" id="hErr" style="margin-top:12px"></p>
+  </div>
+  <div class="hide" id="hLive">
+    <div class="warn hide" id="ctlBanner">
+      <strong id="ctlWho"></strong>
+      <div class="row" style="margin-top:8px"><button class="b r" id="btnRevokeAll">立即收回所有操控</button></div>
+    </div>
+    <p class="warn hide" id="surfWarn">你分享的不是「整個螢幕」，對方操控時點擊位置會對不準。請停止後重新分享並選擇整個螢幕。</p>
+    <div class="card grid">
+      <div>
+        <div class="mute">觀看代碼</div>
+        <div class="code" id="hCode">------</div>
+        <p class="mute">在另一台裝置打開觀看網址 →「觀看／操控」輸入代碼，或掃 QR code。</p>
+        <div class="row">
+          <button class="b g" id="btnCopy">複製觀看連結</button>
+          <button class="b r" id="btnStop">停止分享</button>
+        </div>
+        <p class="mute" id="hMsg"></p>
+      </div>
+      <div id="qr"></div>
+    </div>
+    <div class="card">
+      <strong>連線的人</strong> <span class="mute" id="hCount"></span>
+      <ul class="list" id="hList"></ul>
+      <p class="mute" id="hEmpty">還沒有人連線。</p>
+    </div>
+    <div class="card"><div class="mute" style="margin-bottom:8px">你正在分享的畫面（預覽）</div>
+      <div class="stage"><video id="hPrev" muted autoplay playsinline></video></div></div>
+  </div>
+</section>
+
+<!-- ===== 觀看端 ===== -->
+<section id="view" class="hide">
+  <div class="card" id="vJoin">
+    <div class="row">
+      <input type="text" id="vCode" inputmode="numeric" maxlength="6" placeholder="6 位數代碼" style="width:150px">
+      <input type="text" id="vName" maxlength="20" placeholder="你的名字（選填）" style="width:180px">
+      <button class="b" id="btnJoin">連線</button>
+    </div>
+  </div>
+  <p class="status hide" id="vStatus"></p>
+  <div class="card hide" id="vLive">
+    <div class="row" style="margin-bottom:10px">
+      <span class="badge hide" id="vCtlBadge">操控中</span>
+      <button class="b" id="btnReq">要求操控</button>
+      <button class="b g" id="btnFull">全螢幕</button>
+      <button class="b g" id="btnSound">開啟聲音</button>
+      <button class="b g" id="btnShot">截圖</button>
+      <button class="b g" id="btnLeave">中斷連線</button>
+    </div>
+    <div class="stage" id="vStage"><video id="vVid" muted autoplay playsinline></video><div class="pad" id="vPad" tabindex="0"></div></div>
+    <div id="vTools" class="hide">
+      <div class="row" style="margin-top:12px">
+        <input type="text" id="vText" placeholder="輸入文字（可打中文）" style="flex:1;min-width:180px">
+        <button class="b" id="btnSend">送出</button>
+        <button class="b g" id="btnSendEnter">送出＋Enter</button>
+      </div>
+      <div class="keys" id="vKeys"></div>
+      <p class="mute">電腦：點一下畫面後，滑鼠、滾輪、鍵盤都會送到對方。手機：點一下＝左鍵、長按＝右鍵、單指拖曳＝拖曳、雙指上下滑＝捲動。</p>
+    </div>
+    <p class="mute" id="vViewTip">手機上可以兩指放大畫面看細節。</p>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const PREFIX = 'webrd-tw-';
+const HELPER_TOKEN = '__HELPER_TOKEN__';
+const HAS_HELPER = /^[0-9a-f]{32}$/.test(HELPER_TOKEN);
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+function tab(w){
+  $('#tHost').classList.toggle('on', w==='host');
+  $('#tView').classList.toggle('on', w==='view');
+  $('#host').classList.toggle('hide', w!=='host');
+  $('#view').classList.toggle('hide', w!=='view');
+}
+$('#tHost').onclick = () => tab('host');
+$('#tView').onclick = () => tab('view');
+
+/* ================= 分享端 ================= */
+let peer = null, stream = null, hostCode = '';
+const viewers = new Map(); // id -> {conn, call, name, state:'wait'|'on', ctrl:false, req:false}
+
+$('#helperOk').classList.toggle('hide', !HAS_HELPER);
+$('#helperNo').classList.toggle('hide', HAS_HELPER);
+$('#viewUrl').value = LOCAL ? (store.get('rdViewUrl') || '') : location.origin + location.pathname;
+$('#viewUrl').addEventListener('change', () => store.set('rdViewUrl', $('#viewUrl').value.trim()));
+
+function hErr(t){ const e=$('#hErr'); e.textContent=t; e.classList.toggle('hide',!t); }
+function viewLink(){
+  const u = $('#viewUrl').value.trim();
+  if (!/^https?:\/\//.test(u)) return '';
+  return u.split(/[?#]/)[0] + '?id=' + hostCode;
+}
+
+$('#btnShare').onclick = async () => {
+  hErr('');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
+    hErr('這個瀏覽器不支援分享螢幕。手機無法當分享端，請用電腦的 Chrome、Edge 或 Firefox。'); return;
+  }
+  try{
+    stream = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30}, displaySurface:'monitor'}, audio:$('#optAudio').checked});
+  }catch(e){ hErr('已取消或未允許分享螢幕。'); return; }
+  const vt = stream.getVideoTracks()[0];
+  vt.addEventListener('ended', stopShare);
+  const surf = (vt.getSettings && vt.getSettings().displaySurface) || 'monitor';
+  $('#surfWarn').classList.toggle('hide', !(HAS_HELPER && surf !== 'monitor'));
+  $('#hPrev').srcObject = stream;
+  $('#hStart').classList.add('hide');
+  $('#hLive').classList.remove('hide');
+  openHost();
+};
+
+function openHost(){
+  hostCode = String(Math.floor(100000 + Math.random()*900000));
+  $('#hCode').textContent = '······';
+  $('#hMsg').textContent = '正在建立連線…';
+  peer = new Peer(PREFIX + hostCode);
+  peer.on('open', () => {
+    $('#hCode').textContent = hostCode;
+    const link = viewLink(), q = $('#qr'); q.innerHTML = '';
+    if (link){ try{ new QRCode(q, {text:link, width:168, height:168}); }catch(e){} }
+    $('#hMsg').textContent = link ? '準備好了，等待連線。' : '準備好了。先填好「觀看網址」才會有 QR code，現在可以直接告訴對方代碼。';
+  });
+  peer.on('error', e => {
+    if (e.type === 'unavailable-id'){ peer.destroy(); openHost(); return; }
+    $('#hMsg').textContent = '連線錯誤：' + e.type + '（可重新整理再試）';
+  });
+  peer.on('disconnected', () => { if (stream && peer) peer.reconnect(); });
+  peer.on('connection', conn => {
+    conn.on('data', d => onViewerData(conn, d));
+    conn.on('close', () => drop(conn.peer));
+  });
+}
+
+function onViewerData(conn, d){
+  if (!d || typeof d !== 'object') return;
+  const id = conn.peer, v = viewers.get(id);
+  if (d.t === 'hi' && !v){
+    const name = String(d.name || '').slice(0,20) || '未命名裝置';
+    viewers.set(id, {conn, call:null, name, state:'wait', ctrl:false, req:false});
+    if ($('#optApprove').checked) renderList(); else accept(id);
+  } else if (d.t === 'req' && v && v.state === 'on'){
+    if (!HAS_HELPER){ conn.send({t:'ctrl', on:false, why:'nohelper'}); return; }
+    v.req = true; renderList();
+  } else if (d.t === 'drop' && v){
+    if (v.ctrl) setCtrl(id, false); else { v.req = false; renderList(); }
+  } else if (d.t === 'in' && v && v.ctrl && Array.isArray(d.e)){
+    queueInput(d.e.slice(0,100));
+  }
+}
+
+function accept(id){
+  const v = viewers.get(id); if (!v || !stream) return;
+  v.conn.send({t:'ok', helper:HAS_HELPER});
+  v.call = peer.call(id, stream);
+  v.state = 'on';
+  renderList();
+}
+function setCtrl(id, on){
+  const v = viewers.get(id); if (!v) return;
+  if (on) viewers.forEach((o, oid) => { if (oid !== id && o.ctrl) setCtrl(oid, false); }); // 一次只給一個人操控
+  v.ctrl = on; v.req = false;
+  try{ v.conn.send({t:'ctrl', on}); }catch(e){}
+  if (!on) queueInput([{k:'reset'}]);
+  renderList();
+}
+function reject(id){
+  const v = viewers.get(id); if (!v) return;
+  try{ v.conn.send({t:'no'}); }catch(e){}
+  setTimeout(() => v.conn.close(), 300);
+  viewers.delete(id); renderList();
+}
+function kick(id){
+  const v = viewers.get(id); if (!v) return;
+  if (v.ctrl) queueInput([{k:'reset'}]);
+  try{ v.conn.send({t:'end'}); }catch(e){}
+  if (v.call) v.call.close();
+  setTimeout(() => v.conn.close(), 300);
+  viewers.delete(id); renderList();
+}
+function drop(id){
+  const v = viewers.get(id); if (!v) return;
+  if (v.ctrl) queueInput([{k:'reset'}]);
+  if (v.call) v.call.close();
+  viewers.delete(id); renderList();
+}
+function renderList(){
+  const ul = $('#hList'); ul.innerHTML = '';
+  let on = 0, who = '';
+  viewers.forEach((v, id) => {
+    const li = document.createElement('li');
+    const sp = document.createElement('span');
+    let st = v.state === 'wait' ? '想要觀看' : v.ctrl ? '正在操控' : v.req ? '要求操控你的電腦' : '觀看中';
+    sp.textContent = v.name + '　' + st;
+    li.appendChild(sp);
+    const mk = (txt, cls, fn) => { const b=document.createElement('button'); b.className='b s '+cls; b.textContent=txt; b.onclick=fn; li.appendChild(b); };
+    if (v.state === 'wait'){ mk('允許觀看','',()=>accept(id)); mk('拒絕','g',()=>reject(id)); }
+    else {
+      on++;
+      if (v.ctrl){ who = v.name; mk('收回操控','r',()=>setCtrl(id,false)); }
+      else if (HAS_HELPER){ mk(v.req?'允許操控':'讓他操控', v.req?'':'g', ()=>setCtrl(id,true)); if (v.req) mk('不允許','g',()=>setCtrl(id,false)); }
+      mk('踢出','g',()=>kick(id));
+    }
+    ul.appendChild(li);
+  });
+  $('#hCount').textContent = '（' + on + ' 人觀看中）';
+  $('#hEmpty').classList.toggle('hide', viewers.size > 0);
+  $('#ctlBanner').classList.toggle('hide', !who);
+  $('#ctlWho').textContent = who ? '「' + who + '」正在操控你的電腦' : '';
+}
+$('#btnRevokeAll').onclick = () => viewers.forEach((v, id) => { if (v.ctrl) setCtrl(id, false); });
+
+/* 把指令轉給遠端助手；連續移動只留最後一筆 */
+let inQ = [], inBusy = false;
+function queueInput(evs){
+  if (!HAS_HELPER) return;
+  for (const e of evs){
+    if (!e || typeof e !== 'object') continue;
+    if (e.k === 'm' && inQ.length && inQ[inQ.length-1].k === 'm') inQ[inQ.length-1] = e;
+    else inQ.push(e);
+  }
+  flushInput();
+}
+async function flushInput(){
+  if (inBusy || !inQ.length) return;
+  inBusy = true;
+  const batch = inQ.splice(0, 200);
+  try{
+    await fetch('/input', {method:'POST', headers:{'Content-Type':'application/json','X-Token':HELPER_TOKEN}, body:JSON.stringify({e:batch})});
+  }catch(e){ $('#hMsg').textContent = '連不到遠端助手，它是不是被關掉了？'; }
+  inBusy = false;
+  if (inQ.length) flushInput();
+}
+
+function stopShare(){
+  viewers.forEach(v => { try{ v.conn.send({t:'end'}); }catch(e){} if (v.call) v.call.close(); });
+  viewers.clear(); renderList(); queueInput([{k:'reset'}]);
+  if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+  if (peer){ const p = peer; peer = null; setTimeout(() => p.destroy(), 300); }
+  $('#hPrev').srcObject = null;
+  $('#hLive').classList.add('hide'); $('#hStart').classList.remove('hide');
+}
+$('#btnStop').onclick = stopShare;
+$('#btnCopy').onclick = async () => {
+  const l = viewLink();
+  if (!l){ $('#hMsg').textContent = '請先在開始分享前填入觀看網址；或直接告訴對方代碼 ' + hostCode; return; }
+  try{ await navigator.clipboard.writeText(l); $('#hMsg').textContent='已複製：'+l; }
+  catch(e){ $('#hMsg').textContent='請手動複製：'+l; }
+};
+
+/* ================= 觀看端 ================= */
+let vPeer = null, vConn = null, ctl = false;
+const vid = $('#vVid'), pad = $('#vPad');
+function vStatus(t, err){ const s=$('#vStatus'); s.textContent=t; s.classList.toggle('hide',!t); s.classList.toggle('err',!!err); }
+$('#vName').value = store.get('rdName') || '';
+
+function send(ev){ if (ctl && vConn && vConn.open) vConn.send({t:'in', e:[ev]}); }
+
+function setCtl(on){
+  ctl = on;
+  pad.classList.toggle('ctl', on);
+  $('#vTools').classList.toggle('hide', !on);
+  $('#vCtlBadge').classList.toggle('hide', !on);
+  $('#vViewTip').classList.toggle('hide', on);
+  $('#btnReq').textContent = on ? '停止操控' : '要求操控';
+  $('#btnReq').disabled = false;
+  if (on) pad.focus();
+}
+
+function join(){
+  const code = $('#vCode').value.replace(/\D/g,'');
+  if (code.length !== 6){ vStatus('請輸入 6 位數代碼。', true); return; }
+  const name = $('#vName').value.trim();
+  store.set('rdName', name);
+  leave(true);
+  vStatus('連線中…');
+  $('#btnJoin').disabled = true;
+  vPeer = new Peer();
+  vPeer.on('open', () => {
+    vConn = vPeer.connect(PREFIX + code, {reliable:true});
+    vConn.on('open', () => { vConn.send({t:'hi', name: name || (/iPhone|iPad|Android/i.test(navigator.userAgent) ? '手機' : '電腦')}); vStatus('已連上，等待對方允許…'); });
+    vConn.on('data', d => {
+      if (!d) return;
+      if (d.t === 'ok'){ vStatus('對方已允許，正在接收畫面…'); $('#btnReq').classList.toggle('hide', !d.helper); }
+      if (d.t === 'no'){ vStatus('對方拒絕了觀看要求。', true); leave(true); }
+      if (d.t === 'end'){ vStatus('對方已停止分享。', true); leave(true); }
+      if (d.t === 'ctrl'){
+        setCtl(!!d.on);
+        vStatus(d.on ? '' : d.why === 'nohelper' ? '對方電腦沒有執行遠端助手，只能觀看。' : '目前沒有操控權。', !d.on);
+      }
+    });
+    vConn.on('close', () => { if (vPeer){ vStatus('連線已中斷。', true); leave(true); } });
+  });
+  vPeer.on('call', call => {
+    call.answer();
+    call.on('stream', s => {
+      vid.srcObject = s; vid.muted = true; $('#btnSound').textContent = '開啟聲音';
+      vid.play().catch(()=>{});
+      $('#vJoin').classList.add('hide'); $('#vLive').classList.remove('hide');
+      vStatus('');
+    });
+  });
+  vPeer.on('error', e => {
+    vStatus(e.type === 'peer-unavailable' ? '找不到這個代碼，請確認對方仍在分享。' : '連線錯誤：' + e.type, true);
+    leave(true);
+  });
+}
+function leave(keepMsg){
+  setCtl(false);
+  $('#btnJoin').disabled = false;
+  if (vConn){ try{ vConn.close(); }catch(e){} vConn = null; }
+  if (vPeer){ const p = vPeer; vPeer = null; p.destroy(); }
+  vid.srcObject = null;
+  $('#vLive').classList.add('hide'); $('#vJoin').classList.remove('hide');
+  if (!keepMsg) vStatus('');
+}
+$('#btnJoin').onclick = join;
+$('#vCode').addEventListener('keydown', e => { if (e.key === 'Enter') join(); });
+$('#btnLeave').onclick = () => leave(false);
+$('#btnReq').onclick = () => {
+  if (!vConn || !vConn.open) return;
+  if (ctl){ send({k:'reset'}); setCtl(false); vConn.send({t:'drop'}); vStatus('已停止操控。'); return; }
+  vConn.send({t:'req'}); $('#btnReq').disabled = true; vStatus('已送出要求，等待對方允許…');
+};
+$('#btnFull').onclick = () => {
+  const st = $('#vStage');
+  if (document.fullscreenElement) return document.exitFullscreen();
+  if (st.requestFullscreen) st.requestFullscreen().catch(()=>{ if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen(); });
+  else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+};
+$('#btnSound').onclick = () => {
+  vid.muted = !vid.muted; vid.play().catch(()=>{});
+  $('#btnSound').textContent = vid.muted ? '開啟聲音' : '關閉聲音';
+};
+$('#btnShot').onclick = () => {
+  if (!vid.videoWidth) return;
+  const c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight;
+  c.getContext('2d').drawImage(vid, 0, 0);
+  const a = document.createElement('a'); a.href = c.toDataURL('image/png');
+  a.download = '遠端畫面_' + new Date().toLocaleString('sv').replace(/[: ]/g,'-') + '.png'; a.click();
+};
+
+/* 螢幕座標 → 對方畫面的 0~1 比例（扣掉黑邊） */
+function norm(cx, cy){
+  const r = vid.getBoundingClientRect(), vw = vid.videoWidth, vh = vid.videoHeight;
+  if (!vw || !vh) return null;
+  const sc = Math.min(r.width / vw, r.height / vh), w = vw * sc, h = vh * sc;
+  const x = (cx - r.left - (r.width - w) / 2) / w, y = (cy - r.top - (r.height - h) / 2) / h;
+  return {x: Math.min(Math.max(x,0),1), y: Math.min(Math.max(y,0),1), inside: x>=0 && x<=1 && y>=0 && y<=1};
+}
+let mvPending = null;
+function sendMove(p){
+  if (!mvPending) requestAnimationFrame(() => { if (mvPending) send({k:'m', x:mvPending.x, y:mvPending.y}); mvPending = null; });
+  mvPending = p;
+}
+const BTN = ['left','middle','right'];
+
+/* --- 滑鼠（電腦） --- */
+pad.addEventListener('contextmenu', e => { if (ctl) e.preventDefault(); });
+pad.addEventListener('pointerdown', e => {
+  if (!ctl) return;
+  pad.focus();
+  if (e.pointerType === 'mouse'){
+    e.preventDefault(); const p = norm(e.clientX, e.clientY); if (!p || !p.inside) return;
+    pad.setPointerCapture(e.pointerId);
+    send({k:'d', x:p.x, y:p.y, b:BTN[e.button] || 'left'});
+  } else touchDown(e);
+});
+pad.addEventListener('pointermove', e => {
+  if (!ctl) return;
+  if (e.pointerType === 'mouse'){ const p = norm(e.clientX, e.clientY); if (p && p.inside) sendMove(p); }
+  else touchMove(e);
+});
+pad.addEventListener('pointerup', e => {
+  if (!ctl) return;
+  if (e.pointerType === 'mouse'){ const p = norm(e.clientX, e.clientY); send(Object.assign({k:'u', b:BTN[e.button] || 'left'}, p ? {x:p.x, y:p.y} : {})); }
+  else touchUp(e);
+});
+pad.addEventListener('pointercancel', e => { if (ctl && e.pointerType !== 'mouse') touchUp(e, true); });
+let wheelAcc = 0, wheelRaf = 0;
+pad.addEventListener('wheel', e => {
+  if (!ctl) return; e.preventDefault();
+  wheelAcc += e.deltaMode === 1 ? e.deltaY / 3 : e.deltaMode === 2 ? e.deltaY * 3 : e.deltaY / 100;
+  if (!wheelRaf) wheelRaf = requestAnimationFrame(() => { wheelRaf = 0; if (Math.abs(wheelAcc) >= 0.1){ send({k:'w', dy:+wheelAcc.toFixed(2)}); wheelAcc = 0; } });
+}, {passive:false});
+
+/* --- 鍵盤（電腦） --- */
+pad.addEventListener('keydown', e => { if (!ctl) return; e.preventDefault(); send({k:'kd', c:e.code}); });
+pad.addEventListener('keyup', e => { if (!ctl) return; e.preventDefault(); send({k:'ku', c:e.code}); });
+pad.addEventListener('blur', () => { if (ctl) send({k:'reset'}); });
+
+/* --- 觸控（手機） --- */
+const touches = new Map(); let tState = null;
+function touchDown(e){
+  e.preventDefault();
+  touches.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (touches.size === 1){
+    const p = norm(e.clientX, e.clientY);
+    tState = {mode:'tap', sx:e.clientX, sy:e.clientY, p, timer:setTimeout(() => {
+      if (tState && tState.mode === 'tap' && tState.p){ send({k:'c', x:tState.p.x, y:tState.p.y, b:'right'}); tState.mode = 'done'; if (navigator.vibrate) navigator.vibrate(20); }
+    }, 550)};
+  } else if (touches.size === 2 && tState){
+    clearTimeout(tState.timer);
+    if (tState.mode === 'drag') send({k:'u', b:'left'});
+    tState.mode = 'scroll'; tState.ly = avgY(); tState.acc = 0;
+  }
+}
+function avgY(){ let s = 0; touches.forEach(t => s += t.y); return s / touches.size; }
+function touchMove(e){
+  if (!touches.has(e.pointerId) || !tState) return;
+  touches.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (tState.mode === 'scroll'){
+    const y = avgY(); tState.acc += (tState.ly - y) / 40; tState.ly = y;
+    if (Math.abs(tState.acc) >= 0.25){ send({k:'w', dy:+tState.acc.toFixed(2)}); tState.acc = 0; }
+    return;
+  }
+  const p = norm(e.clientX, e.clientY); if (!p) return;
+  if (tState.mode === 'tap' && Math.hypot(e.clientX - tState.sx, e.clientY - tState.sy) > 10){
+    clearTimeout(tState.timer);
+    if (tState.p) send({k:'d', x:tState.p.x, y:tState.p.y, b:'left'});
+    tState.mode = 'drag';
+  }
+  if (tState.mode === 'drag') sendMove(p);
+}
+function touchUp(e, cancel){
+  touches.delete(e.pointerId);
+  if (!tState) return;
+  if (touches.size > 0) return;
+  clearTimeout(tState.timer);
+  if (tState.mode === 'tap' && !cancel && tState.p){
+    const now = Date.now(), last = touchUp.last;
+    const dbl = last && now - last.t < 350 && Math.hypot(tState.sx - last.x, tState.sy - last.y) < 30;
+    send({k:'c', x:tState.p.x, y:tState.p.y, b:'left', n: dbl ? 2 : 1});
+    touchUp.last = dbl ? null : {t:now, x:tState.sx, y:tState.sy};
+  } else if (tState.mode === 'drag'){
+    const p = norm(e.clientX, e.clientY);
+    send(Object.assign({k:'u', b:'left'}, p ? {x:p.x, y:p.y} : {}));
+  }
+  tState = null;
+}
+
+/* --- 文字輸入與快捷鍵 --- */
+function sendText(enter){
+  const s = $('#vText').value; if (!s && !enter) return;
+  if (s) send({k:'t', s});
+  if (enter) send({k:'combo', keys:['enter']});
+  $('#vText').value = '';
+}
+$('#btnSend').onclick = () => sendText(false);
+$('#btnSendEnter').onclick = () => sendText(true);
+$('#vText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); sendText(true); } });
+const KEYS = [
+  ['Enter',['enter']],['退格',['backspace']],['Esc',['esc']],['Tab',['tab']],
+  ['↑',['up']],['↓',['down']],['←',['left']],['→',['right']],
+  ['複製',['mod','c']],['貼上',['mod','v']],['復原',['mod','z']],['全選',['mod','a']],
+  ['切換視窗',['alt','tab']],['開始鍵',['meta']],['顯示桌面',['meta','d']]
+];
+$('#vKeys').innerHTML = KEYS.map((k,i) => '<button class="b g s" data-i="'+i+'">'+k[0]+'</button>').join('');
+$('#vKeys').addEventListener('click', e => { const b = e.target.closest('button'); if (b) send({k:'combo', keys:KEYS[+b.dataset.i][1]}); });
+
+/* 從連結 ?id=123456 進來直接到觀看頁 */
+const pid = new URLSearchParams(location.search).get('id');
+if (pid){ tab('view'); $('#vCode').value = pid.replace(/\D/g,'').slice(0,6); }
+window.addEventListener('beforeunload', () => { if (stream) stopShare(); });
+}
+</script>
+</body>
+</html>
