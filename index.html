@@ -200,6 +200,7 @@ const ACTS=[
  {id:"gov_army",v:"巡視邊防、操練禁軍",n:"整軍經武",g:"軍",c:"#8a3a3a",d:"軍威↑↑ 武藝↑ 國庫↓",gain:{壓:8},govOnly:1},
  {id:"gov_edu",v:"興辦文教、廣開女科",n:"興辦文教",g:"文",c:"#3a6ea5",d:"民心↑ 國庫↑ 才藝↑",gain:{壓:5},govOnly:1},
  {id:"prince_edu",v:"親自教導小皇子",n:"教導皇子",g:"子",c:"#c87a2f",d:"培養皇子才智／武藝／仁德 好感↑",gain:{壓:4},prOnly:1},
+ {id:"prince_milk",v:"哺育襁褓中的太子",n:"太子喝奶",g:"乳",c:"#d98fa6",d:"親自餵太子喝奶、哄睡 太子仁德↑ 壓力↓",gain:{壓:-6},milkOnly:1},
  {id:"shu_tea",v:"赴永和宮品香論醫",n:"淑妃品香",g:"香",c:"#a872a8",d:"學調香醫理／宮廷自保術 智↑ 疲勞↓ 淑妃好感↑",gain:{壓:-6},shuOnly:1},
  {id:"xian_study",v:"赴長樂宮向賢妃請益",n:"賢妃請益",g:"笛",c:"#2f7a5a",d:"精進學識與氣質 智↑ 藝↑ 緣↑ 賢妃好感↑",gain:{壓:4},xianOnly:1},
  {id:"li_dance",v:"赴明月殿與麗妃習舞同樂",n:"麗妃共舞",g:"麗",c:"#2a5caa",d:"大幅提升才藝（舞藝）與人緣 疲勞↓ 麗妃好感↑",gain:{壓:-5},liOnly:1},
@@ -613,7 +614,7 @@ function prompt(){
  const canRu=inPal||s.ruEv>=1;
  const canYe=s.post===2||inPal||s.yeEv>=1;
  const canTai=s.post===2||inPal||s.taiEv>=1;
- const list=ACTS.filter(a=>(!a.empOnly||(s.emp===2&&s.empArc<2))&&(!a.postOnly||s.post===1)&&(!a.govOnly||s.post===2)&&(!a.prOnly||s.prince>=2)&&(!a.shuOnly||inPal)&&(!a.xianOnly||canXian)&&(!a.liOnly||inPal)&&(!a.ruOnly||canRu)&&(!a.yeOnly||canYe)&&(!a.taiOnly||canTai)&&(!a.regentOnly||s.empArc>=2)&&(!a.haremOnly||s.empArc>=1)&&(!a.hongOnly||(s.hongEv>=1||s.empArc>=2||s.yeEv>=1))&&(!a.cpOnly||s.cpEv>=1)&&(!a.lustOnly||(s.post>=1&&s.empArc<2&&s.empMode!=="pure"&&(inPal||s.post===2)))&&(!a.newEmpOnly||(s.newEmp===1||s.newEmp===2))&&(!a.favOnly||(s.post>=1&&turn>=37)));
+ const list=ACTS.filter(a=>(!a.empOnly||(s.emp===2&&s.empArc<2))&&(!a.postOnly||s.post===1)&&(!a.govOnly||s.post===2)&&(!a.prOnly||s.prince>=2)&&(!a.milkOnly||(s.prince>=2&&turn<(s.prT>=0?s.prT:turn)+24))&&(!a.shuOnly||inPal)&&(!a.xianOnly||canXian)&&(!a.liOnly||inPal)&&(!a.ruOnly||canRu)&&(!a.yeOnly||canYe)&&(!a.taiOnly||canTai)&&(!a.regentOnly||s.empArc>=2)&&(!a.haremOnly||s.empArc>=1)&&(!a.hongOnly||(s.hongEv>=1||s.empArc>=2||s.yeEv>=1))&&(!a.cpOnly||s.cpEv>=1)&&(!a.lustOnly||(s.post>=1&&s.empArc<2&&s.empMode!=="pure"&&(inPal||s.post===2)))&&(!a.newEmpOnly||(s.newEmp===1||s.newEmp===2))&&(!a.favOnly||(s.post>=1&&turn>=37)));
  choose(list.map(a=>{let n=a.n,d=a.d;if(a.id==="post_act"){const pa=postActInfo();n=pa.n;d=pa.d}return{n,d:a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}}),false,k=>act(list[k].id))}
 function sickMonth(){const n=nm(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
  play([["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]],()=>{turn++;month()})}
@@ -623,6 +624,7 @@ function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].inclu
  if(id==="post_act"){postActFlow(()=>{turn++;month()});return}
  if(id.startsWith("gov_")){govActFlow(id,()=>{turn++;month()});return}
  if(id==="prince_edu"){princeEduFlow(()=>{turn++;month()});return}
+ if(id==="prince_milk"){princeMilkFlow(()=>{turn++;month()});return}
  if(id==="shu_tea"){shuTeaFlow(()=>{turn++;month()});return}
  if(id==="xian_study"){xianStudyFlow(()=>{turn++;month()});return}
  if(id==="li_dance"){liDanceFlow(()=>{turn++;month()});return}
@@ -1266,6 +1268,34 @@ function princeEduFlow(next){
     got.unshift(pn+"仁德 +12","人緣 +3","趙珩好感 +5");
    }
    clamp();log.unshift(when+"｜教導皇子「"+pn+"」。"+got.join("、"));hud();save();
+   L.push(["旁白","（"+got.join("、")+"）"]);
+   play(L,next);
+  }));
+}
+function princeMilkFlow(next){
+ const n=nm(),when=dateText(turn),pn=s.prName;
+ setBg("bedchamber");hideNpc();
+ play([["旁白",when+"，夜裡寢殿傳來小太子「"+pn+"」細細的哭聲——小傢伙餓了。"],["女兒","乖，娘來了，不哭不哭……",bounce]],
+  ()=>choose([
+   {n:"親自抱起太子餵奶",d:"太子仁德 +8、壓力 −6、趙珩好感 +5"},
+   {n:"請乳母餵奶，自己在旁輕唱搖籃曲",d:"太子武藝 +6（長得壯）、壓力 −10"},
+   {n:"和陛下一起用小銀匙餵溫羊乳",d:"太子才智 +6、趙珩好感 +10"}
+  ],true,k=>{
+   s.prCnt=(s.prCnt||0)+1;let L=[],got=[];
+   if(k===0){
+    s.prS.德+=8;s.壓-=6;s.aff.帝+=5;
+    L=[["旁白",n+"把"+pn+"裹進柔軟的錦被，摟在懷裡輕輕餵奶。小太子吃得心滿意足，小手緊緊抓著娘親的衣襟不放。"],["女兒","慢慢喝，娘一直都在。",bounce],["旁白","吃飽後，"+pn+"打了個小小的奶嗝，在她懷裡安穩睡去。"]];
+    got=[pn+"仁德 +8","壓力 −6","趙珩好感 +5"];
+   }else if(k===1){
+    s.prS.武+=6;s.壓-=10;
+    L=[["旁白","乳母熟練地抱過"+pn+"餵奶，"+n+"坐在搖籃邊輕聲哼著兒時的搖籃曲。"],["女兒","月兒明，風兒靜……",bounce],["旁白","小太子吃得又快又香，小臉蛋一天比一天圓潤結實。"]];
+    got=[pn+"武藝 +6","壓力 −10"];
+   }else{
+    s.prS.智+=6;s.aff.帝+=10;showNpc("帝");
+    L=[["旁白","趙珩剛批完奏摺，聽見哭聲也趕了過來。兩人一個抱著、一個拿小銀匙，一口一口餵"+pn+"喝溫熱的羊乳。"],["帝","（手忙腳亂又笑得溫柔）朕批得了萬卷奏摺，卻餵不好這一匙奶……"],["女兒","陛下手再穩一點，他就不會吐泡泡啦。",bounce],["旁白",pn+"睜著烏溜溜的大眼睛看著父皇母后，咯咯笑了起來。"]];
+    got=[pn+"才智 +6","趙珩好感 +10"];
+   }
+   clamp();log.unshift(when+"｜哺育太子「"+pn+"」。"+got.join("、"));hud();save();
    L.push(["旁白","（"+got.join("、")+"）"]);
    play(L,next);
   }));
