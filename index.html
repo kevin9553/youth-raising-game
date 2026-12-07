@@ -211,7 +211,7 @@ const ACTS=[
  {id:"hong_spar",v:"與大皇子寵妃霍紅纓演武陪戰",n:"紅纓陪戰",g:"纓",c:"#a82020",d:"槍劍合練、陪征番地戰術 體↑↑ 軍威↑ 霍紅纓好感↑",gain:{壓:5},hongOnly:1},
  {id:"cp_visit",v:"探望太子妃蘇宛寧（政變後改為與封地書信往來）",n:"探望太子妃",g:"宛",c:"#c96a86",d:"寬慰受辱的東宮太子妃・蘇宛寧，凝聚復仇同盟 智↑ 緣↑ 太子妃好感↑",gain:{壓:3},cpOnly:1},
  {id:"fav_pavilion",v:"赴「攬月別院」納養並寵幸眾多男寵",n:"寵幸男寵",g:"寵",c:"#b83b7a",d:"收納絕色琴師／護衛／西域舞郎／風流才子等男寵 疲勞↓↓ 才藝↑ 人緣↑",gain:{壓:-12},favOnly:1},
- {id:"lust_play",v:"於乾清宮主持夜宴、自選妃子任昏君趙珩戲弄玩弄",n:"縱君戲妃",g:"戲",c:"#a81c48",d:"自選妃子遭昏君玩弄（縱容或暗中安撫，累積東宮怒火引爆殺君）",gain:{壓:-5},lustOnly:1},
+ {id:"lust_play",v:"皇帝變心納三妃後：於乾清宮主持夜宴、自選妃子任昏君趙珩戲弄玩弄",n:"縱君戲妃",g:"戲",c:"#a81c48",d:"自選妃子遭昏君玩弄（縱容或暗中安撫，累積東宮怒火引爆殺君）",gain:{壓:-5},lustOnly:1},
  {id:"new_emp_play",v:"以皇太后之尊主持新朝內廷、掌控新帝明君或昏君動向",n:"太后垂簾",g:"太",c:"#6c2c7a",d:"開啟新帝昏君戲妃、垂簾制衡，或發動宮變廢黜昏君自立為尊",gain:{壓:-5},newEmpOnly:1},
  {id:"date",v:"去赴約",n:"約會",g:"戀",c:"#e46a86",cost:50,d:"和意中人相處 疲勞↓",gain:{壓:-6}},
  {id:"rest",v:"在家歇息",n:"在家歇息",g:"憩",c:"#7a6455",d:"疲勞↓↓",gain:{壓:-25}}
@@ -621,7 +621,7 @@ function prompt(){
  const canRu=inPal||s.ruEv>=1;
  const canYe=s.post===2||inPal||s.yeEv>=1;
  const canTai=s.post===2||inPal||s.taiEv>=1;
- const list=ACTS.filter(a=>(!a.empOnly||(s.emp===2&&s.empArc<2))&&(!a.postOnly||s.post===1||s.post>=4)&&(!a.govOnly||s.post===2)&&(!a.prOnly||s.prince>=2)&&(!a.shuOnly||inPal)&&(!a.xianOnly||canXian)&&(!a.liOnly||inPal)&&(!a.ruOnly||canRu)&&(!a.yeOnly||canYe)&&(!a.taiOnly||canTai)&&(!a.regentOnly||s.empArc>=2)&&(!a.haremOnly||s.empArc>=1)&&(!a.hongOnly||(s.hongEv>=1||s.empArc>=2||s.yeEv>=1))&&(!a.cpOnly||s.cpEv>=1)&&(!a.lustOnly||(s.post>=1&&s.empArc<2&&s.empMode!=="pure"&&(inPal||s.post===2)))&&(!a.newEmpOnly||(s.newEmp===1||s.newEmp===2))&&(!a.favOnly||(s.post>=1&&turn>=37)));
+ const list=ACTS.filter(a=>(!a.empOnly||(s.emp===2&&s.empArc<2))&&(!a.postOnly||s.post===1||s.post>=4)&&(!a.govOnly||s.post===2)&&(!a.prOnly||s.prince>=2)&&(!a.shuOnly||inPal)&&(!a.xianOnly||canXian)&&(!a.liOnly||inPal)&&(!a.ruOnly||canRu)&&(!a.yeOnly||canYe)&&(!a.taiOnly||canTai)&&(!a.regentOnly||s.empArc>=2)&&(!a.haremOnly||s.empArc>=1)&&(!a.hongOnly||(s.hongEv>=1||s.empArc>=2||s.yeEv>=1))&&(!a.cpOnly||s.cpEv>=1)&&(!a.lustOnly||(s.post>=1&&s.empArc===1&&s.empMode!=="pure"&&(inPal||s.post===2)))&&(!a.newEmpOnly||(s.newEmp===1||s.newEmp===2))&&(!a.favOnly||(s.post>=1&&turn>=37)));
  choose(list.map(a=>{let n=a.n,d=a.d;if(a.id==="post_act"){const pa=postActInfo();n=pa.n;d=pa.d}return{n,d:a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}}),false,k=>{atPrompt=false;act(list[k].id)})}
 function sickMonth(){const n=nm(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
  play([["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]],()=>{turn++;month()})}
