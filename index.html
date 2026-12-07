@@ -464,7 +464,7 @@ function drawRoom(){
  const gb=$("gb");if(hop){gb.classList.remove("hop");void gb.offsetWidth;gb.classList.add("hop")}
  $("world").classList.toggle("night",n);
 }
-const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:"bg_tea.webp",brothel:"bg_brothel.webp",garden:"bg_garden.jpg",drill:"bg_drill.jpg",frontier:"bg_frontier.jpg",bedchamber:"bg_bedchamber.jpg",tent:"bg_tent.jpg"};let curBg="room",warLook=false;
+const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:"bg_tea.webp",brothel:"bg_brothel.webp",garden:"bg_garden.webp",drill:"bg_drill.webp",frontier:"bg_frontier.webp",bedchamber:"bg_bedchamber.webp",tent:"bg_tent.webp"};let curBg="room",warLook=false;
 function setBg(k){if(!BG[k]||k===curBg)return;const wasB=curBg==="brothel";curBg=k;const a=$("bgA"),b=$("bgB"),on=a.classList.contains("on")?a:b,off=on===a?b:a;off.src=BG[k];off.classList.toggle("day",["room","market","garden","drill","frontier","bedchamber"].includes(k));off.classList.add("on");on.classList.remove("on");if(wasB||k==="brothel")drawRoom()}
 function place(el,sp,x,z){let w,hh,y;if(sp&&sp.full){hh=sp.full;w=hh*sp.ar;y=RH/2-hh/2}else if(sp){hh=sp.vis;w=hh*sp.ar;y=RH/2-LIFT-hh/2}else{hh=GH;w=GH*.631;y=RH/2-GH/2}
  el.style.width=w.toFixed(0)+"px";el.style.height=hh.toFixed(0)+"px";el.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y.toFixed(0)}px,${z}px)`;el.classList.toggle("cut",!!sp&&!sp.full)}
