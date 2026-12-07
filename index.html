@@ -2326,7 +2326,7 @@ function newEmpAscendEvent(next){
    ["旁白","金殿禮樂齊鳴，"+empTitle+"正式登基為新朝天子，"+n+"晉封為「聖母皇太后」！"],
    ["旁白","然而，年輕的新帝初掌至高皇權，面對後宮選秀與朝堂阿諛，他會成為「一代守成明君」，還是被權力腐化、開啟「新朝昏君模式」？"]
   ];
- const young=prAge()<16;
+ const young=prAge()<18;
  play(intro,()=>choose([
   {n:"立下太后祖訓・督促新帝做「守成明君」",d:"新帝敬重太后"+(s.evDone.includes("pr_bride")?"、與皇后琴瑟和鳴":"、勤學政務")+"（國庫 +15、民心 +15、解鎖「太后垂簾」行程）"},
   ...(young?[]:[  {n:"縱容新帝大興選秀・開啟「新朝昏君模式」！",d:"新帝重蹈覆轍荒淫選秀、冷落新朝皇后（解鎖「太后垂簾」自選妃子戲弄或廢帝自立！）"}])
@@ -2369,7 +2369,7 @@ function newEmpPlayFlow(next){
  ],()=>choose(opts.map(o=>({n:o.n,d:o.d})),true,k=>{
   const ch=opts[k];
   if(ch.act==="toggle"){
-   if(!isLust&&prAge()<16){play([["旁白","新帝年僅"+prAge()+"歲，尚未到選秀納妃之齡。待他滿十六歲，才能決定是否縱容他走上昏君之路。"]],next);return}
+   if(!isLust&&prAge()<18){play([["旁白","新帝年僅"+prAge()+"歲，尚未到選秀納妃之齡。待他年滿十八歲，才能決定是否縱容他走上昏君之路。"]],next);return}
    s.newEmp=isLust?1:2;s.newEmpMode=isLust?"pure":"lust";
    log.unshift(when+"｜太后"+n+"出手調整新朝法度，新帝轉為「"+(isLust?"守成明君":"新朝昏君模式")+"」。");
    clamp();hud();save();
