@@ -614,7 +614,7 @@ function prompt(){
  const canRu=inPal||s.ruEv>=1;
  const canYe=s.post===2||inPal||s.yeEv>=1;
  const canTai=s.post===2||inPal||s.taiEv>=1;
- const list=ACTS.filter(a=>(!a.empOnly||(s.emp===2&&s.empArc<2))&&(!a.postOnly||s.post===1)&&(!a.govOnly||s.post===2)&&(!a.prOnly||s.prince>=2)&&(!a.milkOnly||(s.prince>=2&&turn<(s.prT>=0?s.prT:turn)+24))&&(!a.shuOnly||inPal)&&(!a.xianOnly||canXian)&&(!a.liOnly||inPal)&&(!a.ruOnly||canRu)&&(!a.yeOnly||canYe)&&(!a.taiOnly||canTai)&&(!a.regentOnly||s.empArc>=2)&&(!a.haremOnly||s.empArc>=1)&&(!a.hongOnly||(s.hongEv>=1||s.empArc>=2||s.yeEv>=1))&&(!a.cpOnly||s.cpEv>=1)&&(!a.lustOnly||(s.post>=1&&s.empArc<2&&s.empMode!=="pure"&&(inPal||s.post===2)))&&(!a.newEmpOnly||(s.newEmp===1||s.newEmp===2))&&(!a.favOnly||(s.post>=1&&turn>=37)));
+ const list=ACTS.filter(a=>(!a.empOnly||(s.emp===2&&s.empArc<2))&&(!a.postOnly||s.post===1)&&(!a.govOnly||s.post===2)&&(!a.prOnly||s.prince>=2)&&(!a.milkOnly||s.prince>=2)&&(!a.shuOnly||inPal)&&(!a.xianOnly||canXian)&&(!a.liOnly||inPal)&&(!a.ruOnly||canRu)&&(!a.yeOnly||canYe)&&(!a.taiOnly||canTai)&&(!a.regentOnly||s.empArc>=2)&&(!a.haremOnly||s.empArc>=1)&&(!a.hongOnly||(s.hongEv>=1||s.empArc>=2||s.yeEv>=1))&&(!a.cpOnly||s.cpEv>=1)&&(!a.lustOnly||(s.post>=1&&s.empArc<2&&s.empMode!=="pure"&&(inPal||s.post===2)))&&(!a.newEmpOnly||(s.newEmp===1||s.newEmp===2))&&(!a.favOnly||(s.post>=1&&turn>=37)));
  choose(list.map(a=>{let n=a.n,d=a.d;if(a.id==="post_act"){const pa=postActInfo();n=pa.n;d=pa.d}return{n,d:a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}}),false,k=>act(list[k].id))}
 function sickMonth(){const n=nm(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
  play([["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]],()=>{turn++;month()})}
@@ -1173,7 +1173,7 @@ function princeEvDue(){
  const rt=postRoute();
  if(rt!=="palace"&&rt!=="dual")return false;
  if(FEST[turn%12]||turn%6===0)return false;
- if(s.prince===0&&s.post>=1&&turn>=41&&s.aff.帝>=70)return true;
+ if(s.prince===0&&s.post>=1&&turn>=41&&(s.aff.帝>=70||s.empMode==="lust"||s.empArc>=1)&&s.empArc<2)return true;
  if(s.prince===1&&turn>=(s.prT>=0?s.prT+3:44))return true;
  if(s.prince===2&&s.prCnt>=3&&turn>=(s.prT>=0?s.prT+4:52))return true;
  return false;
@@ -1273,23 +1273,27 @@ function princeEduFlow(next){
   }));
 }
 function princeMilkFlow(next){
- const n=nm(),when=dateText(turn),pn=s.prName;
+ const n=nm(),when=dateText(turn),pn=s.prName,noEmp=s.empArc>=2;
  setBg("bedchamber");hideNpc();
- play([["旁白",when+"，夜裡寢殿傳來小太子「"+pn+"」細細的哭聲——小傢伙餓了。"],["女兒","乖，娘來了，不哭不哭……",bounce]],
+ play([["旁白",when+"，夜裡寢殿傳來小太子「"+pn+"」細細的哼聲——小傢伙肚子餓了。"],["女兒","乖，娘來了，不哭不哭……",bounce]],
   ()=>choose([
-   {n:"親自抱起太子餵奶",d:"太子仁德 +8、壓力 −6、趙珩好感 +5"},
+   {n:"親自抱起太子餵奶",d:"太子仁德 +8、壓力 −6"+(noEmp?"、人緣 +5":"、趙珩好感 +5")},
    {n:"請乳母餵奶，自己在旁輕唱搖籃曲",d:"太子武藝 +6（長得壯）、壓力 −10"},
-   {n:"和陛下一起用小銀匙餵溫羊乳",d:"太子才智 +6、趙珩好感 +10"}
+   noEmp?{n:"用小銀匙餵溫熱羊乳與蓮子米糊",d:"太子才智 +8、學識 +4"}:{n:"和陛下一起用小銀匙餵溫羊乳",d:"太子才智 +6、趙珩好感 +10"}
   ],true,k=>{
    s.prCnt=(s.prCnt||0)+1;let L=[],got=[];
    if(k===0){
-    s.prS.德+=8;s.壓-=6;s.aff.帝+=5;
+    s.prS.德+=8;s.壓-=6;if(noEmp)s.緣+=5;else s.aff.帝+=5;
     L=[["旁白",n+"把"+pn+"裹進柔軟的錦被，摟在懷裡輕輕餵奶。小太子吃得心滿意足，小手緊緊抓著娘親的衣襟不放。"],["女兒","慢慢喝，娘一直都在。",bounce],["旁白","吃飽後，"+pn+"打了個小小的奶嗝，在她懷裡安穩睡去。"]];
-    got=[pn+"仁德 +8","壓力 −6","趙珩好感 +5"];
+    got=[pn+"仁德 +8","壓力 −6",noEmp?"人緣 +5":"趙珩好感 +5"];
    }else if(k===1){
     s.prS.武+=6;s.壓-=10;
     L=[["旁白","乳母熟練地抱過"+pn+"餵奶，"+n+"坐在搖籃邊輕聲哼著兒時的搖籃曲。"],["女兒","月兒明，風兒靜……",bounce],["旁白","小太子吃得又快又香，小臉蛋一天比一天圓潤結實。"]];
     got=[pn+"武藝 +6","壓力 −10"];
+   }else if(noEmp){
+    s.prS.智+=8;s.智+=4;
+    L=[["旁白",n+"剛批完監國奏摺，端來溫熱的羊乳與蓮子米糊，拿小銀匙一口一口細心餵著"+pn+"。"],["女兒","多喝一點，快快長大，娘替你守著這片江山。",bounce],["旁白",pn+"睜著烏溜溜的大眼睛看著母后，乖巧地把一整碗都喝光了。"]];
+    got=[pn+"才智 +8","學識 +4"];
    }else{
     s.prS.智+=6;s.aff.帝+=10;showNpc("帝");
     L=[["旁白","趙珩剛批完奏摺，聽見哭聲也趕了過來。兩人一個抱著、一個拿小銀匙，一口一口餵"+pn+"喝溫熱的羊乳。"],["帝","（手忙腳亂又笑得溫柔）朕批得了萬卷奏摺，卻餵不好這一匙奶……"],["女兒","陛下手再穩一點，他就不會吐泡泡啦。",bounce],["旁白",pn+"睜著烏溜溜的大眼睛看著父皇母后，咯咯笑了起來。"]];
