@@ -344,8 +344,8 @@ const SPR={
  thief:{img:"cls_thief.webp",full:409,ar:.493},
  courtesan:{img:"cls_courtesan.webp",full:460,ar:0.6282},
  brothel:{img:"girl_brothel.webp",full:460,ar:0.6191,face:"face_brothel.webp"},
- empress:{img:"girl_empress.jpg",full:468,ar:0.6667,face:"girl_empress.jpg",fpos:"50% 15%",fsize:"280%",blend:1},
- general:{img:"girl_general.jpg",full:470,ar:0.6667,face:"girl_general.jpg",fpos:"50% 15%",fsize:"280%",blend:1},
+ empress:{img:"girl_empress.webp",full:468,ar:0.6667,face:"girl_empress.webp",fpos:"50% 15%",fsize:"280%"},
+ general:{img:"girl_general.webp",full:470,ar:0.6667,face:"girl_general.webp",fpos:"50% 15%",fsize:"280%"},
  墨:{img:"npc_mo.webp",full:465,ar:.3639,face:"face_mo.webp"},
  青:{img:"npc_qing.webp",full:473,ar:.4829,face:"face_qing.webp"},
  蘇:{img:"npc_su.webp",full:470,ar:502/1100,face:"face_su.webp"},
@@ -362,15 +362,15 @@ const SPR={
  宇:{img:"npc_yu.webp",full:474,ar:0.3382,face:"face_yu.webp"},
  燁:{img:"npc_ye.webp",full:478,ar:0.6509,face:"face_ye.webp"},
  泰:{img:"npc_tai.webp",full:474,ar:0.5764,face:"face_tai.webp"},
- 貴:{img:"npc_gui.jpg",full:472,ar:0.6667,face:"npc_gui.jpg",fpos:"52% 14%",fsize:"290%",blend:1},
- 德:{img:"npc_de.jpg",full:464,ar:0.6667,face:"npc_de.jpg",fpos:"50% 11%",fsize:"300%",blend:1},
- 宸:{img:"npc_chen.jpg",full:474,ar:0.6667,face:"npc_chen.jpg",fpos:"50% 13%",fsize:"290%",blend:1},
+ 貴:{img:"npc_gui.webp",full:472,ar:0.6667,face:"npc_gui.webp",fpos:"52% 14%",fsize:"290%"},
+ 德:{img:"npc_de.webp",full:464,ar:0.6667,face:"npc_de.webp",fpos:"50% 11%",fsize:"300%"},
+ 宸:{img:"npc_chen.webp",full:474,ar:0.6667,face:"npc_chen.webp",fpos:"50% 13%",fsize:"290%"},
  纓:{img:"npc_hong.webp",full:472,ar:0.6236,face:"face_hong.webp"},
- 宛:{img:"npc_crown_princess.jpg",full:468,ar:0.6667,face:"npc_crown_princess.jpg",fpos:"50% 13%",fsize:"290%",blend:1},
- 弦:{img:"npc_fav_qin.jpg",full:474,ar:0.6667,face:"npc_fav_qin.jpg",fpos:"50% 14%",fsize:"290%",blend:1},
- 梟:{img:"npc_fav_guard.jpg",full:476,ar:0.6667,face:"npc_fav_guard.jpg",fpos:"50% 14%",fsize:"290%",blend:1},
- 迦:{img:"npc_fav_dancer.jpg",full:472,ar:0.6667,face:"npc_fav_dancer.jpg",fpos:"50% 14%",fsize:"290%",blend:1},
- 塵:{img:"npc_fav_scholar.jpg",full:474,ar:0.6667,face:"npc_fav_scholar.jpg",fpos:"50% 14%",fsize:"290%",blend:1}
+ 宛:{img:"npc_crown_princess.webp",full:474,ar:0.5519,face:"npc_crown_princess.webp",fpos:"50% 12%",fsize:"300%"},
+ 弦:{img:"npc_fav_qin.webp",full:474,ar:0.5136,face:"npc_fav_qin.webp",fpos:"50% 9%",fsize:"300%"},
+ 梟:{img:"npc_fav_guard.webp",full:474,ar:0.4301,face:"npc_fav_guard.webp",fpos:"50% 9%",fsize:"300%"},
+ 迦:{img:"npc_fav_dancer.webp",full:474,ar:0.5803,face:"npc_fav_dancer.webp",fpos:"50% 9%",fsize:"300%"},
+ 塵:{img:"npc_fav_scholar.webp",full:474,ar:0.4407,face:"npc_fav_scholar.webp",fpos:"50% 9%",fsize:"300%"}
 };
 const LIFT=55;
 const CLS=[
@@ -452,7 +452,7 @@ function drawRoom(){
  const gb=$("gb");if(hop){gb.classList.remove("hop");void gb.offsetWidth;gb.classList.add("hop")}
  $("world").classList.toggle("night",n);
 }
-const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:"bg_tea.webp",brothel:"bg_brothel.webp",garden:"bg_garden.jpg",drill:"bg_drill.jpg",frontier:"bg_frontier.jpg",bedchamber:"bg_bedchamber.jpg",tent:"bg_tent.jpg"};let curBg="room",warLook=false;
+const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:"bg_tea.webp",brothel:"bg_brothel.webp",garden:"bg_garden.webp",drill:"bg_drill.webp",frontier:"bg_frontier.webp",bedchamber:"bg_bedchamber.webp",tent:"bg_tent.webp"};let curBg="room",warLook=false;
 function setBg(k){if(!BG[k]||k===curBg)return;const wasB=curBg==="brothel";curBg=k;const a=$("bgA"),b=$("bgB"),on=a.classList.contains("on")?a:b,off=on===a?b:a;off.src=BG[k];off.classList.toggle("day",["room","market","garden","drill","frontier","bedchamber"].includes(k));off.classList.add("on");on.classList.remove("on");if(wasB||k==="brothel")drawRoom()}
 function place(el,sp,x,z){let w,hh,y;if(sp&&sp.full){hh=sp.full;w=hh*sp.ar;y=RH/2-hh/2}else if(sp){hh=sp.vis;w=hh*sp.ar;y=RH/2-LIFT-hh/2}else{hh=GH;w=GH*.631;y=RH/2-GH/2}
  el.style.width=w.toFixed(0)+"px";el.style.height=hh.toFixed(0)+"px";el.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y.toFixed(0)}px,${z}px)`;el.classList.toggle("cut",!!sp&&!sp.full)}
