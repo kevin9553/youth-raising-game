@@ -57,6 +57,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 @keyframes bob{50%{transform:translateY(3px)}}
 .choices{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--dh) + 12px);width:min(820px,calc(100% - 24px));display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;cursor:default}
 .choices.on{display:grid}
+.choices{max-height:calc(100% - var(--dh) - max(12px,env(safe-area-inset-bottom)) - 12px - 78px);overflow-y:auto;overscroll-behavior:contain;align-content:start;padding:2px 4px 2px 2px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.choices::-webkit-scrollbar{width:6px}.choices::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+.choices.many{gap:6px}.choices.many .ch{padding:5px 9px;min-height:42px}.choices.many .ch small{font-size:12px;line-height:1.25}
 .choices.two{grid-template-columns:minmax(0,1fr);width:min(520px,calc(100% - 24px))}
 @media(max-width:600px){:root{--dh:clamp(104px,17vh,150px)}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.mb{min-height:36px;padding:3px 9px;font-size:14px}.ch{padding:6px 8px;min-height:44px}.ch small{font-size:12px}}
 @media(min-aspect-ratio:5/4) and (min-width:900px){.choices{left:auto;right:max(24px,calc((100% - 1100px)/2));transform:none;width:min(640px,54%);grid-template-columns:repeat(3,minmax(0,1fr))}.choices.two{width:min(460px,46%)}}
@@ -586,8 +589,10 @@ function next(){
  if(!Q.length){mode="idle";const f=after;after=null;f&&f();return}
  const [w,t,fx]=Q.shift();speaker(w);if(fx)fx();type(w==="旁白"?t:"「"+t+"」")}
 function bounce(){hop=true;drawRoom();hop=false}
-function choose(opts,two,cb){const c=$("choices");c.className="choices on"+(two?" two":"");mode="choose";
- c.innerHTML=opts.map((o,i)=>`<button class="ch" data-k="${i}" ${o.off?"disabled":""}>${o.g?`<span class="g" style="background:${o.c}">${o.g}</span>`:""}<span><b>${esc(o.n)}</b>${o.d?`<small>${esc(o.d)}</small>`:""}</span></button>`).join("");
+function fitChoices(){const c=$("choices");if(!c||!c.classList.contains("on"))return;const h=document.querySelector(".hud"),st=c.offsetParent;if(!h||!st)return;const sr=st.getBoundingClientRect(),cr=c.getBoundingClientRect();let top=0;for(const el of h.querySelectorAll("*")){const r=el.getBoundingClientRect();if(r.width&&r.height&&r.right>cr.left&&r.left<cr.right)top=Math.max(top,r.bottom)}const bottom=cr.bottom;c.style.maxHeight=Math.max(120,bottom-Math.max(top,sr.top)-8)+"px"}
+addEventListener("resize",()=>fitChoices());
+function choose(opts,two,cb){const c=$("choices");c.className="choices on"+(two?" two":"")+(opts.length>9?" many":"");c.scrollTop=0;mode="choose";
+ c.innerHTML=opts.map((o,i)=>`<button class="ch" data-k="${i}" ${o.off?"disabled":""}>${o.g?`<span class="g" style="background:${o.c}">${o.g}</span>`:""}<span><b>${esc(o.n)}</b>${o.d?`<small>${esc(o.d)}</small>`:""}</span></button>`).join("");fitChoices();
  c.onclick=e=>{const b=e.target.closest(".ch");if(!b||b.disabled)return;e.stopPropagation();c.className="choices";c.innerHTML="";mode="idle";cb(+b.dataset.k)}}
 function titleCard(t,sub,cb){const el=$("title");$("titletxt").innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:"");el.classList.add("on");mode="busy";setTimeout(()=>{el.classList.remove("on");setTimeout(()=>{mode="idle";cb()},calm?0:350)},calm?700:1300)}
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
