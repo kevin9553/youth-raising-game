@@ -575,14 +575,14 @@ function chapterInfo(){
  return{short:"第三章・女相輔政",title:"第三章（20歲）・入閣女相輔政篇",route:"特旨入閣女相・"+(s.postRank||s.endTitle),guide:"執掌中樞國庫／民心／軍威，與朝堂皇子名臣合作裁決四月水患、七月邊患、十月變法三大國政！"};
  }
  if(s.newEmp===3)return{short:"第四章・千古女帝",title:"第四章（21歲+）・千古女帝萬世盛世篇",route:"千古女帝・太皇太后",guide:"親坐九五龍椅總攬中原與番地、坐擁攬月別院，體驗 25／35／50 歲里程碑直至 60 歲花甲千古女帝終章！"};
- if(s.newEmp>=1)return{short:"第四章・太后垂簾",title:"第四章（21歲+）・無盡盛世・太后垂簾篇",route:s.postRank+(s.newEmp===2?"（新朝昏君選秀模式）":"（新朝守成明君模式）"),guide:"透過「太后垂簾」掌控新朝明君／選秀專吃奶昏君動向，隨時可發動宮變親自登基為「千古女帝」！"};
- return{short:"第四章・無盡盛世",title:"第四章（21歲+）・無盡盛世傳奇篇",route:s.postRank||s.endTitle||"當朝執政",guide:inPal||s.empArc>=2?"待儲君歷練成材即將迎來【新朝登基大典・太后垂簾】，亦可擴張番地、納養別院男寵邁向 60 歲花甲終章！":"自由治理盛世、挑戰五大千古里程碑，體驗 25／35／50／60 歲跨齡傳奇！"};
+ if(s.newEmp>=1)return{short:s.favChild===2?"第四章・庶帝垂簾":"第四章・太后垂簾",title:"第四章（21歲+）・無盡盛世・太后垂簾篇",route:s.postRank+(s.favChild===2?"（庶出天子「"+(s.favChildName||"念安")+"」在位・":"（")+(s.newEmp===2?"昏君選秀模式）":"守成明君模式）"),guide:s.favChild===2?"親生庶子已移花接木登基稱帝！可於「太后垂簾」掌控朝局、或於「攬月別院」召見庶出天子微服省親！":"透過「太后垂簾」掌控新朝明君／選秀專吃奶昏君動向，隨時可發動宮變親自登基為「千古女帝」"+(s.favChild===1?"或改立別院庶子登基！":"！")};
+ return{short:"第四章・無盡盛世",title:"第四章（21歲+）・無盡盛世傳奇篇",route:s.postRank||s.endTitle||"當朝執政",guide:inPal||s.empArc>=2?"待儲君歷練成材即將迎來【新朝登基大典・太后垂簾】，亦可擴張番地、納養別院男寵"+(s.favChild===1?"或扶植別院庶子登基稱帝":"")+"邁向 60 歲花甲終章！":"自由治理盛世、挑戰五大千古里程碑，體驗 25／35／50／60 歲跨齡傳奇！"};
 }
 function hud(){clamp();const maxT=s.post===2?(s.endless?999:60):s.post===1?48:TURNS,done=turn>=maxT,ci=chapterInfo();
  const bt=document.querySelector(".badge .t");if(bt)bt.textContent=ci.short;
  $("date").textContent=done?(s.post===2?"二十一歲・盛世":s.post===1?"二十歲・終章":"三年期滿"):dateText(turn);
  const favTag=s.favs&&s.favs.length?("・男寵"+s.favs.length+"位"):"";
- const neTag=s.newEmp===3?"太皇太后・女帝":s.newEmp===2?"垂簾太后（新帝昏君）":s.newEmp===1?"聖母皇太后":"";
+ const neTag=s.newEmp===3?"太皇太后・女帝":s.favChild===2&&s.newEmp>=1?("垂簾太后（庶帝"+(s.favChildName||"念安")+"）"):s.newEmp===2?"垂簾太后（新帝昏君）":s.newEmp===1?"聖母皇太后":"";
  $("clsl").textContent=(neTag?(neTag+"｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a+" 番"+s.vassal):s.empArc>=2?(s.post===2?("監國｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a+" 番"+s.vassal):("監國攝政｜番地 "+s.vassal)):s.post===2?((postRoute()==="palace"||postRoute()==="dual"?"帝后共治":"女相輔政")+"｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a):s.post===1?(s.postRank||s.endTitle||cls().n):("職業："+cls().n))+favTag;
  $("term").style.width=(s.post===2?(s.endless?100:Math.min(100,(turn-48)/12*100)):s.post===1?((turn-TURNS)/12*100):(turn/TURNS*100))+"%";
  const m=s.$.toLocaleString()+" 文";$("money").textContent=m;$("money2").textContent=m;$("face").classList.toggle("tired",s.壓>=70&&!$("face").classList.contains("npcf"))}
@@ -592,6 +592,7 @@ function npcRole(p){
  if(["淑","賢","麗","如"].includes(p.id)&&(s.empArc>=1||s.empMode==="lust"))return p.role+"（曾遭昏君強召戲弄，與你結盟）";
  if(p.id==="宛")return(s.newEmp>=1&&s.empArc>=2)?"新朝正宮皇后（皇長子趙承瑾之妻，誓死效忠太后）":s.empArc>=2?"東宮皇長子趙承瑾正妃（大仇已報，傾力輔佐監國）":s.cpEv>=1?"東宮皇長子趙承瑾正妃（曾遭昏君強召羞辱，與你結盟）":p.role;
  if(p.id==="幼"&&s.newEmp===3)return"已廢黜之前朝幼帝（因沉溺選秀荒政遭太后廢位）";
+ if(p.id==="幼"&&s.favChild===2)return"新朝庶出天子・"+(s.favChildName||"念安")+"（由攬月別院移花接木登基的親生帝王）";
  return p.role||"";
 }
 function panels(){
@@ -603,7 +604,7 @@ function panels(){
  :`<div class="jc"><span class="jl">當前身分頭銜</span><b>${esc(s.postRank||s.endTitle||c.n)}</b><small>出身背景：${esc(s.endTitle||c.n)}${bc?`｜醉月樓頭銜：${BRANK[bRank()].n}`:""}</small></div>`);
  const gHtml=s.post===2?`<h4>國政指標</h4>`+[["t","國庫","#b8860b","庫"],["p","民心","#3f8f6e","民"],["a","軍威","#8a3a3a","軍"]].map(([k,n,c,g])=>`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${s.gov[k]}%;background:${c}"></i></span><span class="num">${s.gov[k]}</span></div>`).join(""):"";
  const prHtml=s.prince>=2?`<h4>親生皇子・${esc(s.prName)}${s.prince===3?(s.empArc>=2?"（東宮幼儲・小太子）":"（東宮皇太子）"):""}</h4>`+[["智","才智","#3a6ea5","智"],["武","武藝","#8a3a3a","武"],["德","仁德","#3f8f6e","德"]].map(([k,n,c,g])=>`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${Math.min(100,s.prS[k])}%;background:${c}"></i></span><span class="num">${s.prS[k]}</span></div>`).join(""):"";
- const favChildRow=(s.favChild>=1&&s.favChildName)?`<div class="npc"><span class="glyph" style="background:#b83b7a">庶</span><span><b>別院庶子・${esc(s.favChildName)}（生父：${esc(s.favChildDad||"別院男寵")}）</b><small>養於攬月別院的聰慧小公子，才藝與人緣兼修</small></span><span class="hearts"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>`:"";
+ const favChildRow=(s.favChild>=1&&s.favChildName)?(s.favChild===2?`<div class="npc"><span class="glyph" style="background:#c88a1e">帝</span><span><b>新朝庶出天子・${esc(s.favChildName)}（生父：${esc(s.favChildDad||"別院男寵")}）</b><small>由攬月別院移花接木登基的親生帝王，奉母后為尊、暗封生父為秘閣國公</small></span><span class="hearts"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>`:`<div class="npc"><span class="glyph" style="background:#b83b7a">庶</span><span><b>別院庶子・${esc(s.favChildName)}（生父：${esc(s.favChildDad||"別院男寵")}）</b><small>養於攬月別院的聰慧小公子，才藝與人緣兼修</small></span><span class="hearts"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>`):"";
  const favHtml=(s.favs&&s.favs.length)?`<h4>攬月別院・男寵名錄（已納 ${s.favs.length} / ${Math.max(4,s.favs.length)} 位）</h4>`+s.favs.map(k=>{const p=NPCS.find(x=>x.id===k);if(!p)return"";const lv=s.favLv[k]||1;return`<div class="npc"><span class="glyph" style="background:${p.c}">${esc((p.custom?p.n:k).slice(0,1))}</span><span><b>${esc(p.n)}（寵愛 Lv.${lv}）</b><small>${esc(npcRole(p))}</small></span><span class="hearts">${[20,40,60,80,100].map(t=>`<i class="${s.aff[k]>=t?"on":s.aff[k]>=t-10?"half":""}"></i>`).join("")}</span></div>`}).join("")+favChildRow:"";
  const mileList=[
  {id:"m_gov",n:"盛世霸業：國庫、民心、軍威皆達 90 以上",ok:s.gov.t>=90&&s.gov.p>=90&&s.gov.a>=90},
@@ -1227,6 +1228,9 @@ function age60Finale(){
  if(s.newEmp===3){
  fTitle="花甲千古女帝・萬世永昌";
  fDesc="六十花甲之年，"+n+"以千古女帝之尊總攬天下與 "+(s.vassal||0)+" 處番地，國庫充盈（"+t+"）、萬民歸心（"+p+"）、軍威赫赫（"+a+"），史書尊為空前絕後的「花甲千古女帝・萬世永昌」！";
+ }else if(s.favChild===2){
+ fTitle="花甲太上聖母・庶子開元盛世";
+ fDesc="六十花甲之年，當年你於攬月別院秘密養大並移花接木送上龍椅的親生庶子「"+(s.favChildName||"念安")+"」已成一代傳奇帝王，生父"+(s.favChildDad||"別院男寵")+"以秘閣國公之尊相伴左右，國庫（"+t+"）、民心（"+p+"）、軍威（"+a+"）皆登巔峰，成就史書絕無僅有的「花甲太上聖母・庶子開元盛世」！";
  }else if(s.empArc>=2&&(s.vassal||0)>=2){
  fTitle="花甲天可汗・萬番共尊";
  fDesc="六十花甲之年，"+n+"以攝政女帥與番地共主之姿名震天下，中原與 "+s.vassal+" 處番地海晏河清、商路暢通，史書尊為「花甲天可汗・萬番共尊」的千古奇主！";
@@ -1715,6 +1719,15 @@ function getYearEvents(){const noEmp=s.empArc>=2||s.newEmp>=1;return[
  intro:["【攬月喜脈・別院生下庶子】這段時日"+nm()+"在攬月別院與心愛男寵夜夜笙歌、情意綿綿，竟悄然懷上身孕！為免朝堂非議，你藉口赴行宮靜養數月，終於在攬月別院秘殿內平安誕下一名白胖可愛的男嬰！","生父男寵抱著襁褓中的親生骨肉紅了眼眶，單膝跪在榻前低聲請示：「主子，這孩子眉眼生得極像您，雖是別院所出之庶子，卻是咱們兩人的心頭肉……不知主子想為他取什麼名字、日後如何安置？」"],
  o:[{n:"取名「念安」・養在攬月別院做無憂無慮的風雅小公子",d:"誕下別院庶子「念安」！所有男寵好感 +18、才藝 +8、人緣 +8、疲勞 -15",f:s=>{const dadId=s.favs.slice().sort((a,b)=>(s.aff[b]||0)-(s.aff[a]||0))[0]||s.favs[0];const dad=NPCS.find(x=>x.id===dadId);s.favChild=1;s.favChildName="念安";s.favChildDad=dad?dad.n:"別院男寵";s.favs.forEach(k=>s.aff[k]+=18);s.藝+=8;s.緣+=8;s.壓-=15},r:[["旁白","你將庶子「念安」留在攬月別院親自疼愛，由琴師教琴、才子教詩、護衛教騎射，小傢伙集萬千寵愛於一身！"],["女兒","（抱起粉雕玉琢的小念安輕笑）不涉朝堂紛爭，在別院快快樂樂長大便好。",bounce]]},
  {n:"取名「承風」・暗記於宗室旁支名下，日後培養成得力臂助",d:"誕下別院庶子「承風」！所有男寵好感 +16、學識 +8、銀錢 +1000"+(s.post===2?"、國庫 +6 民心 +6":""),f:s=>{const dadId=s.favs.slice().sort((a,b)=>(s.aff[b]||0)-(s.aff[a]||0))[0]||s.favs[0];const dad=NPCS.find(x=>x.id===dadId);s.favChild=1;s.favChildName="承風";s.favChildDad=dad?dad.n:"別院男寵";s.favs.forEach(k=>s.aff[k]+=16);s.智+=8;s.$+=1000;if(s.post===2){s.gov.t+=6;s.gov.p+=6}},r:[["旁白","你穩妥安排庶子「承風」的身分，既保住皇家體面，又替自己多留了一支忠心血脈！"],["女兒","（溫柔撫摸孩子的小臉）娘親會替你鋪好前程的。",bounce]]}]},
+ {id:"fav_child_ascend",bg:"court",npc:((s.favs||[]).slice().sort((a,b)=>(s.aff[b]||0)-(s.aff[a]||0))[0]||"幼"),ok:()=>s.endless&&s.favChild===1&&turn>=68,
+ intro:["【玉牒易主・別院庶子請立登基】歲月如梭，當年在攬月別院秘密養大的親生庶子「"+(s.favChildName||"念安")+"」已長成器宇軒昂、才智過人的俊美少年。這夜，生父"+(s.favChildDad||"別院男寵")+"與手握禁軍的心腹重臣齊聚密室——","眾人跪呈已秘密修訂好的皇室玉牒低聲稟報：「主子，如今大朝江山全賴您一人撐持，與其讓外姓宗室或庸主坐上龍椅，不如趁勢移花接木，將咱們的親生骨肉「"+(s.favChildName||"念安")+"」過繼入宗室承繼大統，由您垂簾總攬乾坤！」"],
+ o:[{n:"移花接木・立庶子「"+(s.favChildName||"念安")+"」為「守成明君」登基稱帝！",d:"庶子正式登基！暗封生父為秘閣國公、國庫 +18、民心 +18、軍威 +12、男寵好感 +20、銀錢 +2500",f:s=>{const wasEmp=s.newEmp===3;s.favChild=2;s.newEmp=1;s.newEmpMode="pure";s.postRank=wasEmp?"太上女帝・皇太后":"垂簾皇太后";s.gov.t+=18;s.gov.p+=18;s.gov.a+=12;s.$+=2500;(s.favs||[]).forEach(k=>s.aff[k]+=20);s.aff.幼=Math.max(s.aff.幼||0,50)},r:[["旁白","次日金殿鐘鼓齊鳴！在禁軍與百官山呼萬歲聲中，你親手將龍袍披在庶子「"+(s.favChildName||"念安")+"」肩上，改籍玉牒正式登基為新朝天子，生父"+(s.favChildDad||"別院男寵")+"暗授「秘閣國公」之尊！"],["女兒","（端坐垂簾之後，唇角含笑）這萬里江山，終究還是落到咱們母子手裡了。",bounce]]},
+ {n:"立庶子「"+(s.favChildName||"念安")+"」為「傀儡昏君」・母后獨攬萬里江山！",d:"庶子登基並開啟選秀專吃奶模式，由你獨握軍政大權（銀錢 +3000、學識 +12、軍威 +15、男寵好感 +18）",f:s=>{const wasEmp=s.newEmp===3;s.favChild=2;s.newEmp=2;s.newEmpMode="lust";s.newEmpFury=1;s.postRank=wasEmp?"太上女帝・皇太后":"垂簾皇太后";s.$+=3000;s.智+=12;s.gov.a+=15;(s.favs||[]).forEach(k=>s.aff[k]+=18);s.aff.幼=Math.max(s.aff.幼||0,40)},r:[["旁白","你將庶子「"+(s.favChildName||"念安")+"」送上九五龍椅，一面替他安排後宮暖閣享樂，一面牢牢把控國庫、兵符與內閣，母子心照不宣、權傾天下！"],["女兒","（輕搖團扇）乖孩子，朝堂上的腥風血雨讓娘親替你擋著便好。",bounce]]},
+ {n:"暫不入朝・讓孩子留在攬月別院低調長大",d:"日後隨時可於「攬月別院」或「太后垂簾」再次發動庶子登基（人緣 +8、男寵好感 +12、疲勞 -15）",f:s=>{s.緣+=8;(s.favs||[]).forEach(k=>s.aff[k]+=12);s.壓-=15},r:[["旁白","你決定暫且按兵不動，讓「"+(s.favChildName||"念安")+"」繼續在別院積蓄羽翼，待時機成熟隨時可號令天下。"]]}]},
+ {id:"fav_child_secret",bg:"court",npc:((s.favs||[]).slice().sort((a,b)=>(s.aff[b]||0)-(s.aff[a]||0))[0]||"幼"),ok:()=>s.endless&&s.favChild===2&&turn>=72,
+ intro:["【身世風波・御史密奏庶出之謎】新朝庶出天子「"+(s.favChildName||"念安")+"」登基數月，朝中一位守舊老御史竟在宮宴上端詳龍顏良久，連夜寫下密摺暗指天子眉眼酷似攬月別院中的"+(s.favChildDad||"男寵")+"，質疑皇室血統存疑！","密摺尚未遞出便被你的暗線截獲。生父"+(s.favChildDad||"別院男寵")+"神色凝重地將摺子呈到你案前，而年輕的新帝也趕來慈寧宮單膝請示母后定奪。"],
+ o:[{n:"雷霆封口・密令暗衛銷毀密摺，同時提拔老御史子侄改投門下",d:"恩威並施徹底壓下流言，軍威 +12、學識 +8、男寵好感 +16、銀錢 +1200",f:s=>{s.gov.a+=12;s.智+=8;(s.favs||[]).forEach(k=>s.aff[k]+=16);s.$+=1200},r:[["旁白","一夜之間，老御史見證了慈寧宮與秘閣的雷霆手腕，嚇得主動上表告老還鄉並奉上家族效忠書。自此滿朝文武再無一人敢議天子身世！"]]},
+ {n:"以德服人・讓庶出新帝當庭獻策減賦興農，以實績折服滿朝百官",d:"百官交口稱頌聖明，民心 +14、國庫 +10、人緣 +10、新帝威望大增",f:s=>{s.gov.p+=14;s.gov.t+=10;s.緣+=10;s.aff.幼=(s.aff.幼||0)+15},r:[["旁白","早朝之上，「"+(s.favChildName||"念安")+"」從容背出整套治河減賦方略，字字珠璣令群臣折服！老御史羞愧撤回猜疑，高呼「天命所歸，真龍天子」！"]]}]},
  {id:"age_25_peak",bg:"court",npc:"賢",ok:()=>turn>=108&&turn<180,
  intro:["【二十五歲・盛年執掌】時光飛逝，"+nm()+"已步入二十五歲盛年，無論在朝堂、番地、醉月樓還是攬月別院，皆已站穩權勢與聲望的巔峰。","昔日同行的賢妃沈清歌、淑妃溫婉儀或大皇子趙承燁前來共商大計，眾人皆以你馬首是瞻。"],
  o:[{n:"確立長遠國策與商貿布局，穩固百年基業",d:"學識 +10、人緣 +10、銀錢 +1200"+(s.post===2?"、國庫 +10 民心 +10 軍威 +8":""),f:s=>{s.智+=10;s.緣+=10;s.$+=1200;if(s.post===2){s.gov.t+=10;s.gov.p+=10;s.gov.a+=8}},r:[["旁白","二十五歲的你處事老練果決，朝野上下無不心悅誠服。"]]},
@@ -2653,11 +2666,12 @@ function newEmpPlayFlow(next){
  const n=nm(),when=dateText(turn);
  if(s.newEmp===0){newEmpAscendEvent(next);return}
  setBg("court");
- const isLust=s.newEmp===2,mon=s.empArc>=2?"新帝":"幼帝";
- if(!s.empArc)showNpc("幼");else showNpc("宛");
+ const isLust=s.newEmp===2,mon=s.favChild===2?("庶出新帝「"+(s.favChildName||"念安")+"」"):(s.empArc>=2?"新帝":"幼帝");
+ if(s.favChild===2||!s.empArc)showNpc("幼");else showNpc("宛");
  const opts=[
  {n:isLust?"縱容"+mon+"在後宮大肆選秀・沉溺溫柔鄉「專吃奶」戲弄":"督促"+mon+"勤政愛民・共理盛世",d:isLust?"新朝昏君沉溺溫柔鄉（賞銀 +900~1500 文、新朝怒火 +2、可自選對象）":"國庫 +8、民心 +8、軍威 +6、銀錢 +800",act:"main"},
  {n:isLust?"切換心性：太后出手整頓後宮，改回「守成明君」":"切換心性：縱容權力腐化，開啟「新朝昏君模式」",d:"隨時自由切換新朝天子為明君或昏君",act:"toggle"},
+ ...(s.favChild===1?[{n:"移花接木宮變：廢黜"+mon+"，扶植別院庶子「"+(s.favChildName||"念安")+"」登基稱帝！",d:"讓親生庶子過繼玉牒坐上九五龍椅，暗封生父男寵為秘閣國公！",act:"ascend_bastard"}]:[]),
  {n:"發動太后宮變：廢黜"+mon+"、由"+n+"親自登基為「千古女帝」！",d:"掌握最高皇權，國庫／民心／軍威各 +15、銀錢 +3000",act:"depose"}
  ];
  play([
@@ -2665,7 +2679,9 @@ function newEmpPlayFlow(next){
  ["女兒","今日這新朝內廷，哀家該如何處置？"]
  ],()=>choose(opts.map(o=>({n:o.n,d:o.d})),true,k=>{
  const ch=opts[k];
- if(ch.act==="toggle"){
+ if(ch.act==="ascend_bastard"){
+ favChildAscendFlow(next,true);
+ }else if(ch.act==="toggle"){
  s.newEmp=isLust?1:2;s.newEmpMode=isLust?"pure":"lust";
  log.unshift(when+"｜太后"+n+"出手調整新朝法度，"+mon+"轉為「"+(isLust?"守成明君":"新朝昏君模式")+"」。");
  clamp();hud();save();
@@ -2706,6 +2722,57 @@ function newEmpPlayFlow(next){
  ["旁白","（新朝怒火累積至 "+s.newEmpFury+" 點，隨時可於「太后垂簾」發動廢立登基為女帝！）"]
  ],next);
  });
+ }
+ }));
+}
+
+function favChildAscendFlow(next,fromCoup){
+ const n=nm(),when=dateText(turn);
+ const cname=s.favChildName||"念安",dadName=s.favChildDad||"別院男寵";
+ const dadId=(s.favs||[]).slice().sort((a,b)=>(s.aff[b]||0)-(s.aff[a]||0))[0];
+ const wasEmp=s.newEmp===3;
+ setBg("court");
+ if(dadId&&SPR[dadId])showNpc(dadId);else showNpc("幼");
+ const intro=wasEmp
+ ?[
+ ["旁白","【女帝傳位・庶子承統大典】身為千古女帝的"+n+"決意將親手打下的萬里盛世，傳予在攬月別院細心培養成材的親生庶子「"+cname+"」！"],
+ ["旁白","金殿之上，生父"+dadName+"紅著眼眶親手捧起傳國玉璽，文武百官齊齊跪拜山呼萬歲，恭尊"+n+"為「太上女帝・皇太后」！"]
+ ]
+ :fromCoup
+ ?[
+ ["旁白","【移花接木・廢帝立庶登基大典】夜幕降臨，"+n+"以皇太后之尊暗調禁軍包圍紫宸殿，雷霆廢黜庸碌無能的現任新帝！"],
+ ["旁白","在生父"+dadName+"的護持下，早已秘密修訂玉牒、過繼入皇室名下的別院親生庶子「"+cname+"」身披十二章紋龍袍步入金殿！百官震懾於太后威儀，齊齊俯首高呼新君萬歲！"]
+ ]
+ :[
+ ["旁白","【玉牒易主・別院庶子登基大典】朝堂儲位未定之際，"+n+"與生父"+dadName+"運籌帷幄，將秘密養於攬月別院、才智出眾的親生庶子「"+cname+"」暗記皇室玉牒，奉詔承繼大統！"],
+ ["旁白","鐘鼓齊鳴，庶出少年「"+cname+"」正式登基為新朝天子，暗封生父"+dadName+"為「秘閣國公」，並恭尊母后"+n+"垂簾總攬朝綱！"]
+ ];
+ play(intro,()=>choose([
+ {n:"立庶子「"+cname+"」為「守成明君」・母子同心開創庶出盛世",d:"庶子正式登基！暗封生父為秘閣國公，國庫 +18、民心 +18、軍威 +12、男寵好感 +20、銀錢 +2500"},
+ {n:"立庶子「"+cname+"」為「傀儡天子」・母后獨攬兵符與天下大權",d:"庶子登基並開啟選秀專吃奶模式，由你獨握江山（銀錢 +3000、學識 +12、軍威 +15、男寵好感 +18）"}
+ ],true,k=>{
+ if(!s.evDone.includes("fav_child_ascend"))s.evDone.push("fav_child_ascend");
+ s.favChild=2;
+ s.postRank=wasEmp?"太上女帝・皇太后":"垂簾皇太后";
+ s.aff.幼=Math.max(s.aff.幼||0,50);
+ if(k===0){
+ s.newEmp=1;s.newEmpMode="pure";
+ s.gov.t+=18;s.gov.p+=18;s.gov.a+=12;s.$+=2500;(s.favs||[]).forEach(id=>s.aff[id]+=20);
+ log.unshift(when+"｜移花接木！別院庶子「"+cname+"」正式登基為新朝明君，暗封生父"+dadName+"為秘閣國公（國庫 +18、民心 +18、軍威 +12、賞銀 2500 文）。");
+ clamp();hud();drawRoom();save();
+ play([
+ ["女兒","（端坐垂簾之後，含笑望著龍椅上的親生愛子）"+cname+"，這天下是娘親替你掙來的，你可要替娘親守好了！",bounce],
+ ["旁白","（別院庶子「"+cname+"」正式登基！已解鎖「太后垂簾」控制新朝動向，並可於「攬月別院」召見庶出天子微服省親！）"]
+ ],next);
+ }else{
+ s.newEmp=2;s.newEmpMode="lust";s.newEmpFury=1;
+ s.$+=3000;s.智+=12;s.gov.a+=15;(s.favs||[]).forEach(id=>s.aff[id]+=18);
+ log.unshift(when+"｜移花接木！別院庶子「"+cname+"」登基為傀儡天子、開啟選秀專吃奶模式，"+n+"獨攬萬里江山（賞銀 3000 文、軍威 +15）。");
+ clamp();hud();drawRoom();save();
+ play([
+ ["女兒","（輕搖團扇淡笑）乖孩子，你就安安心心在暖閣享福，這江山兵符由娘親和"+dadName+"替你坐鎮！",bounce],
+ ["旁白","（別院庶子「"+cname+"」登基並開啟選秀昏君模式！可隨時於「太后垂簾」掌控後宮或於「攬月別院」母子密聚！）"]
+ ],next);
  }
  }));
 }
@@ -2784,8 +2851,13 @@ function favPavilionFlow(next){
  opts.push({n:"設「攬月夜宴」・眾男寵齊聚獻藝爭寵",d:"所有已納男寵好感 +8、疲勞 -22、才藝 +5、人緣 +6（花 200 文）",act:"banquet"});
  }
  }
- if(s.favChild>=1){
+ if(s.favChild===2){
+  opts.push({n:"召見已登基的庶出天子「"+s.favChildName+"」微服回別院省親",d:"母子與生父"+(s.favChildDad||"男寵")+"水榭秘聚談政敘舊，國庫 +8、民心 +8、男寵好感 +14、疲勞 -15",act:"child_emp"});
+ }else if(s.favChild===1){
   opts.push({n:"逗弄並教導別院庶子「"+s.favChildName+"」",d:"與生父"+(s.favChildDad||"男寵")+"一同陪伴庶子，才藝 +5、學識 +5、男寵好感 +10、疲勞 -15",act:"child"});
+  if(s.endless||s.newEmp>=1){
+   opts.push({n:"移花接木・扶植別院庶子「"+s.favChildName+"」過繼登基稱帝！",d:"立即觸發【別院庶子登基大典】，讓親生庶子坐上九五龍椅！",act:"ascend_child"});
+  }
  }else if(recruited.length>=1&&s.post===2){
   opts.push({n:"與心愛男寵長夜纏綿・祈願別院添丁（生下庶子）",d:"立即觸發與男寵生出別院庶子劇情！",act:"make_child"});
  }
@@ -2830,6 +2902,13 @@ function favPavilionFlow(next){
  ["女兒","（斜倚軟榻，左擁右抱、笑得眉眼彎彎）都別爭啦，今晚人人有賞！",bounce],
  ["旁白","（眾男寵好感 +8、才藝 +5、人緣 +6、疲勞 -22）"]
  ],next);
+ }else if(ch.act==="child_emp"){
+ s.gov.t+=8;s.gov.p+=8;s.智+=5;s.壓-=15;(s.favs||[]).forEach(id=>s.aff[id]+=14);s.aff.幼=(s.aff.幼||0)+12;
+ if(recruited.length)showNpc(recruited[0].id);
+ log.unshift(when+"｜庶出天子「"+s.favChildName+"」微服回攬月別院省親，母子與生父"+(s.favChildDad||"男寵")+"秘聚共商國事（國庫 +8、民心 +8、男寵好感 +14）。");clamp();hud();save();
+ play([["旁白","夜色溫柔，已登上九五之尊的庶出天子「"+s.favChildName+"」換下龍袍微服回到攬月別院，卸下帝王威儀向"+n+"與生父"+(s.favChildDad||"男寵")+"恭敬奉茶請安。"],["女兒","（含笑輕拍兒子的肩）在外頭你是萬人敬仰的天子，回了別院就永遠是娘親的乖孩子。",bounce],["旁白","（國庫 +8、民心 +8、學識 +5、已納男寵好感 +14、疲勞 -15）"]],next);
+ }else if(ch.act==="ascend_child"){
+ favChildAscendFlow(next,s.newEmp===1||s.newEmp===2);
  }else if(ch.act==="child"){
  s.藝+=5;s.智+=5;s.壓-=15;(s.favs||[]).forEach(id=>s.aff[id]+=10);
  if(recruited.length)showNpc(recruited[0].id);
