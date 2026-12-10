@@ -518,9 +518,12 @@ function drawRoom(){
  const n=isNight(),mt=Math.floor(turn/12)%3;
  if(lastNight!==n||lastMotto!==mt||!$("sprite")){lastNight=n;lastMotto=mt;buildWorld();return}
  const crowned=!!(s.post>=1&&((s.postEv>=3&&/賢后|貴妃|監國/.test(s.postRank||""))||s.empArc>=2||(s.post===2&&(postRoute()==="palace"||postRoute()==="dual"))));
- const c=cls(),sp=curBg==="brothel"?SPR.brothel:(warLook?SPR.general:(crowned?SPR.empress:(c.spr?SPR[c.spr]:null))),img=sp?sp.img:OUTFITS.find(x=>x.id===s.outfit).img;
- if(!$("sprite").src.endsWith(img))$("sprite").src=img;
- const gEl=$("sprite").closest(".girl");
+ const otherSp=isControllingOther()?(SPR[s.ctrlCharId]||SPR.貴):null;
+ const c=cls(),sp=otherSp||(curBg==="brothel"?SPR.brothel:(warLook?SPR.general:(crowned?SPR.empress:(c.spr?SPR[c.spr]:null)))),img=sp?sp.img:OUTFITS.find(x=>x.id===s.outfit).img;
+ const sprEl=$("sprite");
+ if(sp&&sp.fallback){sprEl.onerror=()=>{sprEl.onerror=null;sprEl.src=sp.fallback}}else{sprEl.onerror=null}
+ if(!sprEl.src.endsWith(img))sprEl.src=img;
+ const gEl=sprEl.closest(".girl");
  place(gEl,sp,GX,GZ);
  gEl.classList.toggle("blend",!!(sp&&sp.blend));
  $("emote").innerHTML=emote(s.壓);
@@ -531,7 +534,7 @@ const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:
 function setBg(k){if(!BG[k]||k===curBg)return;const wasB=curBg==="brothel";curBg=k;const a=$("bgA"),b=$("bgB"),on=a.classList.contains("on")?a:b,off=on===a?b:a;off.src=BG[k];off.classList.toggle("day",["room","market","garden","drill","frontier","bedchamber"].includes(k));off.classList.add("on");on.classList.remove("on");if(wasB||k==="brothel")drawRoom()}
 function place(el,sp,x,z){let w,hh,y;if(sp&&sp.full){hh=sp.full;w=hh*sp.ar;y=RH/2-hh/2}else if(sp){hh=sp.vis;w=hh*sp.ar;y=RH/2-LIFT-hh/2}else{hh=GH;w=GH*.631;y=RH/2-GH/2}
  el.style.width=w.toFixed(0)+"px";el.style.height=hh.toFixed(0)+"px";el.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y.toFixed(0)}px,${z}px)`;el.classList.toggle("cut",!!sp&&!sp.full)}
-function showNpc(id){const el=$("npc3"),sp=SPR[id];if(!el)return;if(!sp){hideNpc();return}const im=$("npcimg");im.onerror=sp.fallback?()=>{im.onerror=null;im.src=sp.fallback}:null;im.src=sp.img;place(el,sp,125,-120);el.classList.toggle("blend",!!sp.blend);el.classList.add("on");CAM.npc=true}
+function showNpc(id){const el=$("npc3"),sp=SPR[id];if(!el)return;if(!sp||(isControllingOther()&&s.ctrlCharId===id)){hideNpc();return}const im=$("npcimg");im.onerror=sp.fallback?()=>{im.onerror=null;im.src=sp.fallback}:null;im.src=sp.img;place(el,sp,125,-120);el.classList.toggle("blend",!!sp.blend);el.classList.add("on");CAM.npc=true}
 function hideNpc(){const el=$("npc3");if(el)el.classList.remove("on");CAM.npc=false}
 const CAM={rx:-2,ry:0,tx:0,ty:0,px:0,py:0,dolly:0,npc:false,k:1,fx:0,fy:0,bk:1,bfx:0,tall:false};
 function frame(){const W=stage.clientWidth,H=stage.clientHeight,a=W/H;
@@ -634,7 +637,7 @@ function chapterInfo(){
  if(inPal)return{short:"第三章・帝后共治",title:"第三章（20歲）・帝后共治盛世篇",route:rt==="dual"?"雙面賢后・攝政共治":"一代賢后・帝后共治",guide:"提升國庫／民心／軍威、哺育教導小皇子抓周封太子，並裁決四月水患、七月邊患、十月變法三大國政！"};
  return{short:"第三章・女相輔政",title:"第三章（20歲）・入閣女相輔政篇",route:"特旨入閣女相・"+(s.postRank||s.endTitle),guide:"執掌中樞國庫／民心／軍威，與朝堂皇子名臣合作裁決四月水患、七月邊患、十月變法三大國政！"};
  }
- if(s.abdicated)return{short:dynastyLabel()+"・改朝退位",title:dynastyLabel()+"（改朝換代）・退位歸家與暖帳篇",route:"政權易主（"+dynastyLabel()+"）・主控「"+activeActorName()+"」｜"+nm()+"退居家中",guide:"政權交換並改朝換代後，由「"+activeActorName()+"」掌舵新局；退居在家的"+nm()+"可隨時「發起戰爭」奪回江山或「劃分封地」擴張勢力！"};
+ if(s.abdicated)return{short:dynastyLabel()+"・改朝退位",title:dynastyLabel()+"（改朝換代）・退位歸家與暖帳篇",route:"政權易主（"+dynastyLabel()+"）・主控「"+activeActorName()+"」｜舊主退居別院",guide:"政權交換並改朝換代後，由「"+activeActorName()+"」掌舵新局；可隨時「發起戰爭」擴張疆土或「劃分封地」治理天下！"};
  if(s.newEmp===3)return{short:"第四章・千古女帝",title:"第四章（21歲+）・千古女帝萬世盛世篇",route:"千古女帝・太皇太后",guide:"親坐九五龍椅總攬中原與番地、坐擁攬月別院，體驗 25／35／50 歲里程碑直至 60 歲花甲千古女帝終章！"};
  if(s.newEmp>=1)return{short:"第四章・太后垂簾",title:"第四章（21歲+）・無盡盛世・太后垂簾篇",route:s.postRank+(s.newEmp===2?"（新朝昏君選秀模式）":"（新朝守成明君模式）"),guide:"透過「太后垂簾」掌控新朝明君／選秀專吃奶昏君動向，隨時可發動宮變親自登基為「千古女帝」！"};
  return{short:"第四章・無盡盛世",title:"第四章（21歲+）・無盡盛世傳奇篇",route:s.postRank||s.endTitle||"當朝執政",guide:inPal||s.empArc>=2?"待儲君歷練成材即將迎來【新朝登基大典・太后垂簾】，亦可擴張番地、納養別院男寵邁向 60 歲花甲終章！":"自由治理盛世、挑戰五大千古里程碑，體驗 25／35／50／60 歲跨齡傳奇！"};
@@ -645,7 +648,7 @@ function hud(){clamp();const maxT=s.post===2?(s.endless?999:60):s.post===1?48:TU
  const favTag=s.favs&&s.favs.length?("・男寵"+s.favs.length+"位"):"";
  const ctrlTag=isControllingOther()?("主控："+activeActorName()+"｜"):"";
  const dynTag=(s.dynastyChanged>0||s.abdicated)?(dynastyLabel()+"｜"):"";
- const neTag=dynTag+ctrlTag+(s.abdicated?("退位歸家（"+(s.usurperName||"嗣君")+"登基）"):s.newEmp===3?"太皇太后・女帝":s.newEmp===2?"垂簾太后（新帝昏君）":s.newEmp===1?"聖母皇太后":"");
+ const neTag=dynTag+ctrlTag+(s.abdicated?(isControllingOther()?((s.usurperName||"新主")+"登基"):("退位歸家（"+(s.usurperName||"嗣君")+"登基）")):s.newEmp===3?"太皇太后・女帝":s.newEmp===2?"垂簾太后（新帝昏君）":s.newEmp===1?"聖母皇太后":"");
  $("clsl").textContent=(neTag?(neTag+"｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a+" 番"+s.vassal):s.empArc>=2?(s.post===2?("監國｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a+" 番"+s.vassal):("監國攝政｜番地 "+s.vassal)):s.post===2?((postRoute()==="palace"||postRoute()==="dual"?"帝后共治":"女相輔政")+"｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a):s.post===1?(s.postRank||s.endTitle||cls().n):("職業："+cls().n))+favTag;
  $("term").style.width=(s.post===2?(s.endless?100:Math.min(100,(turn-48)/12*100)):s.post===1?((turn-TURNS)/12*100):(turn/TURNS*100))+"%";
  const m=s.$.toLocaleString()+" 文";$("money").textContent=m;$("money2").textContent=m;$("face").classList.toggle("tired",s.壓>=70&&!$("face").classList.contains("npcf"))}
@@ -767,7 +770,7 @@ function prompt(){
  const pLine=!s.post?PROMPT
  :s.post===1?(inPal?(s.empArc>=2?"如今手握監國大權，本月該如何部署朝局與後宮？":"身在深宮，這個月該如何安排宮務與人脈呢？"):"十九歲獨當一面了，這個月該忙些什麼好呢？")
  :!s.endless?(s.empArc>=2?"執掌監國玉璽與三軍兵符，本月該如何經略朝堂與番地？":inPal?"帝后共掌中樞國政，本月該優先處置哪項要務？":"奉詔入閣主理國政，本月該優先推行哪項政務？")
- :s.abdicated?"已退位歸家、卸下朝政重擔，本月想在家中如何消遣？":s.newEmp===3?"朕坐鎮九五龍椅，本月欲批閱哪方奏章、或幸臨何處？":s.newEmp>=1?"坐鎮慈寧宮垂簾聽政，本月該如何定奪新朝內外大局？":"盛世歲月從容，本月想如何安排朝野與日常？";
+ :s.abdicated?(isControllingOther()?"已改朝換代由「"+activeActorName()+"」執掌新朝，本月要如何號令天下？":"已退位歸家、卸下朝政重擔，本月想在家中如何消遣？"):s.newEmp===3?"朕坐鎮九五龍椅，本月欲批閱哪方奏章、或幸臨何處？":s.newEmp>=1?"坐鎮慈寧宮垂簾聽政，本月該如何定奪新朝內外大局？":"盛世歲月從容，本月想如何安排朝野與日常？";
  speaker("女兒");type("「"+pLine+"」");mode="choose";
  const canDate=Object.keys(ROM).some(k=>s.aff[k]>=30);
  const youthOnly=["school","embroid","market","clinic","busk","dance"];
@@ -780,7 +783,7 @@ function prompt(){
  if(a.id==="brothel")return !s.post||rt==="brothel"||rt==="dual"||(s.post===1&&inPal&&(s.cnt.brothel||0)>=1);
  if(a.empOnly)return(!s.post&&s.emp===2)||(s.post===1&&inPal&&s.empArc===0&&s.empMode!=="lust");
  if(a.postOnly)return s.post===1;
- if(a.govOnly)return s.post===2&&!s.abdicated;
+ if(a.govOnly)return s.post===2&&(!s.abdicated||isControllingOther());
  if(a.prOnly)return inPal&&s.prince>=2&&s.newEmp===0;
  if(a.milkOnly)return inPal&&s.prince>=2&&!s.evDone.includes("pr_travel")&&s.newEmp===0;
  if(a.shuOnly||a.liOnly)return inPal;
@@ -788,7 +791,7 @@ function prompt(){
  if(a.ruOnly)return inPal||(s.post>=1&&s.ruEv>=1);
  if(a.yeOnly)return s.post===2||inPal||(s.post===1&&s.yeEv>=1);
  if(a.taiOnly)return s.post===2||inPal||(s.post===1&&s.taiEv>=1);
- if(a.regentOnly)return (s.empArc>=2||s.newEmp===3)&&!s.abdicated;
+ if(a.regentOnly)return (s.empArc>=2||s.newEmp===3)&&(!s.abdicated||isControllingOther());
  if(a.haremOnly)return inPal&&s.empArc>=1;
  if(a.hongOnly)return s.empArc>=2||s.hongEv>=1||(s.post===2&&s.yeEv>=1);
  if(a.cpOnly)return inPal&&s.cpEv>=1;
