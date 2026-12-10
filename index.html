@@ -174,7 +174,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 <div class="panel" id="pLog"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>成長日記</h3><ul class="log" id="log"></ul></div></div>
 <div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 45</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
 <div class="panel" id="pSave"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>存檔與讀檔</h3><p class="muted">遊戲每月會自動存檔；您也可以手動存入下方欄位，或匯出存檔檔備份。</p><div class="slots" id="slots"></div><h4>檔案備份（跨裝置／換資料夾用）</h4><div class="sio"><button class="btn" id="expSave">匯出存檔 (.json)</button><button class="btn ghost" id="impSaveBtn">匯入存檔 (.json)</button><input type="file" id="impSave" accept=".json,application/json" hidden></div></div></div>
-<div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field" id="lustQuickBox" style="gap:8px"><button class="sbtn" id="trigLust1" type="button">立即啟動：昏君強召玩弄妃子</button><button class="sbtn load" id="trigLust2" type="button">立即引爆：太子怒殺昏君・監國</button><button class="sbtn" id="trigNewEmp" type="button" style="background:#5b3a8a;border-color:#d9a84a">無盡模式：新太子登基／新帝昏君切換</button><button class="sbtn" id="trigSummonSet" type="button" style="background:#8c3b9c;border-color:#d9a84a">隨時召喚並新增角色</button><button class="sbtn load" id="trigBastardCrown" type="button" style="background:#9d2458;border-color:#d9a84a">庶出＋原皇太子・同時玩弄</button></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
+<div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field" id="lustQuickBox" style="gap:8px"><button class="sbtn" id="trigLust1" type="button">立即啟動：昏君強召玩弄妃子</button><button class="sbtn load" id="trigLust2" type="button">立即引爆：太子怒殺昏君・監國</button><button class="sbtn" id="trigNewEmp" type="button" style="background:#5b3a8a;border-color:#d9a84a">無盡模式：新太子登基／新帝昏君切換</button><button class="sbtn" id="trigSummonSet" type="button" style="background:#8c3b9c;border-color:#d9a84a">隨時召喚並新增角色</button><button class="sbtn load" id="trigBastardCrown" type="button" style="background:#9d2458;border-color:#d9a84a">太子＋庶出・同時玩弄吃奶</button></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
 <div class="panel" id="pSummon"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>隨時召喚並新增角色</h3><p class="muted">選擇要立即召喚登場的角色（可傳召皇室、後宮妃嬪、選秀新秀或男寵進行互動），或於下方新增自訂角色加入名錄！</p><div class="field" style="gap:6px"><select id="sumCat" style="font:15px 'LXGW WenKai TC',serif;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="all">全部角色</option><option value="harem">後宮妃嬪＆選秀新秀</option><option value="royal">皇室＆皇子</option><option value="fav">攬月別院男寵</option><option value="jianghu">江湖＆市井故友</option><option value="custom">自訂新增角色</option></select><button class="sbtn load" id="doSummonNow" type="button">立即召喚互動</button></div><div class="items" id="sumList" style="max-height:240px;overflow-y:auto;margin:8px 0"></div><h4>＋ 新增自訂角色</h4><div class="field"><input id="newCharName" maxlength="10" placeholder="角色姓名（如：蘇奶娘）"><select id="newCharRole" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="幼帝選秀新納乳娘">幼帝選秀新納乳娘</option><option value="後宮新晉寵妃">後宮新晉寵妃</option><option value="皇子府側妃">皇子府側妃</option><option value="攬月別院新男寵">攬月別院新男寵</option><option value="江湖神祕客卿">江湖神祕客卿</option></select><select id="newCharLook" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="奶">立繪：御前乳娘粉紗裝</option><option value="娜">立繪：西域紅衣舞姬裝</option><option value="薩">立繪：絲路外邦琵琶美人裝</option><option value="婉">立繪：江知婉眼鏡青衫裝</option><option value="瑤">立繪：沈清瑤紫衣修史官裝</option><option value="珠">立繪：顧明珠寶藍樓主裝</option><option value="醫">立繪：蘇婉清青瓷醫史裝</option><option value="幼">立繪：新朝幼帝黑金龍袍</option><option value="貴">立繪：明豔貴妃裝</option><option value="德">立繪：溫婉粉白宮裝</option><option value="麗">立繪：西域金飾舞衣</option><option value="宛">立繪：清雅白蓮宮裝</option><option value="淑">立繪：淡紫香爐宮裝</option><option value="賢">立繪：翠綠玉笛宮裝</option><option value="如">立繪：紅紫花魁宮裝</option><option value="纓">立繪：紅纓女將鎧甲</option><option value="弦">立繪：清冷琴師男寵</option><option value="梟">立繪：精壯護衛男寵</option><option value="迦">立繪：西域舞郎男寵</option><option value="塵">立繪：風流才子男寵</option></select><button class="btn" id="addCustomCharBtn" type="button">新增並立即召喚</button></div></div></div>
 <div class="panel" id="pFin"><div class="sheet endcard" id="endcard"></div></div>
 <script>
@@ -216,8 +216,8 @@ const ACTS=[
  {id:"new_emp_play",v:"以皇太后之尊主持新朝內廷、掌控新帝明君或昏君動向",n:"太后垂簾",g:"太",c:"#6c2c7a",d:"開啟新帝昏君戲妃、垂簾制衡，或發動宮變廢黜昏君自立為尊",gain:{壓:-5},newEmpOnly:1},
  {id:"fav_pavilion",v:"赴「攬月別院」納養並寵幸眾多男寵",n:"寵幸男寵",g:"寵",c:"#b83b7a",d:"收納絕色琴師／護衛／西域舞郎／風流才子等男寵 疲勞↓↓ 才藝↑ 人緣↑",gain:{壓:-12},favOnly:1},
  {id:"sea_fleet",v:"主持「萬國海貿船隊」遠航海外",n:"萬國海貿",g:"航",c:"#1e6b8a",d:"派遣海上絲路寶船遠航帶回巨額財富、奇珍與外邦美人 銀錢↑↑ 國庫↑ 人緣↑",gain:{壓:4},fleetOnly:1},
- {id:"play_suck_any",v:"隨時自選角色展開「玩弄吃奶」私密互動",n:"玩弄吃奶",g:"乳",c:"#b8265a",d:"隨時自選後宮／乳娘／絲路美人／才女／男寵玩弄吃奶！好感↑↑ 疲勞↓↓",gain:{壓:-15}},
- {id:"play_bastard_crown",v:"將「庶出」與「原皇太子」同時喚入暖帳盡情玩弄",n:"庶出＆太子同玩",g:"雙",c:"#9d2458",d:"庶出（別院庶子／私生子）與原皇太子同時侍奉玩弄！好感↑↑ 疲勞↓↓",gain:{壓:-16}},
+ {id:"play_suck_any",v:"傳召太子或庶出進暖帳・自選對象「玩弄吃奶」",n:"玩弄吃奶",g:"乳",c:"#b8265a",d:"由太子或庶出（或雙人同席）對自選後宮／乳娘／絲路美人／才女玩弄吃奶！好感↑↑ 疲勞↓↓",gain:{壓:-15}},
+ {id:"play_bastard_crown",v:"太子與庶出同時進暖帳・聯手「玩弄吃奶」自選佳人",n:"太子＆庶出同玩",g:"雙",c:"#9d2458",d:"太子與庶出（別院庶子）同時進暖帳，聯手對自選佳人玩弄吃奶！好感↑↑ 疲勞↓↓",gain:{壓:-16}},
  {id:"summon_char",v:"隨時召喚並新增角色互動",n:"召喚角色",g:"召",c:"#8c3b9c",d:"隨時傳召任意角色相見，或自訂新增全新後宮／別院／江湖角色！",gain:{壓:-4}},
  {id:"date",v:"去赴約",n:"約會",g:"戀",c:"#e46a86",cost:50,d:"和意中人相處 疲勞↓",gain:{壓:-6}},
  {id:"rest",v:"在家歇息",n:"在家歇息",g:"憩",c:"#7a6455",d:"疲勞↓↓",gain:{壓:-25}}
@@ -2924,129 +2924,136 @@ function playBastardAndCrownFlow(next){
  if(!s.favChild){s.favChild=1;s.favChildName=bName;s.favChildDad=dadName}
  if(!s.favChildGrown){s.favChildGrown=1;s.favChildJob="攬月別院少主"}
  if(!s.prince||s.prince<2){s.prince=3;if(!s.prName)s.prName="趙瑜"}
- setBg("bedchamber");showNpc(s.favs&&s.favs.length?s.favs[0]:"弦");
- const modes=[
-  {
-   n:"暖帳雙重玩弄・別院庶出與原皇太子同時貼身侍奉（疲勞 -30、才藝 +10、人緣 +10、皇子三維各 +8）",
-   d:"已長成的別院庶子與原皇太子同席玩弄吃奶、調教逗弄，身心徹底舒暢",
-   f:()=>{
-    s.壓-=30;s.藝+=10;s.緣+=10;
-    s.prS.智+=8;s.prS.武+=8;s.prS.德+=8;
-    (s.favs||[]).forEach(id=>{s.aff[id]=(s.aff[id]||0)+16});
-    if(s.post===2){s.gov.p+=5;s.gov.t+=4}
-   },
-   say:"暖閣錦帳內，"+n+"將已長成翩翩少年的別院庶出「"+bName+"」（生父："+dadName+"）與「"+cName+"」一左一右同時喚至身前！兩人既乖順又帶點羞怯，解開衣襟任由"+n+"輪番玩弄吃奶、貼身逗弄，暖帳春色無邊、盡享雙重快意。"
-  },
-  {
-   n:"立威調教雙子・玩弄吃奶兼掌東宮與別院（疲勞 -22、銀錢 +1600、學識 +8、皇子才智 +10、仁德 +8）",
-   d:"一邊玩弄吃奶一邊考校政務與商帳，賞銀豐厚",
-   f:()=>{
-    s.壓-=22;s.$+=1600;s.智+=8;
-    s.prS.智+=10;s.prS.德+=8;
-    (s.favs||[]).forEach(id=>{s.aff[id]=(s.aff[id]||0)+14});
-    if(s.post===2){s.gov.t+=8;s.gov.p+=5}
-   },
-   say:n+"一邊悠閒地玩弄著庶出「"+bName+"」與「"+cName+"」，一邊考校兩人東宮政務與別院暗帳，既享盡玩弄吃奶之樂，又讓兩人乖乖獻上千兩銀資與密報！"
-  },
-  {
-   n:"加碼同席共樂・庶出、原皇太子與生父／東宮同殿玩弄（疲勞 -32、武藝 +8、才藝 +10、人緣 +12）",
-   d:"生父男寵與東宮正妃蘇宛寧同席相陪，氣氛旖旎熱鬧",
-   f:()=>{
-    s.壓-=32;s.體+=8;s.藝+=10;s.緣+=12;
-    s.prS.武+=10;s.prS.德+=10;
-    s.aff.宛=(s.aff.宛||0)+14;
-    (s.favs||[]).forEach(id=>{s.aff[id]=(s.aff[id]||0)+18});
-    if(s.post===2){s.gov.a+=6;s.gov.p+=8}
-   },
-   say:"殿內香霧繚繞，庶出「"+bName+"」與「"+cName+"」同時俯身貼近"+n+"，一左一右任由玩弄吃奶、調情逗弄，連一旁作陪的"+dadName+"與東宮眾人也忍不住含笑助興，盡興無比！"
-  }
- ];
- play([
-  ["旁白",when+"，"+n+"於暖閣錦帳間悠然倚靠——今日特旨將別院庶出「"+bName+"」與「"+cName+"」一併喚入內殿，同時侍奉玩弄！"],
-  ["女兒","（含笑輕招雙手）"+bName+"、"+cName+"，今日一起過來好好伺候，輪流讓我玩弄吃奶吧……",bounce]
- ],()=>choose(modes.map(m=>({n:m.n,d:m.d})),true,mIdx=>{
-  const md=modes[mIdx];
-  md.f();
-  log.unshift(when+"｜將庶出「"+bName+"」與「"+cName+"」同時玩弄（"+md.n.split("・")[0]+"）。");
-  clamp();hud();save();
-  play([
-   ["旁白",md.say],
-   ["女兒","（眼波流轉、低頭輕笑）這般一左一右同時玩弄，才算真的盡興……",bounce],
-   ["旁白","（庶出「"+bName+"」與「"+cName+"」同時互動完成，疲勞大幅下降！）"]
-  ],next);
- }));
-}
-
-function playSuckAnyFlow(next){
- const n=nm(),when=dateText(turn);
- const pool=NPCS.filter(p=>!p.hide&&!(p.id==="帝"&&s.empArc>=2)&&!(p.id==="幼"&&s.newEmp===0));
- if(!pool.length){next();return}
+ const femaleTargets=NPCS.filter(p=>!p.hide&&!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""));
  setBg("bedchamber");
- const roomTitle=s.post>=2?"寢殿暖閣":s.post===1?"深宮暖閣":"閨閣內室";
  play([
- ["旁白",when+"，"+n+"於"+roomTitle+"錦帳間悠然倚靠，眼神流轉——隨時可以點名任何一位登場角色前來侍奉，盡情玩弄吃奶！"],
- ["女兒","（輕輕招手含笑）今晚想先叫誰進來，好好玩弄吃奶一番呢？",bounce]
- ],()=>choose([
-  {n:"【雙人同時玩弄】庶出＋原皇太子（同時玩弄吃奶）",d:"將別院成年庶子與原皇太子同時喚入暖帳，一左一右同時玩弄！"},
-  ...pool.map(p=>({
-   n:p.n+"（好感 "+(s.aff[p.id]||0)+"）",
-   d:npcRole(p)||"特別角色"
-  }))
- ],true,idx=>{
-  if(idx===0){playBastardAndCrownFlow(next);return}
-  idx-=1;
-  const p=pool[idx];
-  const id=p.id;
-  const isMale=["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(id)||/男寵|皇子|幼帝/.test(p.role||"");
-  const isFav=["弦","梟","迦","塵"].includes(id)||p.role==="攬月別院新男寵";
-  showNpc(id);
+  ["旁白",when+"，"+n+"於寢殿暖閣設下私宴，召來「"+cName+"」與別院庶出「"+bName+"」（生父："+dadName+"）同席飲宴。"],
+  ["旁白","酒過三巡，太子與庶出兄弟二人興致正濃，"+n+"含笑揮退閒雜宮人，准許兩人同時挑選一位後宮或別院佳人共入錦帳「玩弄吃奶」！"],
+  ["女兒","（倚在鳳榻上輕搖團扇含笑）今晚便由"+cName+"與"+bName+"同時作樂——你們倆想挑哪位美人一起玩弄吃奶？",bounce]
+ ],()=>choose(femaleTargets.map(p=>({
+  n:p.n+"（好感 "+(s.aff[p.id]||0)+"）",
+  d:npcRole(p)||"後宮佳人"
+ })),true,tIdx=>{
+  const target=femaleTargets[tIdx];
+  const tid=target.id;
+  showNpc(tid);
   const modes=[
    {
-    n:"貼身玩弄吃奶・香乳溫存（好感 +24、疲勞 -28、才藝 +8、人緣 +6）",
-    d:"解鎖貼身玩弄吃奶互動，身心徹底舒暢",
+    n:"太子與庶出一左一右同時玩弄吃奶・香乳溫存（"+target.n+"好感 +26、疲勞 -28、皇子三維各 +8）",
+    d:"由太子與庶出同時貼身玩弄吃奶，"+target.n+"嬌羞承歡、"+n+"在旁品茗督看",
     f:()=>{
-     s.aff[id]=(s.aff[id]||0)+24;s.壓-=28;s.藝+=8;s.緣+=6;
-     if(isFav){if(!(s.favs||[]).includes(id))s.favs.push(id);s.favLv[id]=(s.favLv[id]||1)+1}
+     s.aff[tid]=(s.aff[tid]||0)+26;s.壓-=28;s.藝+=8;s.緣+=10;
+     s.prS.智+=8;s.prS.武+=8;s.prS.德+=8;
+     (s.favs||[]).forEach(id=>{s.aff[id]=(s.aff[id]||0)+12});
+     if(s.post===2){s.gov.p+=5;s.gov.t+=4}
     },
-    say:id==="奶"
-     ?"紅紗暖閣內溫泉水暖，蘇奶娘奉上溫潤香乳並俯身湊近，任由"+n+"盡情玩弄吃奶、細細吮吸，溫柔嬌喘連連。"
-     :["婉","瑤","珠","醫","薩","娜","淑","賢","麗","如","貴","德","宸","宛","纓"].includes(id)
-     ?"暖帳香濃中，"+n+"親手替"+p.n+"褪去外衫、摘鏡解帶，俯身貼近盡情玩弄吃奶，"+p.n+"雙頰緋紅、嬌羞低吟，順從迎合。"
-     :isFav||isMale
-     ?"暖帳燭影搖紅，"+n+"一把拉過"+p.n+"解開衣襟貼身玩弄、吮吸胸膛，"+p.n+"呼吸急促、眼尾泛紅，乖順任由"+n+"擺布。"
-     :"暖閣錦帳間，"+n+"親自上手玩弄吃奶、調情逗弄，"+p.n+"羞澀迎合、情意綿綿，氣氛旖旎無比。"
+    say:"紅紗錦帳內，"+cName+"與庶出「"+bName+"」一左一右將"+target.n+"擁入懷中，褪去羅衫、摘鏡解帶，兩人同時對"+target.n+"又揉又吮、盡情玩弄吃奶！"+target.n+"雙頰緋紅、嬌喘連連，"+n+"則在榻前含笑品茗賞玩。"
    },
    {
-    n:"雙重調教玩弄・吃奶賞銀雙收（好感 +20、疲勞 -20、銀錢 +1200、學識 +6）",
-    d:"玩弄吃奶之餘順勢掌控局勢與財富",
+    n:"輪番調教玩弄吃奶・兼賞千兩銀資（"+target.n+"好感 +22、疲勞 -22、銀錢 +1600、學識 +8）",
+    d:"太子與庶出輪番玩弄吃奶之餘，"+target.n+"乖乖獻上財富與密報",
     f:()=>{
-     s.aff[id]=(s.aff[id]||0)+20;s.壓-=20;s.$+=1200;s.智+=6;
-     if(s.newEmp===2)s.newEmpFury=(s.newEmpFury||0)+1;
+     s.aff[tid]=(s.aff[tid]||0)+22;s.壓-=22;s.$+=1600;s.智+=8;
+     s.prS.智+=10;s.prS.德+=8;
+     if(s.post===2){s.gov.t+=8;s.gov.p+=5}
     },
-    say:n+"一邊悠閒地玩弄吃奶，一邊聽"+p.n+"稟報內外消息與帳目，既享盡銷魂滋味，又讓"+p.n+"乖乖奉上千兩銀資！"
+    say:cName+"與庶出「"+bName+"」在錦帳內輪番玩弄吃奶、逗得"+target.n+"軟倒在兩人懷裡；事後"+target.n+"理好雲鬢恭敬向"+n+"奉上千兩銀資與內外帳冊！"
    },
    {
-    n:"喚來同席加碼・輪番玩弄吃奶（好感 +18、疲勞 -30、才藝 +10、人緣 +10）",
-    d:"再挑一位同席角色一起玩弄吃奶，加倍盡興",
+    n:"太液湯池同浴・太子與庶出雙人玩弄吃奶（"+target.n+"好感 +24、疲勞 -32、才藝 +10、人緣 +12）",
+    d:"湯池霧氣氤氳，太子與庶出雙人同時戲水玩弄吃奶",
     f:()=>{
-     s.aff[id]=(s.aff[id]||0)+18;s.壓-=30;s.藝+=10;s.緣+=10;
-     const others=pool.filter(x=>x.id!==id);
-     const mate=others.length?others[r(0,others.length-1)]:p;
-     s.aff[mate.id]=(s.aff[mate.id]||0)+18;
+     s.aff[tid]=(s.aff[tid]||0)+24;s.壓-=32;s.藝+=10;s.緣+=12;
+     s.prS.武+=10;s.prS.德+=10;
+     if(s.post===2){s.gov.a+=6;s.gov.p+=8}
     },
-    say:n+"又喚來另一位"+(isMale?"俊彥":"佳人")+"同席，兩人一左一右俯身侍奉、輪番玩弄吃奶，暖閣內春色無邊、盡享極樂！"
+    say:"華清湯池霧氣繚繞，"+cName+"與庶出「"+bName+"」在溫湯中一左一右貼近"+target.n+"，肆意玩弄吃奶、戲水作樂，春色無邊，"+n+"坐鎮池畔盡享執掌後宮的從容快意！"
    }
   ];
   choose(modes.map(m=>({n:m.n,d:m.d})),true,mIdx=>{
    const md=modes[mIdx];
    md.f();
-   log.unshift(when+"｜隨時自選「"+p.n+"」展開玩弄吃奶（"+md.n.split("・")[0]+"）。");
+   log.unshift(when+"｜"+n+"主持暖帳私宴，由太子「"+cName+"」與庶出「"+bName+"」同時對「"+target.n+"」玩弄吃奶（"+md.n.split("・")[0]+"）。");
    clamp();hud();save();
    play([
     ["旁白",md.say],
-    ["女兒","（低頭輕笑、眼波迷離）這般伺候，才算真的合我心意……",bounce],
-    ["旁白","（"+p.n+"好感大幅提升、疲勞大減！）"]
+    ["女兒","（執扇輕笑、神態自若）看"+cName+"與"+bName+"這般盡興，哀家（本宮）也省了不少心力呢。",bounce],
+    ["旁白","（太子「"+cName+"」與庶出「"+bName+"」同時玩弄「"+target.n+"」完成，"+target.n+"好感大幅提升！）"]
    ],next);
+  });
+ }));
+}
+
+function playSuckAnyFlow(next){
+ const n=nm(),when=dateText(turn);
+ const bName=s.favChildName||"念安";
+ const cName=s.empArc>=2?"原皇太子・趙承瑾":(s.prName||"趙瑜");
+ const femaleTargets=NPCS.filter(p=>!p.hide&&!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""));
+ if(!femaleTargets.length){next();return}
+ setBg("bedchamber");
+ play([
+  ["旁白",when+"，"+n+"坐鎮暖閣，傳喚太子與庶出前來——由太子或庶出（而非"+n+"本人）挑選後宮佳人展開「玩弄吃奶」私密作樂！"],
+  ["女兒","（含笑擺手）今晚是由太子單獨玩弄、庶出單獨玩弄，還是太子與庶出兩人一起上呢？",bounce]
+ ],()=>choose([
+  {n:"【雙人同時】太子「"+cName+"」＋庶出「"+bName+"」同時玩弄吃奶",d:"太子與庶出兄弟聯手，一左一右同時對自選美人玩弄吃奶！"},
+  {n:"【太子專屬】由太子「"+cName+"」單獨傳召美人玩弄吃奶",d:"效法先帝風流，由太子親自對自選佳人玩弄吃奶！"},
+  {n:"【庶出專屬】由別院庶出「"+bName+"」單獨傳召美人玩弄吃奶",d:"由別院庶子於錦帳內對自選佳人玩弄吃奶！"}
+ ],true,whoIdx=>{
+  if(whoIdx===0){playBastardAndCrownFlow(next);return}
+  const actor=whoIdx===1?("太子「"+cName+"」"):("庶出「"+bName+"」");
+  if(whoIdx===1&&(!s.prince||s.prince<2)){s.prince=3;if(!s.prName)s.prName="趙瑜"}
+  if(whoIdx===2&&!s.favChild){s.favChild=1;s.favChildName=bName;s.favChildDad="謝清弦";s.favChildGrown=1;s.favChildJob="攬月別院少主"}
+  choose(femaleTargets.map(p=>({
+   n:p.n+"（好感 "+(s.aff[p.id]||0)+"）",
+   d:npcRole(p)||"後宮佳人"
+  })),true,idx=>{
+   const p=femaleTargets[idx];
+   const id=p.id;
+   showNpc(id);
+   const modes=[
+    {
+     n:actor+"貼身玩弄吃奶・香乳溫存（"+p.n+"好感 +24、疲勞 -28、才藝 +8、人緣 +6）",
+     d:"由"+actor+"對"+p.n+"玩弄吃奶，"+n+"在旁督看賞賜",
+     f:()=>{
+      s.aff[id]=(s.aff[id]||0)+24;s.壓-=28;s.藝+=8;s.緣+=6;
+      if(whoIdx===1){s.prS.智+=6;s.prS.德+=6}else{(s.favs||[]).forEach(k=>{s.aff[k]=(s.aff[k]||0)+12})}
+     },
+     say:id==="奶"
+      ?"紅紗暖閣內溫泉水暖，蘇奶娘奉上溫潤香乳並俯身湊近，任由"+actor+"盡情玩弄吃奶、細細吮吸，溫柔嬌喘連連，"+n+"在旁含笑賞看。"
+      :"暖帳香濃中，"+actor+"親手替"+p.n+"褪去外衫、摘鏡解帶，俯身貼近盡情玩弄吃奶、又揉又吮，"+p.n+"雙頰緋紅、嬌羞低吟，"+n+"坐鎮榻前從容執掌全局。"
+    },
+    {
+     n:actor+"調教玩弄吃奶・賞銀雙收（"+p.n+"好感 +20、疲勞 -20、銀錢 +1200、學識 +6）",
+     d:actor+"一邊玩弄吃奶，"+p.n+"一邊獻上銀資與密報",
+     f:()=>{
+      s.aff[id]=(s.aff[id]||0)+20;s.壓-=20;s.$+=1200;s.智+=6;
+      if(s.newEmp===2)s.newEmpFury=(s.newEmpFury||0)+1;
+     },
+     say:actor+"在錦帳內一邊盡情玩弄吃奶，一邊聽"+p.n+"嬌喘稟報內外消息與帳目，既享盡銷魂滋味，又讓"+p.n+"乖乖向"+n+"獻上千兩銀資！"
+    },
+    {
+     n:"加碼雙姝侍奉・"+actor+"輪番玩弄吃奶（好感 +18、疲勞 -30、才藝 +10、人緣 +10）",
+     d:"再喚一位佳人同席，由"+actor+"輪番玩弄吃奶",
+     f:()=>{
+      s.aff[id]=(s.aff[id]||0)+18;s.壓-=30;s.藝+=10;s.緣+=10;
+      const others=femaleTargets.filter(x=>x.id!==id);
+      const mate=others.length?others[r(0,others.length-1)]:p;
+      s.aff[mate.id]=(s.aff[mate.id]||0)+18;
+     },
+     say:n+"又傳喚另一位佳人同席，兩人一左一右俯身侍奉，任由"+actor+"輪番玩弄吃奶，暖閣內春色無邊、盡享極樂！"
+    }
+   ];
+   choose(modes.map(m=>({n:m.n,d:m.d})),true,mIdx=>{
+    const md=modes[mIdx];
+    md.f();
+    log.unshift(when+"｜由"+actor+"對「"+p.n+"」展開玩弄吃奶（"+md.n.split("・")[0]+"）。");
+    clamp();hud();save();
+    play([
+     ["旁白",md.say],
+     ["女兒","（輕搖團扇微笑）這暖帳裡的風光，倒比御花園還熱鬧幾分。",bounce],
+     ["旁白","（"+p.n+"好感大幅提升、疲勞大減！）"]
+    ],next);
+   });
   });
  }));
 }
@@ -3193,10 +3200,12 @@ function triggerSummonScene(id){
   return;
  }
  else if(k===2){
+  const bName=s.favChildName||"念安";
+  const cName=s.empArc>=2?"原皇太子・趙承瑾":(s.prName||"趙瑜");
   s.aff[id]+=24;s.壓-=28;s.藝+=8;s.緣+=6;
-  log.unshift(when+"｜召喚「"+p.n+"」貼身玩弄吃奶（好感 +24、疲勞 -28）。");
+  log.unshift(when+"｜召喚「"+p.n+"」入暖帳，交由太子「"+cName+"」與庶出「"+bName+"」玩弄吃奶（好感 +24、疲勞 -28）。");
   clamp();hud();save();
-  play([["旁白",n+"將"+p.n+"拉入暖帳近身玩弄吃奶，"+p.n+"雙頰緋紅、嬌羞低吟，"+n+"盡享溫柔銷魂。"],["女兒","（含笑輕撫）乖得很，繼續伺候著。",bounce],["旁白","（"+p.n+"好感 +24、疲勞 -28、才藝 +8、人緣 +6）"]],done);
+  play([["旁白",n+"命人將"+p.n+"召入暖帳，交由太子「"+cName+"」與庶出「"+bName+"」一左一右貼身玩弄吃奶，"+p.n+"雙頰緋紅、嬌羞低吟，"+n+"在旁含笑督看。"],["女兒","（輕搖團扇微笑）好好伺候太子與少主，哀家（本宮）自有重賞。",bounce],["旁白","（"+p.n+"好感 +24、疲勞 -28、才藝 +8、人緣 +6）"]],done);
   return;
  }
  else if(k===4){
