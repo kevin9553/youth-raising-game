@@ -2923,34 +2923,55 @@ function favPavilionFlow(next){
 
 function spawnOffspringFromPlay(byWho, byName, target, next){
  const when=dateText(turn);
- const mName=target?target.n:"後宮佳人";
- const mId=target?target.id:"婉";
+ const isSelf=target&&target.id==="self";
+ const mName=isSelf?nm():(target?target.n:"後宮佳人");
+ const mId=isSelf?"女兒":(target?target.id:"婉");
  const isCrown=byWho==="crown";
  const defName=isCrown?"承曜":("念"+(["安","軒","澤","寧"][(s.bastardChildCnt||0)%4]));
- setBg("bedchamber");if(SPR[mId])showNpc(mId);
+ setBg("bedchamber");if(!isSelf&&SPR[mId])showNpc(mId);else hideNpc();
  play([
   ["旁白","【暖帳珠胎・玩弄成孕生子】經過連番貼身玩弄與吮乳貪歡，"+mName+"竟悄然懷上身孕，十月瓜熟蒂落，在暖閣中平安生下一個白胖可愛的小孩！"],
-  [mId,"（抱著襁褓中的嬰兒，臉頰微紅卻滿眼慈愛）這是"+byName+"留下的骨肉……主上（娘娘），您想給這孩子取什麼名字？"]
+  [mId,isSelf?("（低頭看著懷裡粉雕玉琢的親生骨肉，雙頰微紅）連我自己都沒逃過"+byName+"的玩弄……這孩子，該取什麼名字好呢？"):("（抱著襁褓中的嬰兒，臉頰微紅卻滿眼慈愛）這是"+byName+"留下的骨肉……主上（娘娘），您想給這孩子取什麼名字？")]
  ],()=>choose([
   {n:"取名「"+defName+"」・立為小皇孫／別院小少主（男娃）",d:"生下男娃「"+defName+"」！皇子三維或人緣才藝大增，銀錢 +1000"},
   {n:"取名「"+(isCrown?"明珠":"芷瑤")+"」・疼惜如掌上明珠（女娃）",d:"生下女娃「"+(isCrown?"明珠":"芷瑤")+"」！才藝 +10、人緣 +10、疲勞 -20"},
-  {n:"交由"+mName+"與"+byName+"親自悉心撫養長大",d:"生下「"+defName+"」・"+mName+"好感 +20、疲勞 -25"}
+  {n:"交由"+mName+"與"+byName+"親自悉心撫養長大",d:"生下「"+defName+"」・"+mName+"好感 +20、疲勞 -25"},
+  {n:"【奪位】趁產子與暖帳風波借勢奪權・擁立嫡嗣／攝政登基！",d:"生下「"+defName+"」並發動奪位！國庫／民心／軍威各 +15、銀錢 +2500，晉升攝政／女帝之位"}
  ],true,k=>{
   const gender=k===1?"女娃":"男娃";
   const childName=k===1?(isCrown?"明珠":"芷瑤"):defName;
   if(isCrown){s.princeChild=1;s.princeChildName=childName;s.prS.德+=10;s.prS.智+=8}
   else{s.bastardChildCnt=(s.bastardChildCnt||0)+1;if(!s.favChild){s.favChild=1;s.favChildName=childName;s.favChildDad=byName}}
-  s.offspringList.push({byWho,byName,motherId:mId,motherName:mName,childName,gender,bornWhen:when,grown:0,job:""});
-  s.aff[mId]=(s.aff[mId]||0)+20;
+  s.offspringList.push({byWho,byName,motherId:isSelf?"self":mId,motherName:mName,childName,gender,bornWhen:when,grown:0,job:""});
+  if(!isSelf)s.aff[mId]=(s.aff[mId]||0)+20;else{s.壓-=25;s.緣+=12}
   if(k===0){s.$+=1000;s.緣+=8;if(s.post===2)s.gov.p+=6}
   else if(k===1){s.藝+=10;s.緣+=10;s.壓-=20}
-  else{s.壓-=25;s.緣+=6}
-  log.unshift(when+"｜由"+byName+"玩弄「"+mName+"」到生出小孩「"+childName+"」（"+gender+"）！");
+  else if(k===2){s.壓-=25;s.緣+=6}
+  else{
+   s.$+=2500;s.智+=10;s.體+=10;s.緣+=12;
+   if(s.post<2)s.post=2;
+   if(!s.gov)s.gov={t:50,p:50,a:50};
+   s.gov.t+=15;s.gov.p+=15;s.gov.a+=15;
+   if(s.empArc>=2||s.newEmp>=1){
+    s.newEmp=3;
+    s.postRank="千古女帝・太皇太后";
+    warLook=true;drawRoom();
+   }else{
+    s.empArc=2;
+    s.postRank="攝政監國・女帥";
+    warLook=true;drawRoom();
+   }
+  }
+  log.unshift(when+"｜由"+byName+"玩弄「"+mName+"」生下小孩「"+childName+"」（"+gender+"）"+(k===3?"，並順勢【奪位】掌權（"+s.postRank+"）！":"！"));
   clamp();hud();save();
-  play([
+  const lines=k===3?[
+   ["女兒","（抱起襁褓中的"+childName+"，眸光凌厲）孩子既已誕生，這朝堂與大位，本宮／朕便一併收下了！",bounce],
+   ["旁白","（"+byName+"與"+mName+"生下「"+childName+"」並成功【奪位】！目前身分為「"+s.postRank+"」，國庫／民心／軍威各 +15、銀錢 +2500）"]
+  ]:[
    ["女兒","（含笑看著襁褓中的"+childName+"）既然玩弄出了孩子，便好好養大，日後定是一段佳話。",bounce],
    ["旁白","（"+byName+"與"+mName+"生下小孩「"+childName+"」・"+gender+"，已記入能力面板名錄！）"]
-  ],next);
+  ];
+  play(lines,next);
  }));
 }
 
@@ -2962,74 +2983,105 @@ function playBastardAndCrownFlow(next){
  if(!s.favChild){s.favChild=1;s.favChildName=bName;s.favChildDad=dadName}
  if(!s.favChildGrown){s.favChildGrown=1;s.favChildJob="攬月別院少主"}
  if(!s.prince||s.prince<2){s.prince=3;if(!s.prName)s.prName="趙瑜"}
- const femaleTargets=NPCS.filter(p=>!p.hide&&!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""));
+ const selfOpt={id:"self",n:n+"（連自己都不放過！）",role:"當朝主母／女帝本人・庶子與皇子同時圍上暖帳！"};
+ const femaleTargets=[selfOpt,...NPCS.filter(p=>!p.hide&&!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""))];
  setBg("bedchamber");
  play([
   ["旁白",when+"，"+n+"於寢殿暖閣設下私宴，召來「"+cName+"」與別院庶出「"+bName+"」（生父："+dadName+"）同席飲宴。"],
-  ["旁白","酒過三巡，太子與庶出兄弟二人興致正濃，"+n+"含笑揮退閒雜宮人，准許兩人同時挑選一位後宮或別院佳人共入錦帳「玩弄吃奶」！"],
-  ["女兒","（倚在鳳榻上輕搖團扇含笑）今晚便由"+cName+"與"+bName+"同時作樂——你們倆想挑哪位美人一起玩弄吃奶？",bounce]
+  ["旁白","酒過三巡，太子與庶出兄弟二人膽大包天、興致正濃，不僅盯上後宮眾佳人，甚至連"+n+"本人都想一併拉入錦帳「玩弄吃奶」！"],
+  ["女兒","（倚在鳳榻上輕搖團扇含笑）今晚便由"+cName+"與"+bName+"同時作樂——要挑哪位美人，還是連本宮／哀家自己都不放過？",bounce]
  ],()=>choose(femaleTargets.map(p=>({
-  n:p.n+"（好感 "+(s.aff[p.id]||0)+"）",
-  d:npcRole(p)||"後宮佳人"
+  n:p.id==="self"?p.n:(p.n+"（好感 "+(s.aff[p.id]||0)+"）"),
+  d:p.id==="self"?p.role:(npcRole(p)||"後宮佳人")
  })),true,tIdx=>{
   const target=femaleTargets[tIdx];
   const tid=target.id;
-  showNpc(tid);
+  const isSelf=tid==="self";
+  const tName=isSelf?n:target.n;
+  if(!isSelf)showNpc(tid);else hideNpc();
   const modes=[
    {
-    n:"太子與庶出一左一右同時玩弄吃奶・香乳溫存（"+target.n+"好感 +26、疲勞 -28、皇子三維各 +8）",
-    d:"由太子與庶出同時貼身玩弄吃奶，"+target.n+"嬌羞承歡、"+n+"在旁品茗督看",
+    n:isSelf?("連"+n+"都不放過・庶子皇子一左一右貼身玩弄吃奶（疲勞 -35、才藝 +12、人緣 +14、皇子三維各 +10）"):("太子與庶出一左一右同時玩弄吃奶・香乳溫存（"+tName+"好感 +26、疲勞 -28、皇子三維各 +8）"),
+    d:isSelf?("庶子與皇子直接把"+n+"按倒在鳳榻上，一左一右同時玩弄吃奶！"):("由太子與庶出同時貼身玩弄吃奶，"+tName+"嬌羞承歡、"+n+"在旁品茗督看"),
     f:()=>{
-     s.aff[tid]=(s.aff[tid]||0)+26;s.壓-=28;s.藝+=8;s.緣+=10;
-     s.prS.智+=8;s.prS.武+=8;s.prS.德+=8;
-     (s.favs||[]).forEach(id=>{s.aff[id]=(s.aff[id]||0)+12});
-     if(s.post===2){s.gov.p+=5;s.gov.t+=4}
+     if(isSelf){
+      s.壓-=35;s.藝+=12;s.緣+=14;s.智+=8;
+      s.prS.智+=10;s.prS.武+=10;s.prS.德+=10;
+      (s.favs||[]).forEach(id=>{s.aff[id]=(s.aff[id]||0)+16});
+      if(s.post===2){s.gov.p+=8;s.gov.t+=6}
+     }else{
+      s.aff[tid]=(s.aff[tid]||0)+26;s.壓-=28;s.藝+=8;s.緣+=10;
+      s.prS.智+=8;s.prS.武+=8;s.prS.德+=8;
+      (s.favs||[]).forEach(id=>{s.aff[id]=(s.aff[id]||0)+12});
+      if(s.post===2){s.gov.p+=5;s.gov.t+=4}
+     }
     },
-    say:"紅紗錦帳內，"+cName+"與庶出「"+bName+"」一左一右將"+target.n+"擁入懷中，褪去羅衫、摘鏡解帶，兩人同時對"+target.n+"又揉又吮、盡情玩弄吃奶！"+target.n+"雙頰緋紅、嬌喘連連，"+n+"則在榻前含笑品茗賞玩。"
+    say:isSelf
+     ?("紅紗鳳帳內，"+cName+"與庶出「"+bName+"」竟連"+n+"都不放過！兩人一左一右將"+n+"擁倒在軟榻上，褪去鳳袍羅衫，同時俯身又揉又吮、盡情玩弄吃奶，惹得"+n+"雙頰緋紅、嬌喘連連！")
+     :("紅紗錦帳內，"+cName+"與庶出「"+bName+"」一左一右將"+tName+"擁入懷中，褪去羅衫、摘鏡解帶，兩人同時對"+tName+"又揉又吮、盡情玩弄吃奶！"+tName+"雙頰緋紅、嬌喘連連，"+n+"則在榻前含笑品茗賞玩。")
    },
    {
-    n:"輪番調教玩弄吃奶・兼賞千兩銀資（"+target.n+"好感 +22、疲勞 -22、銀錢 +1600、學識 +8）",
-    d:"太子與庶出輪番玩弄吃奶之餘，"+target.n+"乖乖獻上財富與密報",
+    n:isSelf?("輪番調教玩弄"+n+"・雙倍銷魂賞銀（疲勞 -30、銀錢 +2200、學識 +10、才藝 +10）"):("輪番調教玩弄吃奶・兼賞千兩銀資（"+tName+"好感 +22、疲勞 -22、銀錢 +1600、學識 +8）"),
+    d:isSelf?("庶子與皇子輪番對"+n+"玩弄吃奶，暢快淋漓"):("太子與庶出輪番玩弄吃奶之餘，"+tName+"乖乖獻上財富與密報"),
     f:()=>{
-     s.aff[tid]=(s.aff[tid]||0)+22;s.壓-=22;s.$+=1600;s.智+=8;
-     s.prS.智+=10;s.prS.德+=8;
-     if(s.post===2){s.gov.t+=8;s.gov.p+=5}
+     if(isSelf){
+      s.壓-=30;s.$+=2200;s.智+=10;s.藝+=10;
+      s.prS.智+=12;s.prS.德+=10;
+      if(s.post===2){s.gov.t+=10;s.gov.p+=8}
+     }else{
+      s.aff[tid]=(s.aff[tid]||0)+22;s.壓-=22;s.$+=1600;s.智+=8;
+      s.prS.智+=10;s.prS.德+=8;
+      if(s.post===2){s.gov.t+=8;s.gov.p+=5}
+     }
     },
-    say:cName+"與庶出「"+bName+"」在錦帳內輪番玩弄吃奶、逗得"+target.n+"軟倒在兩人懷裡；事後"+target.n+"理好雲鬢恭敬向"+n+"奉上千兩銀資與內外帳冊！"
+    say:isSelf
+     ?(cName+"與庶出「"+bName+"」在鳳帳內輪番玩弄吃奶、逗得"+n+"渾身酥軟無力、連連討饒，事後兩人更是恭敬奉上雙倍孝敬銀資！")
+     :(cName+"與庶出「"+bName+"」在錦帳內輪番玩弄吃奶、逗得"+tName+"軟倒在兩人懷裡；事後"+tName+"理好雲鬢恭敬向"+n+"奉上千兩銀資與內外帳冊！")
    },
    {
-    n:"太液湯池同浴・太子與庶出雙人玩弄吃奶（"+target.n+"好感 +24、疲勞 -32、才藝 +10、人緣 +12）",
-    d:"湯池霧氣氤氳，太子與庶出雙人同時戲水玩弄吃奶",
+    n:isSelf?("華清湯池共浴・庶子皇子圍擁"+n+"玩弄吃奶（疲勞 -40、才藝 +14、人緣 +15）"):("太液湯池同浴・太子與庶出雙人玩弄吃奶（"+tName+"好感 +24、疲勞 -32、才藝 +10、人緣 +12）"),
+    d:isSelf?("溫泉水暖霧氣氤氳，庶子與皇子在湯池中一左一右緊貼"+n+"玩弄吃奶"):("湯池霧氣氤氳，太子與庶出雙人同時戲水玩弄吃奶"),
     f:()=>{
-     s.aff[tid]=(s.aff[tid]||0)+24;s.壓-=32;s.藝+=10;s.緣+=12;
-     s.prS.武+=10;s.prS.德+=10;
-     if(s.post===2){s.gov.a+=6;s.gov.p+=8}
+     if(isSelf){
+      s.壓-=40;s.藝+=14;s.緣+=15;s.體+=8;
+      s.prS.武+=12;s.prS.德+=12;
+      if(s.post===2){s.gov.a+=8;s.gov.p+=10}
+     }else{
+      s.aff[tid]=(s.aff[tid]||0)+24;s.壓-=32;s.藝+=10;s.緣+=12;
+      s.prS.武+=10;s.prS.德+=10;
+      if(s.post===2){s.gov.a+=6;s.gov.p+=8}
+     }
     },
-    say:"華清湯池霧氣繚繞，"+cName+"與庶出「"+bName+"」在溫湯中一左一右貼近"+target.n+"，肆意玩弄吃奶、戲水作樂，春色無邊，"+n+"坐鎮池畔盡享執掌後宮的從容快意！"
+    say:isSelf
+     ?("華清湯池霧氣繚繞，"+cName+"與庶出「"+bName+"」在溫湯中把"+n+"圍在中間，一左一右貼身戲水、肆意玩弄吃奶，春色無邊、極盡歡愉！")
+     :("華清湯池霧氣繚繞，"+cName+"與庶出「"+bName+"」在溫湯中一左一右貼近"+tName+"，肆意玩弄吃奶、戲水作樂，春色無邊，"+n+"坐鎮池畔盡享執掌後宮的從容快意！")
    },
    {
-    n:"玩弄到懷孕生子・由太子／庶出讓"+target.n+"生出小孩！",
+    n:"玩弄到懷孕生子・由太子／庶出讓"+tName+"生出小孩！",
     d:"暖帳中持續玩弄吃奶到珠胎暗結、平安生下小孩！",
     birth:1,
     f:()=>{
-     s.aff[tid]=(s.aff[tid]||0)+24;s.壓-=28;s.藝+=8;s.緣+=10;
+     if(isSelf){s.壓-=35;s.藝+=12;s.緣+=14}
+     else{s.aff[tid]=(s.aff[tid]||0)+24;s.壓-=28;s.藝+=8;s.緣+=10}
     },
-    say:"錦帳內日夜溫存玩弄，"+target.n+"逐漸腹中有了動靜，"+n+"命太醫與穩婆悉心照料，終於迎來新生命誕生！"
+    say:isSelf
+     ?("鳳帳內日夜溫存玩弄，連"+n+"自己都被"+cName+"與"+bName+"弄出了身孕，十月懷胎平安生下親生骨肉！")
+     :("錦帳內日夜溫存玩弄，"+tName+"逐漸腹中有了動靜，"+n+"命太醫與穩婆悉心照料，終於迎來新生命誕生！")
    }
   ];
   choose(modes.map(m=>({n:m.n,d:m.d})),true,mIdx=>{
    const md=modes[mIdx];
    md.f();
-   log.unshift(when+"｜"+n+"主持暖帳私宴，由太子「"+cName+"」與庶出「"+bName+"」同時對「"+target.n+"」玩弄吃奶（"+md.n.split("・")[0]+"）。");
+   log.unshift(when+"｜"+(isSelf?("太子「"+cName+"」與庶出「"+bName+"」連"+n+"都不放過，一同在暖帳玩弄吃奶！"):(n+"主持暖帳私宴，由太子「"+cName+"」與庶出「"+bName+"」同時對「"+tName+"」玩弄吃奶（"+md.n.split("・")[0]+"）。")));
    clamp();hud();save();
    const afterStep=md.birth?()=>{
     const whoChoice=Math.random()<0.5?["crown",cName]:["bastard","庶出・"+bName];
-    spawnOffspringFromPlay(whoChoice[0],whoChoice[1],target,next);
+    spawnOffspringFromPlay(whoChoice[0],whoChoice[1],isSelf?{id:"self",n:n}:target,next);
    }:next;
    play([
     ["旁白",md.say],
-    ["女兒","（執扇輕笑、神態自若）看"+cName+"與"+bName+"這般盡興，哀家（本宮）也省了不少心力呢。",bounce],
-    ["旁白","（太子「"+cName+"」與庶出「"+bName+"」同時玩弄「"+target.n+"」完成，"+target.n+"好感大幅提升！）"]
+    ["女兒",isSelf?("（臉頰緋紅、喘息未定卻滿眼笑意）你們這兩個小冤家……連本宮／哀家都敢這般欺負！"):("（執扇輕笑、神態自若）看"+cName+"與"+bName+"這般盡興，哀家（本宮）也省了不少心力呢。"),bounce],
+    ["旁白",isSelf?("（庶子與皇子連"+n+"都不放過，一同玩弄吃奶完成！疲勞大減、才藝與人緣暴增！）"):("（太子「"+cName+"」與庶出「"+bName+"」同時玩弄「"+tName+"」完成，"+tName+"好感大幅提升！）")]
    ],afterStep);
   });
  }));
@@ -3039,83 +3091,97 @@ function playSuckAnyFlow(next){
  const n=nm(),when=dateText(turn);
  const bName=s.favChildName||"念安";
  const cName=s.empArc>=2?"原皇太子・趙承瑾":(s.prName||"趙瑜");
- const femaleTargets=NPCS.filter(p=>!p.hide&&!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""));
+ const selfOpt={id:"self",n:n+"（連自己都不放過！）",role:"當朝主母／女帝本人・連"+n+"自己都拉進暖帳玩弄吃奶！"};
+ const femaleTargets=[selfOpt,...NPCS.filter(p=>!p.hide&&!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""))];
  if(!femaleTargets.length){next();return}
  setBg("bedchamber");
  play([
-  ["旁白",when+"，"+n+"坐鎮暖閣，傳喚太子與庶出前來——由太子或庶出（而非"+n+"本人）挑選後宮佳人展開「玩弄吃奶」私密作樂！"],
+  ["旁白",when+"，"+n+"坐鎮暖閣，傳喚太子與庶出前來——由太子或庶出挑選佳人展開「玩弄吃奶」私密作樂，甚至連"+n+"自己都不放過！"],
   ["女兒","（含笑擺手）今晚是由太子單獨玩弄、庶出單獨玩弄，還是太子與庶出兩人一起上呢？",bounce]
  ],()=>choose([
-  {n:"【雙人同時】太子「"+cName+"」＋庶出「"+bName+"」同時玩弄吃奶",d:"太子與庶出兄弟聯手，一左一右同時對自選美人玩弄吃奶！"},
-  {n:"【太子專屬】由太子「"+cName+"」單獨傳召美人玩弄吃奶",d:"效法先帝風流，由太子親自對自選佳人玩弄吃奶！"},
-  {n:"【庶出專屬】由別院庶出「"+bName+"」單獨傳召美人玩弄吃奶",d:"由別院庶子於錦帳內對自選佳人玩弄吃奶！"}
+  {n:"【雙人同時】太子「"+cName+"」＋庶出「"+bName+"」同時玩弄吃奶",d:"太子與庶出兄弟聯手，一左一右同時對自選美人（或連"+n+"自己）玩弄吃奶！"},
+  {n:"【太子專屬】由太子「"+cName+"」單獨傳召美人玩弄吃奶",d:"由太子親自對自選佳人（或連"+n+"自己）玩弄吃奶！"},
+  {n:"【庶出專屬】由別院庶出「"+bName+"」單獨傳召美人玩弄吃奶",d:"由別院庶子於錦帳內對自選佳人（或連"+n+"自己）玩弄吃奶！"}
  ],true,whoIdx=>{
   if(whoIdx===0){playBastardAndCrownFlow(next);return}
   const actor=whoIdx===1?("太子「"+cName+"」"):("庶出「"+bName+"」");
   if(whoIdx===1&&(!s.prince||s.prince<2)){s.prince=3;if(!s.prName)s.prName="趙瑜"}
   if(whoIdx===2&&!s.favChild){s.favChild=1;s.favChildName=bName;s.favChildDad="謝清弦";s.favChildGrown=1;s.favChildJob="攬月別院少主"}
   choose(femaleTargets.map(p=>({
-   n:p.n+"（好感 "+(s.aff[p.id]||0)+"）",
-   d:npcRole(p)||"後宮佳人"
+   n:p.id==="self"?p.n:(p.n+"（好感 "+(s.aff[p.id]||0)+"）"),
+   d:p.id==="self"?p.role:(npcRole(p)||"後宮佳人")
   })),true,idx=>{
    const p=femaleTargets[idx];
    const id=p.id;
-   showNpc(id);
+   const isSelf=id==="self";
+   const tName=isSelf?n:p.n;
+   if(!isSelf)showNpc(id);else hideNpc();
    const modes=[
     {
-     n:actor+"貼身玩弄吃奶・香乳溫存（"+p.n+"好感 +24、疲勞 -28、才藝 +8、人緣 +6）",
-     d:"由"+actor+"對"+p.n+"玩弄吃奶，"+n+"在旁督看賞賜",
+     n:isSelf?("連"+n+"都不放過・"+actor+"貼身玩弄吃奶（疲勞 -34、才藝 +10、人緣 +10）"):(actor+"貼身玩弄吃奶・香乳溫存（"+tName+"好感 +24、疲勞 -28、才藝 +8、人緣 +6）"),
+     d:isSelf?(actor+"直接把"+n+"擁入錦帳玩弄吃奶！"):("由"+actor+"對"+tName+"玩弄吃奶，"+n+"在旁督看賞賜"),
      f:()=>{
-      s.aff[id]=(s.aff[id]||0)+24;s.壓-=28;s.藝+=8;s.緣+=6;
+      if(isSelf){s.壓-=34;s.藝+=10;s.緣+=10}
+      else{s.aff[id]=(s.aff[id]||0)+24;s.壓-=28;s.藝+=8;s.緣+=6}
       if(whoIdx===1){s.prS.智+=6;s.prS.德+=6}else{(s.favs||[]).forEach(k=>{s.aff[k]=(s.aff[k]||0)+12})}
      },
-     say:id==="奶"
-      ?"紅紗暖閣內溫泉水暖，蘇奶娘奉上溫潤香乳並俯身湊近，任由"+actor+"盡情玩弄吃奶、細細吮吸，溫柔嬌喘連連，"+n+"在旁含笑賞看。"
-      :"暖帳香濃中，"+actor+"親手替"+p.n+"褪去外衫、摘鏡解帶，俯身貼近盡情玩弄吃奶、又揉又吮，"+p.n+"雙頰緋紅、嬌羞低吟，"+n+"坐鎮榻前從容執掌全局。"
+     say:isSelf
+      ?("紅紗鳳帳內，"+actor+"竟連"+n+"都不放過！直接將"+n+"拉入懷中褪去羅衫，俯身貼近又揉又吮、盡情玩弄吃奶，惹得"+n+"雙頰緋紅、嬌喘連連！")
+      :(id==="奶"
+       ?"紅紗暖閣內溫泉水暖，蘇奶娘奉上溫潤香乳並俯身湊近，任由"+actor+"盡情玩弄吃奶、細細吮吸，溫柔嬌喘連連，"+n+"在旁含笑賞看。"
+       :"暖帳香濃中，"+actor+"親手替"+tName+"褪去外衫、摘鏡解帶，俯身貼近盡情玩弄吃奶、又揉又吮，"+tName+"雙頰緋紅、嬌羞低吟，"+n+"坐鎮榻前從容執掌全局。")
     },
     {
-     n:actor+"調教玩弄吃奶・賞銀雙收（"+p.n+"好感 +20、疲勞 -20、銀錢 +1200、學識 +6）",
-     d:actor+"一邊玩弄吃奶，"+p.n+"一邊獻上銀資與密報",
+     n:isSelf?("調教玩弄"+n+"・雙倍賞銀入庫（疲勞 -26、銀錢 +1600、學識 +8）"):(actor+"調教玩弄吃奶・賞銀雙收（"+tName+"好感 +20、疲勞 -20、銀錢 +1200、學識 +6）"),
+     d:isSelf?(actor+"盡情玩弄"+n+"吃奶，事後奉上豐厚孝敬銀資"):(actor+"一邊玩弄吃奶，"+tName+"一邊獻上銀資與密報"),
      f:()=>{
-      s.aff[id]=(s.aff[id]||0)+20;s.壓-=20;s.$+=1200;s.智+=6;
+      if(isSelf){s.壓-=26;s.$+=1600;s.智+=8}
+      else{s.aff[id]=(s.aff[id]||0)+20;s.壓-=20;s.$+=1200;s.智+=6}
       if(s.newEmp===2)s.newEmpFury=(s.newEmpFury||0)+1;
      },
-     say:actor+"在錦帳內一邊盡情玩弄吃奶，一邊聽"+p.n+"嬌喘稟報內外消息與帳目，既享盡銷魂滋味，又讓"+p.n+"乖乖向"+n+"獻上千兩銀資！"
+     say:isSelf
+      ?(actor+"在錦帳內對"+n+"盡情玩弄吃奶、逗得"+n+"渾身酥軟，事後恭敬奉上千兩銀資孝敬！")
+      :(actor+"在錦帳內一邊盡情玩弄吃奶，一邊聽"+tName+"嬌喘稟報內外消息與帳目，既享盡銷魂滋味，又讓"+tName+"乖乖向"+n+"獻上千兩銀資！")
     },
     {
-     n:"加碼雙姝侍奉・"+actor+"輪番玩弄吃奶（好感 +18、疲勞 -30、才藝 +10、人緣 +10）",
-     d:"再喚一位佳人同席，由"+actor+"輪番玩弄吃奶",
+     n:isSelf?("加碼共侍・"+actor+"將"+n+"與另一位佳人一併玩弄吃奶（好感 +20、疲勞 -35、才藝 +12、人緣 +12）"):("加碼雙姝侍奉・"+actor+"輪番玩弄吃奶（好感 +18、疲勞 -30、才藝 +10、人緣 +10）"),
+     d:isSelf?("連"+n+"都加入雙人侍奉，由"+actor+"輪番玩弄吃奶！"):("再喚一位佳人同席，由"+actor+"輪番玩弄吃奶"),
      f:()=>{
-      s.aff[id]=(s.aff[id]||0)+18;s.壓-=30;s.藝+=10;s.緣+=10;
-      const others=femaleTargets.filter(x=>x.id!==id);
-      const mate=others.length?others[r(0,others.length-1)]:p;
-      s.aff[mate.id]=(s.aff[mate.id]||0)+18;
+      s.壓-=35;s.藝+=12;s.緣+=12;
+      const others=femaleTargets.filter(x=>x.id!=="self"&&x.id!==id);
+      const mate=others.length?others[r(0,others.length-1)]:null;
+      if(!isSelf)s.aff[id]=(s.aff[id]||0)+18;
+      if(mate)s.aff[mate.id]=(s.aff[mate.id]||0)+20;
      },
-     say:n+"又傳喚另一位佳人同席，兩人一左一右俯身侍奉，任由"+actor+"輪番玩弄吃奶，暖閣內春色無邊、盡享極樂！"
-    }
-   ,
-   {
-    n:"玩弄到懷孕生子・由"+actor+"讓"+p.n+"生出小孩！",
-    d:"在暖帳中玩弄吃奶到懷孕，平安生下"+actor+"的孩子！",
-    birth:1,
-    f:()=>{
-     s.aff[id]=(s.aff[id]||0)+24;s.壓-=28;s.藝+=8;s.緣+=10;
+     say:isSelf
+      ?(actor+"竟把"+n+"與另一位後宮佳人一左一右擁入懷中，輪番貼身玩弄吃奶，暖閣內春色無邊、極盡銷魂！")
+      :(n+"又傳喚另一位佳人同席，兩人一左一右俯身侍奉，任由"+actor+"輪番玩弄吃奶，暖閣內春色無邊、盡享極樂！")
     },
-    say:actor+"在暖帳內對"+p.n+"盡情玩弄吃奶，不久"+p.n+"竟懷上骨肉，平安生下小孩！"
-   }
+    {
+     n:"玩弄到懷孕生子・由"+actor+"讓"+tName+"生出小孩！",
+     d:"在暖帳中玩弄吃奶到懷孕，平安生下"+actor+"的孩子！",
+     birth:1,
+     f:()=>{
+      if(isSelf){s.壓-=34;s.藝+=10;s.緣+=12}
+      else{s.aff[id]=(s.aff[id]||0)+24;s.壓-=28;s.藝+=8;s.緣+=10}
+     },
+     say:isSelf
+      ?(actor+"在暖帳內連"+n+"都不放過、盡情玩弄吃奶，不久"+n+"竟懷上骨肉，平安生下小孩！")
+      :(actor+"在暖帳內對"+tName+"盡情玩弄吃奶，不久"+tName+"竟懷上骨肉，平安生下小孩！")
+    }
    ];
    choose(modes.map(m=>({n:m.n,d:m.d})),true,mIdx=>{
     const md=modes[mIdx];
     md.f();
-    log.unshift(when+"｜由"+actor+"對「"+p.n+"」展開玩弄吃奶（"+md.n.split("・")[0]+"）。");
+    log.unshift(when+"｜"+(isSelf?("由"+actor+"連"+n+"都不放過，直接拉入暖帳展開玩弄吃奶！"):("由"+actor+"對「"+tName+"」展開玩弄吃奶（"+md.n.split("・")[0]+"）。")));
     clamp();hud();save();
     const afterStep=md.birth?()=>{
-     spawnOffspringFromPlay(whoIdx===1?"crown":"bastard",actor,p,next);
+     spawnOffspringFromPlay(whoIdx===1?"crown":"bastard",actor,isSelf?{id:"self",n:n}:p,next);
     }:next;
     play([
      ["旁白",md.say],
-     ["女兒","（輕搖團扇微笑）這暖帳裡的風光，倒比御花園還熱鬧幾分。",bounce],
-     ["旁白","（"+p.n+"好感大幅提升、疲勞大減！）"]
+     ["女兒",isSelf?("（雙頰微紅、輕扶羅衫低笑）真是膽大包天，連我都不放過……"):("（輕搖團扇微笑）這暖帳裡的風光，倒比御花園還熱鬧幾分。"),bounce],
+     ["旁白",isSelf?("（"+actor+"連"+n+"都不放過，玩弄吃奶完成！疲勞大減、才藝與人緣提升！）"):("（"+tName+"好感大幅提升、疲勞大減！）")]
     ],afterStep);
    });
   });
