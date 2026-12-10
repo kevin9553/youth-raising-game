@@ -3005,7 +3005,7 @@ function playBastardAndCrownFlow(next){
  if(!s.favChildGrown){s.favChildGrown=1;s.favChildJob="攬月別院少主"}
  if(!s.prince||s.prince<2){s.prince=3;if(!s.prName)s.prName="趙瑜"}
  const selfOpt={id:"self",n:n+"（連自己都不放過！）",role:"當朝主母／女帝本人・庶子與皇子同時圍上暖帳！"};
- const femaleTargets=[selfOpt,...NPCS.filter(p=>!p.hide&&!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""))];
+ const femaleTargets=[selfOpt,...NPCS.filter(p=>!p.hide&&(p.id==="纓"||(!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""))))];
  setBg("bedchamber");
  play([
   ["旁白",when+"，"+n+"於寢殿暖閣設下私宴，召來「"+cName+"」與別院庶出「"+bName+"」（生父："+dadName+"）同席飲宴。"],
@@ -3114,7 +3114,7 @@ function playSuckAnyFlow(next){
  const bName=s.favChildName||"念安";
  const cName=s.empArc>=2?"原皇太子・趙承瑾":(s.prName||"趙瑜");
  const selfOpt={id:"self",n:n+"（連自己都不放過！）",role:"當朝主母／女帝本人・連"+n+"自己都拉進暖帳玩弄吃奶！"};
- const femaleTargets=[selfOpt,...NPCS.filter(p=>!p.hide&&!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""))];
+ const femaleTargets=[selfOpt,...NPCS.filter(p=>!p.hide&&(p.id==="纓"||(!["墨","青","蕭","顧","凌","玄","帝","宇","燁","泰","弦","梟","迦","塵","幼"].includes(p.id)&&!/男寵|皇子|幼帝/.test(p.role||""))))];
  if(!femaleTargets.length){next();return}
  setBg("bedchamber");
  play([
