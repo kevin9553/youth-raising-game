@@ -610,7 +610,8 @@ function hud(){clamp();const maxT=s.post===2?(s.endless?999:60):s.post===1?48:TU
  const bt=document.querySelector(".badge .t");if(bt)bt.textContent=ci.short;
  $("date").textContent=done?(s.post===2?"二十一歲・盛世":s.post===1?"二十歲・終章":"三年期滿"):dateText(turn);
  const favTag=s.favs&&s.favs.length?("・男寵"+s.favs.length+"位"):"";
- const neTag=s.abdicated?("退位歸家（"+(s.usurperName||"嗣君")+"登基）"):s.newEmp===3?"太皇太后・女帝":s.newEmp===2?"垂簾太后（新帝昏君）":s.newEmp===1?"聖母皇太后":"";
+ const ctrlTag=isControllingOther()?("主控："+activeActorName()+"｜"):"";
+ const neTag=ctrlTag+(s.abdicated?("退位歸家（"+(s.usurperName||"嗣君")+"登基）"):s.newEmp===3?"太皇太后・女帝":s.newEmp===2?"垂簾太后（新帝昏君）":s.newEmp===1?"聖母皇太后":"");
  $("clsl").textContent=(neTag?(neTag+"｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a+" 番"+s.vassal):s.empArc>=2?(s.post===2?("監國｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a+" 番"+s.vassal):("監國攝政｜番地 "+s.vassal)):s.post===2?((postRoute()==="palace"||postRoute()==="dual"?"帝后共治":"女相輔政")+"｜庫"+s.gov.t+" 民"+s.gov.p+" 軍"+s.gov.a):s.post===1?(s.postRank||s.endTitle||cls().n):("職業："+cls().n))+favTag;
  $("term").style.width=(s.post===2?(s.endless?100:Math.min(100,(turn-48)/12*100)):s.post===1?((turn-TURNS)/12*100):(turn/TURNS*100))+"%";
  const m=s.$.toLocaleString()+" 文";$("money").textContent=m;$("money2").textContent=m;$("face").classList.toggle("tired",s.壓>=70&&!$("face").classList.contains("npcf"))}
@@ -658,7 +659,23 @@ function panels(){
  $("ends").innerHTML=[...ENDS].sort((x,y)=>ord[etag(x.id)[1]]-ord[etag(y.id)[1]]).map(e=>{const g=sn.includes(e.id),[tl,tc]=etag(e.id);return`<li class="${g?"got":""}"><i class="et ${tc}">${tl.slice(0,2)}</i>${g?esc(e.t):"？？？"}</li>`}).join("");
 }
 function speaker(w){const f=$("face");f.className="face";f.textContent="";f.style.background="";dlg.classList.toggle("narr",w==="旁白");
- if(w==="女兒"){$("who").textContent=nm();if(s.壓>=70)f.classList.add("tired");const crowned=!!(s.post>=1&&((s.postEv>=3&&/賢后|貴妃|監國/.test(s.postRank||""))||s.empArc>=2||(s.post===2&&(postRoute()==="palace"||postRoute()==="dual"))));const spg=curBg==="brothel"?SPR.brothel:(warLook?SPR.general:(crowned?SPR.empress:null));const df=(spg?spg.face:cls().face)||"face.webp";if(df){f.style.backgroundImage=`url(${df})`;if(spg&&spg.fpos)f.style.backgroundPosition=spg.fpos;if(spg&&spg.fsize)f.style.backgroundSize=spg.fsize}}
+ if(w==="女兒"){
+  const other=isControllingOther()?s.ctrlCharId:null;
+  if(other){
+   const p=NPCS.find(x=>x.id===other);
+   $("who").textContent=activeActorName();
+   if(SPR[other]){
+    f.style.backgroundImage=SPR[other].fallback?`url(${SPR[other].face}),url(${SPR[other].fallback})`:`url(${SPR[other].face})`;
+    if(SPR[other].fpos)f.style.backgroundPosition=SPR[other].fpos;
+    if(SPR[other].fsize)f.style.backgroundSize=SPR[other].fsize;
+    showNpc(other);
+   }else if(p){
+    f.classList.add("npcf");f.style.background=p.c;f.innerHTML="<span>"+esc((p.custom?p.n:p.id).slice(0,1))+"</span>";
+   }
+  }else{
+   $("who").textContent=nm();if(s.壓>=70)f.classList.add("tired");const crowned=!!(s.post>=1&&((s.postEv>=3&&/賢后|貴妃|監國/.test(s.postRank||""))||s.empArc>=2||(s.post===2&&(postRoute()==="palace"||postRoute()==="dual"))));const spg=curBg==="brothel"?SPR.brothel:(warLook?SPR.general:(crowned?SPR.empress:null));const df=(spg?spg.face:cls().face)||"face.webp";if(df){f.style.backgroundImage=`url(${df})`;if(spg&&spg.fpos)f.style.backgroundPosition=spg.fpos;if(spg&&spg.fsize)f.style.backgroundSize=spg.fsize}
+  }
+ }
  else if(w==="旁白"){$("who").textContent=""}
  else{const p=NPCS.find(x=>x.id===w);$("who").textContent=p?p.n:w;if(SPR[w]){f.style.backgroundImage=SPR[w].fallback?`url(${SPR[w].face}),url(${SPR[w].fallback})`:`url(${SPR[w].face})`;if(SPR[w].fpos)f.style.backgroundPosition=SPR[w].fpos;if(SPR[w].fsize)f.style.backgroundSize=SPR[w].fsize;showNpc(w)}else if(p){f.classList.add("npcf");f.style.background=p.c;f.innerHTML="<span>"+esc((p.custom?p.n:p.id).slice(0,1))+"</span>"}}}
 function type(t){full=t;const el=$("say");clearInterval(typer);dlg.classList.remove("wait");if(calm){el.textContent=t;typing=false;dlg.classList.add("wait");return}
@@ -2972,7 +2989,7 @@ function executeUsurpAbdicate(mId, mName, byName, childName, next){
    :("（抱緊懷中剛生下的「"+childName+"」，神色堅定）主上，這孩子既已降生，便由我「"+mName+"」代子奪位掌權——請主上讓賢退位，回家頤養天年吧！")],
   ["旁白","【奪位成功・操控權轉移】「"+mName+"」與「"+childName+"」奪位成功，"+n+"被迫退位歸家！如今操控主導已換成「"+activeActorName()+"」，而退位後的"+n+"亦可隨時「發起戰爭」奪回江山或「劃分封地」擴張勢力！"],
   ["女兒","（在自家小院喝茶一笑）退位了更好！要打仗就發起戰爭，要安穩就劃分封地，看誰笑到最後！",bounce]
- ],next);
+ ],()=>switchCtrlFlow(next));
 }
 
 function switchCtrlFlow(next){
