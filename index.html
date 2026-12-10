@@ -2975,6 +2975,27 @@ function spawnOffspringFromPlay(byWho, byName, target, next){
  }));
 }
 
+function hongPunishTrigger(targetId, actorLabel, next){
+ if(targetId!=="纓")return false;
+ const n=nm(),when=dateText(turn);
+ setBg("drill");showNpc("纓");
+ play([
+  ["旁白","【红缨暴怒・打出房杖！】帳簾剛掀開，提著紅纓長槍的大皇子寵妃「霍紅纓」已寒光一閃、槍桿橫掃而出，當場震飛"+actorLabel+"的酒杯！"],
+  ["纓","（柳眉倒豎、英姿煞氣逼人，紅纓槍尖直指帳前）好大的狗膽！本妃乃鎮守邊關的紅纓女將，豈容你們這兩個小混帳在暖帳裡褻玩？給本妃滾出來領「房杖」軍法！"],
+  ["旁白","砰！砰！砰！霍紅纓親執軍棍與紅纓槍桿，把"+actorLabel+"狠狠打出暖房、重責二十房杖，打得兩人抱頭鼠竄、連連討饒！"]
+ ],()=>{
+  s.壓+=15;s.體+=6;s.aff.纓=Math.max(0,(s.aff.纓||0)-25);s.aff.燁=Math.max(0,(s.aff.燁||0)-15);
+  if(s.post===2)s.gov.a+=4;
+  log.unshift(when+"｜暖帳挑到「霍紅纓」，遭紅纓女將暴怒打出房杖（霍紅纓好感 -25、大皇子好感 -15、疲勞 +15、武藝 +6）！");
+  clamp();hud();save();
+  play([
+   ["女兒","（掩唇失笑，連忙擺手勸架）紅纓姐姐息怒！這兩個小冤家皮癢欠揍，該打、該打！",bounce],
+   ["旁白","（挑到霍紅纓觸發「打出房杖」！霍紅纓好感 -25、大皇子趙承燁好感 -15、疲勞 +15、武藝 +6）"]
+  ],next);
+ });
+ return true;
+}
+
 function playBastardAndCrownFlow(next){
  const n=nm(),when=dateText(turn);
  const bName=s.favChildName||"念安";
@@ -2992,10 +3013,11 @@ function playBastardAndCrownFlow(next){
   ["女兒","（倚在鳳榻上輕搖團扇含笑）今晚便由"+cName+"與"+bName+"同時作樂——要挑哪位美人，還是連本宮／哀家自己都不放過？",bounce]
  ],()=>choose(femaleTargets.map(p=>({
   n:p.id==="self"?p.n:(p.n+"（好感 "+(s.aff[p.id]||0)+"）"),
-  d:p.id==="self"?p.role:(npcRole(p)||"後宮佳人")
+  d:p.id==="self"?p.role:(p.id==="纓"?"⚠ 大皇子寵妃・紅纓女將（挑她會暴怒打出房杖！）":(npcRole(p)||"後宮佳人"))
  })),true,tIdx=>{
   const target=femaleTargets[tIdx];
   const tid=target.id;
+  if(hongPunishTrigger(tid,"太子「"+cName+"」與庶出「"+bName+"」",next))return;
   const isSelf=tid==="self";
   const tName=isSelf?n:target.n;
   if(!isSelf)showNpc(tid);else hideNpc();
@@ -3109,10 +3131,11 @@ function playSuckAnyFlow(next){
   if(whoIdx===2&&!s.favChild){s.favChild=1;s.favChildName=bName;s.favChildDad="謝清弦";s.favChildGrown=1;s.favChildJob="攬月別院少主"}
   choose(femaleTargets.map(p=>({
    n:p.id==="self"?p.n:(p.n+"（好感 "+(s.aff[p.id]||0)+"）"),
-   d:p.id==="self"?p.role:(npcRole(p)||"後宮佳人")
+   d:p.id==="self"?p.role:(p.id==="纓"?"⚠ 大皇子寵妃・紅纓女將（挑她會暴怒打出房杖！）":(npcRole(p)||"後宮佳人"))
   })),true,idx=>{
    const p=femaleTargets[idx];
    const id=p.id;
+   if(hongPunishTrigger(id,actor,next))return;
    const isSelf=id==="self";
    const tName=isSelf?n:p.n;
    if(!isSelf)showNpc(id);else hideNpc();
