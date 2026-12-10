@@ -814,7 +814,7 @@ function prompt(){
  else if(a.id==="rest"&& (inPal||s.post===2)){n="宮苑休沐";d="於寢殿花園靜養身心 疲勞↓↓"}
  return{n,d:a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}
  }),false,k=>act(list[k].id))}
-function sickMonth(){const n=nm(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
+function sickMonth(){const n=activeActorName(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
  play(!s.post?[["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]]:[["旁白",n+"操勞過度病倒，在榻上靜養了一整個月（太醫診金 100 文）。"],["女兒","咳咳……看來得好好調養身子才行。"]],()=>{turn++;month()})}
 function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].includes(id)?"market":"room");if(id==="brothel")showNpc("花");
  if(id==="date"){dateFlow();return}
@@ -1020,7 +1020,7 @@ function clsScene(next){const n=nm(),cur=cls(),el=CLS.filter(c=>c.id!==s.cls&&c.
  if(c.id!==s.cls){s.cls=c.id;log.unshift(dateText(turn)+"｜"+n+"轉職為「"+c.n+"」。");hud();save();bounce();play([["旁白",n+"成為了「"+c.n+"」！"],["女兒",c.say,bounce]],next)}else play([["女兒",c.say]],next)}))}
 function getFest(m){
  const yr=Math.floor(turn/12),rt=s.post?postRoute():"",pn=s.prName||"趙瑜";
- if(s.abdicated){
+ if(s.abdicated||isControllingOther()){
   const dn=dynastyLabel(),act=activeActorName(),n=nm(),us=s.usurperName||"嗣主",otherCtrl=isControllingOther();
   const d0=otherCtrl?("正月十五，"+dn+"迎來改朝換代後第一個元宵佳節。新朝掌舵者「"+act+"」與嗣主「"+us+"」同慶上元，京城花燈如晝。"):("正月十五，"+dn+"迎來改朝換代後第一個元宵佳節。退位在家的"+n+"在別院賞燈，街市花燈依舊熱鬧。");
   const AF={
@@ -1336,7 +1336,28 @@ function postFinale(){
 
 function age60Finale(){
  s.age60Done=1;
- const n=nm(),rt=postRoute(),{t,p,a}=s.gov;
+ const n=activeActorName(),rt=postRoute(),{t,p,a}=s.gov;
+ if(isControllingOther()){
+  const dn=dynastyLabel();
+  const fTitle=dn+"花甲太上聖母・千古一統";
+  const fDesc="六十花甲之年，「"+n+"」自改朝換代開創「"+dn+"」以來總攬天下與 "+(s.vassal||0)+" 處番地，國庫充盈（"+t+"）、萬民歸心（"+p+"）、軍威赫赫（"+a+"），史書尊為開創「"+dn+"」盛世的「"+fTitle+"」！";
+  log.unshift(dateText(turn)+"｜"+n+"迎來六十花甲大壽，達成"+dn+"終極傳奇：「"+fTitle+"」！("+fDesc+")");
+  clamp();hud();save();
+  titleCard("六十歲・花甲大壽",fTitle,()=>play([
+   ["旁白","光陰流轉至六十歲花甲之年，"+n+"回首開創「"+dn+"」至今的風雲與榮耀，心中唯有圓滿。"],
+   ["女兒","從掌舵"+dn+"走到今日花甲之年，這座江山已是萬世永昌！",bounce],
+   ["旁白",fDesc]
+  ],()=>{
+   const c=$("endcard");
+   c.innerHTML=`<span class="tag hid">${esc(dn)}・花甲終章</span><h3></h3><p></p><div class="endstats"><div>國庫<b>${t}</b></div><div>民心<b>${p}</b></div><div>軍威<b>${a}</b></div><div>學識<b>${s.智}</b></div><div>才藝<b>${s.藝}</b></div><div>銀錢<b>${s.$.toLocaleString()}</b></div></div><p class="muted">統領番地 ${s.vassal||0} 處・封地 ${(s.fiefs||[]).length} 處</p><p style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="cont60">繼續六十歲後無盡歲月</button><button class="btn ghost" id="again">重新開始新的人生</button></p>`;
+   c.querySelector("h3").textContent=n+"的「"+fTitle+"」";
+   c.querySelector("p").textContent=fDesc;
+   $("pFin").classList.add("on");
+   $("cont60").onclick=()=>{$("pFin").classList.remove("on");month()};
+   $("again").onclick=()=>{$("pFin").classList.remove("on");fresh();save();month()};
+  }));
+  return;
+ }
  let fTitle="花甲盛世・千古傳奇";
  let fDesc="";
  if(s.newEmp===3){
@@ -1881,6 +1902,7 @@ function getYearEvents(){const noEmp=s.empArc>=2||s.newEmp>=1;return[
  :{n:"尊重"+(s.prName||"趙瑜")+"心意，迎娶他在民間結識的賢淑姑娘",d:"皇子仁德+18 趙珩好感+15 疲勞-15",f:s=>{s.prS.德+=18;s.aff.帝+=15;s.壓-=15;if(s.post===2)s.gov.p+=15},r:[["旁白",s.prName+"激動地跪謝母后成全！民間佳話傳遍天下，人人都說這是一門最重情義的皇室！"]]}]}
 ];}
 function annualEvDue(){
+ if(isControllingOther())return false;
  if(FEST[turn%12]||turn%6===0)return false;
  const pool=getYearEvents().filter(e=>!s.evDone.includes(e.id)&&e.ok());
  if(!pool.length)return false;
@@ -2729,7 +2751,7 @@ function cpVisitFlow(next){
 }
 
 function checkEndlessMilestones(){
- if(!s.endless)return null;
+ if(!s.endless||isControllingOther())return null;
  const ms=[
  {id:"m_gov",t:"【無盡里程碑・千古盛世】",d:"在"+nm()+"的勵精圖治下，國庫充盈、萬民歸心、三軍威震四海（國庫／民心／軍威皆達 90+）！百官於金殿恭上尊號「千古無雙聖主」！",ok:s.gov.t>=90&&s.gov.p>=90&&s.gov.a>=90,r:()=>{s.$+=3000;s.緣+=15}},
  {id:"m_vassal",t:"【無盡里程碑・萬番來朝】",d:"塞外、西域、南疆與大漠共 "+s.vassal+" 處番邦盡數臣服！各部汗王齊聚長安獻上金印與汗血寶馬，尊"+nm()+"為天下共主！",ok:(s.vassal||0)>=5,r:()=>{s.$+=3000;s.體+=15}},
@@ -2741,6 +2763,7 @@ function checkEndlessMilestones(){
 }
 
 function newEmpAscendDue(){
+ if(isControllingOther())return false;
  const rt=s.post?postRoute():"",inPal=rt==="palace"||rt==="dual";
  if(!s.endless||s.newEmp>0||(!inPal&&s.empArc<2))return false;
  if(FEST[turn%12]||turn%6===0)return false;
@@ -2917,7 +2940,7 @@ function lustPlayFlow(next){
 }
 
 function favPavilionFlow(next){
- const n=nm(),when=dateText(turn);
+ const n=activeActorName(),when=dateText(turn);
  setBg("bedchamber");
  const ALL_FAVS=[
  {id:"弦",name:"謝清弦・清冷琴師面首",desc:"前朝樂府首席琴師，衣襟微敞、指撫古琴，音律與風情皆絕",cost:400,stat:"藝"},
@@ -3023,7 +3046,7 @@ function getAbdMotherNpc(){
  return NPCS.find(x=>x.id==="宛")||NPCS[0];
 }
 function abdEventDue(){
- if(!s.abdicated||FEST[turn%12]||turn%6===0)return false;
+ if((!s.abdicated&&!isControllingOther())||FEST[turn%12]||turn%6===0)return false;
  if(turn-s.evLastT<2)return false;
  const seq=["abd_rivalry","abd_mother_visit","abd_child_audience","abd_court_envoy","abd_court_rumor","abd_secret_force"];
  return seq.some(id=>!s.evDone.includes(id));
@@ -3851,7 +3874,7 @@ function playSuckAnyFlow(next, atHome){
 }
 
 function seaFleetFlow(next){
- const n=nm(),when=dateText(turn);
+ const n=activeActorName(),when=dateText(turn);
  setBg("frontier");showNpc("珠");
  s.fleetLv=(s.fleetLv||0)+1;
  play([
