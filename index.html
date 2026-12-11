@@ -174,7 +174,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 <div class="panel" id="pLog"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>成長日記</h3><ul class="log" id="log"></ul></div></div>
 <div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 45</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
 <div class="panel" id="pSave"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>存檔與讀檔</h3><p class="muted">遊戲每月會自動存檔；您也可以手動存入下方欄位，或匯出存檔檔備份。</p><div class="slots" id="slots"></div><h4>檔案備份（跨裝置／換資料夾用）</h4><div class="sio"><button class="btn" id="expSave">匯出存檔 (.json)</button><button class="btn ghost" id="impSaveBtn">匯入存檔 (.json)</button><input type="file" id="impSave" accept=".json,application/json" hidden></div></div></div>
-<div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field" id="lustQuickBox" style="gap:8px"><button class="sbtn" id="trigLust1" type="button">立即啟動：昏君強召玩弄妃子</button><button class="sbtn load" id="trigLust2" type="button">立即引爆：太子怒殺昏君・監國</button><button class="sbtn" id="trigNewEmp" type="button" style="background:#5b3a8a;border-color:#d9a84a">無盡模式：新太子登基／新帝昏君切換</button><button class="sbtn" id="trigSummonSet" type="button" style="background:#8c3b9c;border-color:#d9a84a">隨時召喚並新增角色</button><button class="sbtn load" id="trigBastardCrown" type="button" style="background:#9d2458;border-color:#d9a84a">太子＋庶出・同時玩弄吃奶</button><button class="sbtn load" id="trigCoupRevolt" type="button" style="background:#9e1b24;border-color:#d9a84a">討伐逼宮・改朝換代</button></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
+<div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field" id="lustQuickBox" style="gap:8px"><button class="sbtn" id="trigLust1" type="button">立即啟動：昏君強召玩弄妃子</button><button class="sbtn load" id="trigLust2" type="button">立即引爆：太子怒殺昏君・監國</button><button class="sbtn" id="trigNewEmp" type="button" style="background:#5b3a8a;border-color:#d9a84a">無盡模式：新太子登基／新帝昏君切換</button><button class="sbtn" id="trigSummonSet" type="button" style="background:#8c3b9c;border-color:#d9a84a">隨時召喚並新增角色</button><button class="sbtn load" id="trigBastardCrown" type="button" style="background:#9d2458;border-color:#d9a84a">太子＋庶出・同時玩弄吃奶</button><button class="sbtn load" id="trigCoupRevolt" type="button" style="background:#9e1b24;border-color:#d9a84a">討伐逼宮・改朝換代</button></div><div class="field" style="gap:6px"><label>主控年齡</label><button class="sbtn" id="ageMinus5" type="button">-5歲</button><button class="sbtn" id="ageMinus1" type="button">-1歲</button><button class="sbtn" id="ageSet18" type="button">設為18歲</button><button class="sbtn" id="agePlus1" type="button">+1歲</button><button class="sbtn" id="agePlus5" type="button">+5歲</button><button class="sbtn load" id="ageCustomBtn" type="button">自訂歲數</button></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
 <div class="panel" id="pSummon"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>隨時召喚並新增角色</h3><p class="muted">選擇要立即召喚登場的角色（可傳召皇室、後宮妃嬪、選秀新秀或男寵進行互動），或於下方新增自訂角色加入名錄！</p><div class="field" style="gap:6px"><select id="sumCat" style="font:15px 'LXGW WenKai TC',serif;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="all">全部角色</option><option value="harem">後宮妃嬪＆選秀新秀</option><option value="royal">皇室＆皇子</option><option value="fav">攬月別院男寵</option><option value="jianghu">江湖＆市井故友</option><option value="custom">自訂新增角色</option></select><button class="sbtn load" id="doSummonNow" type="button">立即召喚互動</button></div><div class="items" id="sumList" style="max-height:240px;overflow-y:auto;margin:8px 0"></div><h4>＋ 新增自訂角色</h4><div class="field"><input id="newCharName" maxlength="10" placeholder="角色姓名（如：蘇奶娘）"><select id="newCharRole" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="幼帝選秀新納乳娘">幼帝選秀新納乳娘</option><option value="後宮新晉寵妃">後宮新晉寵妃</option><option value="皇子府側妃">皇子府側妃</option><option value="攬月別院新男寵">攬月別院新男寵</option><option value="江湖神祕客卿">江湖神祕客卿</option></select><select id="newCharLook" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="奶">立繪：御前乳娘粉紗裝</option><option value="娜">立繪：西域紅衣舞姬裝</option><option value="薩">立繪：絲路外邦琵琶美人裝</option><option value="婉">立繪：江知婉眼鏡青衫裝</option><option value="瑤">立繪：沈清瑤紫衣修史官裝</option><option value="珠">立繪：顧明珠寶藍樓主裝</option><option value="醫">立繪：蘇婉清青瓷醫史裝</option><option value="幼">立繪：新朝幼帝黑金龍袍</option><option value="貴">立繪：明豔貴妃裝</option><option value="德">立繪：溫婉粉白宮裝</option><option value="麗">立繪：西域金飾舞衣</option><option value="宛">立繪：清雅白蓮宮裝</option><option value="淑">立繪：淡紫香爐宮裝</option><option value="賢">立繪：翠綠玉笛宮裝</option><option value="如">立繪：紅紫花魁宮裝</option><option value="纓">立繪：紅纓女將鎧甲</option><option value="弦">立繪：清冷琴師男寵</option><option value="梟">立繪：精壯護衛男寵</option><option value="迦">立繪：西域舞郎男寵</option><option value="塵">立繪：風流才子男寵</option></select><button class="btn" id="addCustomCharBtn" type="button">新增並立即召喚</button></div></div></div>
 <div class="panel" id="pFin"><div class="sheet endcard" id="endcard"></div></div>
 <script>
@@ -426,9 +426,9 @@ const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
 const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 let s,turn,sick,log,festDone,hop=false,typer=0;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fresh(){clearCustomChars();s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,宛:0,奶:0,娜:0,薩:0,婉:0,瑤:0,珠:0,醫:0,幼:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,consortsMet:0,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cpEv:0,cpRevenge:0,storyLastT:-3,empMode:"auto",empChecked:0,favs:[],favLv:{弦:0,梟:0,迦:0,塵:0},favChild:0,favChildName:"",favChildDad:"",favChildGrown:0,favChildJob:"",princeChild:0,princeChildName:"",bastardChildCnt:0,offspringList:[],fleetLv:0,scholarSecrets:0,bankVault:0,herbElixir:0,mileDone:[],age60Done:0,lustFury:0,abdicated:0,usurperName:"",usurperMother:"",ctrlCharId:"self",ctrlCharName:"",dynastyName:"大景",dynastyEra:"永熙",dynastyChanged:0,regimeHistory:[],fiefs:[],warCount:0,newEmp:0,newEmpMode:"auto",newEmpFury:0,customChars:[],cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
+function fresh(){clearCustomChars();s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,宛:0,奶:0,娜:0,薩:0,婉:0,瑤:0,珠:0,醫:0,幼:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,consortsMet:0,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cpEv:0,cpRevenge:0,storyLastT:-3,empMode:"auto",empChecked:0,favs:[],favLv:{弦:0,梟:0,迦:0,塵:0},favChild:0,favChildName:"",favChildDad:"",favChildGrown:0,favChildJob:"",princeChild:0,princeChildName:"",bastardChildCnt:0,offspringList:[],fleetLv:0,scholarSecrets:0,bankVault:0,herbElixir:0,mileDone:[],age60Done:0,lustFury:0,abdicated:0,usurperName:"",usurperMother:"",ctrlCharId:"self",ctrlCharName:"",dynastyName:"大景",dynastyEra:"永熙",dynastyChanged:0,regimeHistory:[],fiefs:[],warCount:0,charAges:{},dynastyStartTurn:0,newEmp:0,newEmpMode:"auto",newEmpFury:0,customChars:[],cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,empMode:s.empMode||"auto",ts:Date.now(),ends:seen()}}
-function applyState(d){if(!d||!d.s||!d.s.aff)return false;clearCustomChars();({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","貴","德","宸","宇","燁","纓","泰","宛"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.consortsMet==null)s.consortsMet=0;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(s.empArc==null)s.empArc=0;if(s.empArcT==null)s.empArcT=-1;if(s.vassal==null)s.vassal=0;if(s.hongEv==null)s.hongEv=0;if(s.cpEv==null)s.cpEv=0;if(s.cpRevenge==null)s.cpRevenge=0;if(s.storyLastT==null)s.storyLastT=-3;if(!s.empMode)s.empMode=d.empMode||"auto";if(s.empChecked==null)s.empChecked=0;if(!Array.isArray(s.favs))s.favs=[];if(!s.favLv)s.favLv={弦:0,梟:0,迦:0,塵:0};if(s.favChild==null)s.favChild=0;if(!s.favChildName)s.favChildName="";if(!s.favChildDad)s.favChildDad="";if(s.favChildGrown==null)s.favChildGrown=0;if(!s.favChildJob)s.favChildJob="";if(s.princeChild==null)s.princeChild=0;if(!s.princeChildName)s.princeChildName="";if(s.bastardChildCnt==null)s.bastardChildCnt=0;if(!Array.isArray(s.offspringList))s.offspringList=[];if(s.fleetLv==null)s.fleetLv=0;if(s.scholarSecrets==null)s.scholarSecrets=0;if(s.bankVault==null)s.bankVault=0;if(s.herbElixir==null)s.herbElixir=0;if(!Array.isArray(s.mileDone))s.mileDone=[];if(s.age60Done==null)s.age60Done=0;if(s.abdicated==null)s.abdicated=0;if(!s.usurperName)s.usurperName="";if(!s.usurperMother)s.usurperMother="";if(!s.ctrlCharId)s.ctrlCharId="self";if(!s.ctrlCharName)s.ctrlCharName="";if(!Array.isArray(s.fiefs))s.fiefs=[];if(s.warCount==null)s.warCount=0;if(s.lustFury==null)s.lustFury=0;if(s.newEmp==null)s.newEmp=0;if(!s.newEmpMode)s.newEmpMode="auto";if(s.newEmpFury==null)s.newEmpFury=0;if(!s.dynastyName)s.dynastyName="大景";if(!s.dynastyEra)s.dynastyEra="永熙";if(s.dynastyChanged==null)s.dynastyChanged=0;if(!Array.isArray(s.regimeHistory))s.regimeHistory=[];if(!Array.isArray(s.customChars))s.customChars=[];for(const k of["弦","梟","迦","塵","奶","娜","薩","婉","瑤","珠","醫","幼"])if(s.aff[k]==null)s.aff[k]=0;s.customChars.forEach(cc=>{if(s.aff[cc.id]==null)s.aff[cc.id]=30;if(!NPCS.find(x=>x.id===cc.id)){NPCS.push({id:cc.id,n:cc.n,role:cc.role,c:cc.c||"#9a3b6b",lines:[],custom:1});SPR[cc.id]=SPR[cc.look]||SPR.貴}});if($("empMode"))$("empMode").value=s.empMode;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
+function applyState(d){if(!d||!d.s||!d.s.aff)return false;clearCustomChars();({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","貴","德","宸","宇","燁","纓","泰","宛"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.consortsMet==null)s.consortsMet=0;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(s.empArc==null)s.empArc=0;if(s.empArcT==null)s.empArcT=-1;if(s.vassal==null)s.vassal=0;if(s.hongEv==null)s.hongEv=0;if(s.cpEv==null)s.cpEv=0;if(s.cpRevenge==null)s.cpRevenge=0;if(s.storyLastT==null)s.storyLastT=-3;if(!s.empMode)s.empMode=d.empMode||"auto";if(s.empChecked==null)s.empChecked=0;if(!Array.isArray(s.favs))s.favs=[];if(!s.favLv)s.favLv={弦:0,梟:0,迦:0,塵:0};if(s.favChild==null)s.favChild=0;if(!s.favChildName)s.favChildName="";if(!s.favChildDad)s.favChildDad="";if(s.favChildGrown==null)s.favChildGrown=0;if(!s.favChildJob)s.favChildJob="";if(s.princeChild==null)s.princeChild=0;if(!s.princeChildName)s.princeChildName="";if(s.bastardChildCnt==null)s.bastardChildCnt=0;if(!Array.isArray(s.offspringList))s.offspringList=[];if(s.fleetLv==null)s.fleetLv=0;if(s.scholarSecrets==null)s.scholarSecrets=0;if(s.bankVault==null)s.bankVault=0;if(s.herbElixir==null)s.herbElixir=0;if(!Array.isArray(s.mileDone))s.mileDone=[];if(s.age60Done==null)s.age60Done=0;if(s.abdicated==null)s.abdicated=0;if(!s.usurperName)s.usurperName="";if(!s.usurperMother)s.usurperMother="";if(!s.ctrlCharId)s.ctrlCharId="self";if(!s.ctrlCharName)s.ctrlCharName="";if(!Array.isArray(s.fiefs))s.fiefs=[];if(s.warCount==null)s.warCount=0;if(s.lustFury==null)s.lustFury=0;if(s.newEmp==null)s.newEmp=0;if(!s.newEmpMode)s.newEmpMode="auto";if(s.newEmpFury==null)s.newEmpFury=0;if(!s.dynastyName)s.dynastyName="大景";if(!s.dynastyEra)s.dynastyEra="永熙";if(s.dynastyChanged==null)s.dynastyChanged=0;if(!Array.isArray(s.regimeHistory))s.regimeHistory=[];if(!s.charAges)s.charAges={};if(s.dynastyStartTurn==null)s.dynastyStartTurn=0;if(!Array.isArray(s.customChars))s.customChars=[];for(const k of["弦","梟","迦","塵","奶","娜","薩","婉","瑤","珠","醫","幼"])if(s.aff[k]==null)s.aff[k]=0;s.customChars.forEach(cc=>{if(s.aff[cc.id]==null)s.aff[cc.id]=30;if(!NPCS.find(x=>x.id===cc.id)){NPCS.push({id:cc.id,n:cc.n,role:cc.role,c:cc.c||"#9a3b6b",lines:[],custom:1});SPR[cc.id]=SPR[cc.look]||SPR.貴}});if($("empMode"))$("empMode").value=s.empMode;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
 function save(){try{localStorage.setItem("raise2",JSON.stringify(packState()))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem("raise2"));return applyState(d)}catch(e){}return false}
 function slotKey(i){return"raise2_slot_"+i}
@@ -445,14 +445,59 @@ function renderSlots(){
 function seen(){try{return JSON.parse(localStorage.getItem("raise2_ends"))||[]}catch(e){return[]}}
 function addSeen(id){const a=seen();if(!a.includes(id)){a.push(id);try{localStorage.setItem("raise2_ends",JSON.stringify(a))}catch(e){}}}
 function clamp(){for(const k of["智","體","藝","緣"])s[k]=Math.max(0,s[k]);s.壓=Math.max(0,Math.min(100,s.壓));s.$=Math.max(0,s.$);for(const k in s.aff)s.aff[k]=Math.max(0,Math.min(100,s.aff[k]));if(s.gov)for(const k of["t","p","a"])s.gov[k]=Math.max(0,Math.min(100,s.gov[k]))}
+const BASE_CHAR_AGES={
+ self:16,墨:18,青:20,蕭:19,顧:19,霜:21,蘇:24,芷:20,凌:19,鶯:20,玄:38,花:32,
+ 帝:26,淑:22,賢:22,麗:21,如:22,貴:22,德:20,宸:23,宇:23,燁:27,纓:22,泰:25,
+ 宛:21,弦:21,梟:24,迦:21,塵:22,奶:25,娜:19,薩:20,婉:21,瑤:23,珠:24,醫:22,幼:16
+};
 function zhAge(y){
- if(y<=20)return["十六","十七","十八","十九","二十"][y-16]||String(y);
+ y=Math.max(1,Math.floor(y));
+ if(y<=20)return["一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十"][y-1]||String(y);
  const d=["","一","二","三","四","五","六","七","八","九"];
  const tens=Math.floor(y/10),ones=y%10;
- const tStr=tens===2?"二十":tens===3?"三十":tens===4?"四十":tens===5?"五十":tens===6?"六十":(d[tens]+"十");
+ const tStr=tens===2?"二十":tens===3?"三十":tens===4?"四十":tens===5?"五十":tens===6?"六十":tens===7?"七十":tens===8?"八十":tens===9?"九十":(d[tens]+"十");
  return tStr+(ones?d[ones]:"");
 }
-function dateText(t){const y=16+Math.floor(t/12);return zhAge(y)+"歲・"+MONTHS[t%12]}
+function getCharBaseAge(id){
+ if(!s.charAges)s.charAges={};
+ if(s.charAges[id]!=null)return s.charAges[id];
+ const base=BASE_CHAR_AGES[id]!=null?BASE_CHAR_AGES[id]:18;
+ // Store base age anchored at turn 0 so all characters age naturally together, or initialize newly added custom chars at turn
+ if(String(id).startsWith("自_")){
+  s.charAges[id]=18-Math.floor(turn/12);
+  return s.charAges[id];
+ }
+ s.charAges[id]=base;
+ return base;
+}
+function ageOfChar(id, t){
+ const tt=(t==null?turn:t);
+ const cid=id||(s.ctrlCharId||"self");
+ return Math.max(12,getCharBaseAge(cid)+Math.floor(tt/12));
+}
+function setCharCurrentAge(id, newAge){
+ const cid=id||(s.ctrlCharId||"self");
+ if(!s.charAges)s.charAges={};
+ const target=Math.max(12,Math.min(120,Math.floor(newAge)));
+ s.charAges[cid]=target-Math.floor(turn/12);
+}
+function eraYearText(t){
+ const tt=(t==null?turn:t);
+ const startT=s.dynastyStartTurn||0;
+ const yrNum=Math.max(1,1+Math.floor(Math.max(0,tt-startT)/12));
+ const era=s.dynastyEra||"永熙";
+ const yrStr=yrNum===1?"元年":(zhAge(yrNum)+"年");
+ return era+yrStr;
+}
+function dateText(t){
+ const tt=(t==null?turn:t);
+ const y=ageOfChar(s.ctrlCharId||"self",tt);
+ const mStr=MONTHS[tt%12];
+ if(s.dynastyChanged>0||s.abdicated||isControllingOther()){
+  return eraYearText(tt)+"・"+mStr+"（"+activeActorName()+" "+zhAge(y)+"歲）";
+ }
+ return zhAge(y)+"歲・"+mStr;
+}
 function topStat(){return ["智","體","藝","緣"].reduce((a,k)=>s[k]>s[a]?k:a,"智")}
 function topNpc(){return s.lover||["墨","青","蕭","顧"].reduce((a,k)=>s.aff[k]>s.aff[a]?k:a,"墨")}
 function nm(){return $("nm").value.trim()||"小安"}
@@ -475,6 +520,7 @@ function recordDynastyChange(newDynasty, newEra, rulerName, reason){
  s.dynastyName=newDynasty||"新朝";
  s.dynastyEra=newEra||"開元";
  s.dynastyChanged=(s.dynastyChanged||0)+1;
+ s.dynastyStartTurn=turn;
  s.regimeHistory=s.regimeHistory||[];
  s.regimeHistory.unshift({when,from:prev,to:dynastyLabel(),ruler:rulerName,reason});
  if(!s.gov)s.gov={t:50,p:50,a:50};
@@ -647,7 +693,7 @@ function chapterInfo(){
 }
 function hud(){clamp();const maxT=s.post===2?(s.endless?999:60):s.post===1?48:TURNS,done=turn>=maxT,ci=chapterInfo();
  const bt=document.querySelector(".badge .t");if(bt)bt.textContent=ci.short;
- $("date").textContent=done?(s.post===2?"二十一歲・盛世":s.post===1?"二十歲・終章":"三年期滿"):dateText(turn);
+ $("date").textContent=done?(s.post===2?(activeActorName()+" "+zhAge(ageOfChar())+"歲・盛世"):s.post===1?(activeActorName()+" "+zhAge(ageOfChar())+"歲・終章"):"三年期滿"):dateText(turn);
  const favTag=s.favs&&s.favs.length?("・男寵"+s.favs.length+"位"):"";
  const ctrlTag=isControllingOther()?("主控："+activeActorName()+"｜"):"";
  const dynTag=(s.dynastyChanged>0||s.abdicated)?(dynastyLabel()+"｜"):"";
@@ -3953,6 +3999,23 @@ $("trigNewEmp").addEventListener("click",()=>{
 });
 if($("trigBastardCrown"))$("trigBastardCrown").addEventListener("click",()=>{$("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";playBastardAndCrownFlow(()=>{turn++;month()})});
 if($("trigCoupRevolt"))$("trigCoupRevolt").addEventListener("click",()=>{$("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";openCoupRevoltFlow(()=>{turn++;month()})});
+function adjustCurrentActorAge(delta, exact){
+ const cid=s.ctrlCharId||"self";
+ const nextAge=exact!=null?exact:(ageOfChar(cid)+delta);
+ setCharCurrentAge(cid,nextAge);
+ hud();panels();save();
+ toast(activeActorName()+" 年紀已調整為 "+zhAge(ageOfChar(cid))+"歲（"+ageOfChar(cid)+"歲）！");
+}
+if($("ageMinus5"))$("ageMinus5").addEventListener("click",()=>adjustCurrentActorAge(-5));
+if($("ageMinus1"))$("ageMinus1").addEventListener("click",()=>adjustCurrentActorAge(-1));
+if($("ageSet18"))$("ageSet18").addEventListener("click",()=>adjustCurrentActorAge(0,18));
+if($("agePlus1"))$("agePlus1").addEventListener("click",()=>adjustCurrentActorAge(1));
+if($("agePlus5"))$("agePlus5").addEventListener("click",()=>adjustCurrentActorAge(5));
+if($("ageCustomBtn"))$("ageCustomBtn").addEventListener("click",()=>{
+ const cur=ageOfChar();
+ const val=parseInt((window.prompt("請輸入「"+activeActorName()+"」的目標歲數（12～120）：",String(cur))||"").trim(),10);
+ if(!isNaN(val)&&val>=12&&val<=120)adjustCurrentActorAge(0,val);
+});
 
 let selectedSummonId="貴",summonAdvanceTurn=false;
 function renderSummonList(){
@@ -4074,9 +4137,95 @@ $("addCustomCharBtn").addEventListener("click",()=>{
  triggerSummonScene(cid);
 });
 
+function executeUsurpAbdicate(motherId, motherName, byName, childName, next){
+ const orig=nm(),when=dateText(turn);
+ const mNpc=NPCS.find(x=>x.id===motherId||x.n===motherName);
+ const mId=mNpc?mNpc.id:(motherId||"宛");
+ s.abdicated=1;
+ s.usurperName=childName||"新主";
+ s.usurperMother=motherName||orig;
+ s.post=Math.max(s.post||0,2);
+ s.endless=1;
+ s.evDone=(s.evDone||[]).filter(id=>!id.startsWith("abd_"));
+ const dynBase="大"+(motherName&&motherName!==orig?motherName.slice(0,1):"新");
+ recordDynastyChange(dynBase,"承統",motherName+"＆"+(childName||"嗣主"),"「"+motherName+"」憑子「"+(childName||"嗣主")+"」行使奪位逼退"+orig);
+ setBg("court");
+ if(mId!=="self"&&SPR[mId])showNpc(mId);else hideNpc();
+ play([
+  ["旁白","【憑子奪位・逼宮退位】"+when+"，「"+motherName+"」手抱骨肉「"+(childName||"嗣主")+"」率宗室禁軍登殿逼宮，建立「"+dynastyLabel()+"」，迫使"+orig+"退位歸家！"],
+  ["旁白","此刻你要選擇操控誰來體驗接下來的劇情？"]
+ ],()=>choose([
+  {n:"【切換操控「"+motherName+"」】以新朝太后／掌權者身分號令"+dynastyLabel(),d:"主控切換為「"+motherName+"」（日後隨時可再透過「討伐逼宮」或「換操控誰」切換）"},
+  {n:"【繼續操控「"+orig+"」】退居別院蓄勢待發，日後可發起戰爭或再次討伐逼宮！",d:"保留「"+orig+"」主控，以退位前朝尊主身分經營封地、招兵反攻"}
+ ],true,idx=>{
+  if(idx===0&&mId!=="self"){
+   s.ctrlCharId=mId;
+   s.ctrlCharName=motherName;
+   s.postRank=dynastyLabel()+"・"+motherName;
+   s.aff[mId]=Math.max(s.aff[mId]||0,80);
+  }else{
+   s.ctrlCharId="self";
+   s.ctrlCharName=orig;
+   s.postRank="退位尊主・"+orig;
+  }
+  clamp();hud();drawRoom();save();
+  play([["旁白","（政權已改朝換代為「"+dynastyLabel()+"」，目前主控為「"+activeActorName()+"」！）"]],next);
+ }));
+}
+
+function switchCtrlFlow(next){
+ const orig=nm(),when=dateText(turn);
+ const choices=[
+  {id:"self",name:orig,role:"原主角・閨閣千金／開國舊主"}
+ ];
+ const seenIds=new Set(["self"]);
+ // Add current usurper/controller if any
+ if(s.ctrlCharId&&!seenIds.has(s.ctrlCharId)){
+  seenIds.add(s.ctrlCharId);
+  choices.push({id:s.ctrlCharId,name:activeActorName(),role:"現任掌權主控"});
+ }
+ // Add notable palace/royal/custom characters
+ ["宛","賢","淑","麗","如","纓","婉","瑤","珠","醫","青","燁","泰","宇","貴","德","宸","奶","娜","薩"].forEach(id=>{
+  if(seenIds.has(id))return;
+  const p=NPCS.find(x=>x.id===id);
+  if(p){seenIds.add(id);choices.push({id:p.id,name:p.n,role:npcRole(p)||"朝堂／後宮要角"})}
+ });
+ (s.customChars||[]).forEach(cc=>{
+  if(!seenIds.has(cc.id)){seenIds.add(cc.id);choices.push({id:cc.id,name:cc.n,role:cc.role})}
+ });
+ setBg("court");
+ play([
+  ["旁白",when+"，目前主控為「"+activeActorName()+"」（國號："+dynastyLabel()+"）。請選擇要切換操控哪一位角色："]
+ ],()=>choose(choices.map(c=>({
+  n:(c.id===(s.ctrlCharId||"self")?"★【目前主控】":"【切換主控】")+c.name+"（"+zhAge(ageOfChar(c.id))+"歲）",
+  d:c.role
+ })),true,idx=>{
+  const picked=choices[idx]||choices[0];
+  s.ctrlCharId=picked.id;
+  s.ctrlCharName=picked.name;
+  if(picked.id==="self"){
+   s.postRank=s.abdicated?("退位尊主・"+orig):(dynastyLabel()+"・"+orig);
+   hideNpc();
+  }else{
+   s.post=Math.max(s.post||0,2);
+   s.endless=1;
+   s.postRank=dynastyLabel()+"・"+picked.name;
+   s.aff[picked.id]=Math.max(s.aff[picked.id]||0,70);
+   if(SPR[picked.id])showNpc(picked.id);
+  }
+  log.unshift(when+"｜【切換主控】目前操控角色切換為「"+picked.name+"」（"+dynastyLabel()+"）。");
+  clamp();hud();drawRoom();save();
+  play([["旁白","（已將操控主導權切換為「"+picked.name+"」！隨時可再次透過「換操控誰」或「討伐逼宮」更改。）"]],next);
+ }));
+}
+
 function openCoupRevoltFlow(next){
  const curActor=actor(),orig=nm(),when=dateText(turn);
- const candidates=[
+ const candidates=[];
+ if(isControllingOther()){
+  candidates.push({id:"self",name:orig,title:"前朝舊主・率舊部殺回皇城復辟改號",dyn:"大景",era:"中興",say:"江山豈容久假不歸！今日我「"+orig+"」率舊部殺回金殿，討伐逼宮、重立新朝！"});
+ }
+ candidates.push(
   {id:"宛",name:"蘇宛寧",title:"東宮正宮・率禁軍逼宮",dyn:"大蘇",era:"景明",say:"荒唐失德之局已久，今日便由本宮率東宮與禁軍逼宮，重定乾坤！"},
   {id:"賢",name:"沈清歌",title:"長樂賢妃・清流討逆",dyn:"大沈",era:"清平",say:"朝綱既亂、國政失序，名門清流與六宮同心，今日便請舊主退位、另立新朝！"},
   {id:"淑",name:"溫婉儀",title:"永和淑妃・暗香政變",dyn:"大溫",era:"永安",say:"（輕晃香爐微笑）宮牆內外皆已布妥，今日便順應天意，逼宮改朝換代吧。"},
@@ -4091,8 +4240,14 @@ function openCoupRevoltFlow(next){
   {id:"燁",name:"趙承燁",title:"大皇子・玄甲兵變逼宮",dyn:"大趙",era:"武烈",say:"（按劍沉聲）三軍將士皆願隨本王清君側、逼宮改朝，以正國法！"},
   {id:"泰",name:"趙承泰",title:"二皇子・權謀奪位逼宮",dyn:"大趙",era:"明德",say:"（輕晃玉手爐笑）局勢已熟，今日便逼宮改位，由本王來執掌這盤棋！"},
   {id:"宇",name:"趙承宇",title:"三皇子・清君側逼宮",dyn:"大趙",era:"和光",say:"（輕搖摺扇頷首）順應民心與宗室之請，今日便行逼宮大典，改朝換代！"},
-  {id:"self",name:curActor,title:"現任主控・自導自演逼宮改號",dyn:s.dynastyName==="大景"?"大新":s.dynastyName,era:"開元",say:"既然人人皆可逼宮，不如由本座親自發動逼宮、改易國號年號，重掌新朝！"}
- ];
+  {id:"貴",name:"秦瑤華",title:"外戚貴妃・矯詔逼宮",dyn:"大秦",era:"天授",say:"（嬌笑搖扇）這鳳座與龍椅，本宮早就看上了，今日便改朝換代！"},
+  {id:"宸",name:"崔明薇",title:"關隴宸妃・世家兵變逼宮",dyn:"大崔",era:"永昌",say:"（冷笑斂袖）關隴百年基業在此，今日便請舊朝退位、改立大崔！"}
+ );
+ if(!isControllingOther()){
+  const altDyn=s.dynastyName==="大景"?"大新":(s.dynastyName==="大新"?"大盛":"大華");
+  const altEra=s.dynastyEra==="永熙"?"開元":(s.dynastyEra==="開元"?"天寶":"貞觀");
+  candidates.push({id:"self",name:curActor,title:"現任主控・自導自演逼宮改號",dyn:altDyn,era:altEra,say:"既然人人皆可逼宮，不如由本座親自發動逼宮、改易國號年號，重掌新朝！"});
+ }
  const extraCustom=(s.customChars||[]).map(cc=>({
   id:cc.id,name:cc.n,title:cc.role+"・起兵逼宮",dyn:"大"+cc.n.slice(0,1),era:"新元",
   say:"（神色堅定）今日便由"+cc.n+"領軍逼宮，改朝換代、重立新朝！"
@@ -4100,32 +4255,50 @@ function openCoupRevoltFlow(next){
  const pool=candidates.concat(extraCustom);
  setBg("court");
  play([
-  ["旁白","【天下動盪・人人皆可討伐逼宮】"+when+"，朝野上下暗流湧動——"+curActor+"（前朝主位："+orig+"）治下，各方勢力、皇室宗親、後宮妃嬪與江湖豪傑皆可隨時發動「討伐逼宮・改朝換代」！"],
-  ["旁白","請選擇這場「討伐逼宮」由誰領軍發動，以及要建立哪個新朝與主控身分："]
+  ["旁白","【天下動盪・人人皆可討伐逼宮】"+when+"，朝野上下暗流湧動——目前「"+dynastyLabel()+"」（主控："+curActor+"）治下，各方勢力、皇室宗親、後宮妃嬪與江湖豪傑皆可隨時發動「討伐逼宮・改朝換代」！"],
+  ["旁白","請選擇這場「討伐逼宮」由誰領軍發動（每次逼宮皆可再次更換主控與改朝換代）："]
  ],()=>choose(pool.map(c=>({
-  n:c.id==="self"?("【由我 "+c.name+" 親自逼宮改朝】"):("【"+c.name+"】起兵討伐逼宮"),
-  d:c.title+"｜新國號「"+c.dyn+"・"+c.era+"朝」｜逼宮後切換主控為「"+c.name+"」"
+  n:(c.id===(s.ctrlCharId||"self"))?("【由現任 "+c.name+"（"+zhAge(ageOfChar(c.id))+"歲）親自改號重立】"):("【"+c.name+"（"+zhAge(ageOfChar(c.id))+"歲）】起兵討伐逼宮"),
+  d:c.title+"｜預設新朝「"+c.dyn+"・"+c.era+"朝」｜切換後顯示該角色獨立年紀"
  })),true,idx=>{
   const picked=pool[idx]||pool[0];
-  s.abdicated=1;
-  s.usurperName=picked.name;
-  s.usurperMother=picked.name;
-  s.ctrlCharId=picked.id;
-  s.ctrlCharName=picked.name;
-  s.post=Math.max(s.post||0,2);
-  s.endless=1;
-  s.evDone=(s.evDone||[]).filter(id=>!id.startsWith("abd_"));
-  recordDynastyChange(picked.dyn,picked.era,picked.name,"「"+picked.name+"」發動討伐逼宮，逼退前局並改朝換代");
-  s.postRank=dynastyLabel()+"・"+picked.name;
-  if(picked.id!=="self")s.aff[picked.id]=Math.max(s.aff[picked.id]||0,75);
-  s.$+=1200;s.緣+=8;s.智+=6;s.體+=6;
-  clamp();hud();drawRoom();save();
-  if(picked.id!=="self"&&SPR[picked.id])showNpc(picked.id);else hideNpc();
-  play([
-   ["旁白","【逼宮成功・改朝換代】禁軍與各方勢力倒戈相向，「"+picked.name+"」成功逼宮掌權，正式建立「"+dynastyLabel()+"」！"],
-   ["女兒",picked.say,bounce],
-   ["旁白","（政權已改朝換代為「"+dynastyLabel()+"」，目前操控主導權已切換為「"+picked.name+"」，賞銀 +1200 文！）"]
-  ],next);
+  const altEra2=s.dynastyEra===picked.era?(picked.era+"新"):picked.era;
+  choose([
+   {n:"【確認改朝並切換主控為「"+picked.name+"」】建立「"+picked.dyn+"・"+altEra2+"朝」",d:"立即改朝換代並切換主控為「"+picked.name+"」（日後隨時可再被他人或自己討伐改朝！）"},
+   {n:"【自訂新國號與年號】由「"+picked.name+"」領軍逼宮並輸入專屬國號／年號",d:"自行命名新朝國號與年號，並切換主控為「"+picked.name+"」"},
+   {n:"【改朝換代但維持目前主控「"+curActor+"」】退居別院觀望新朝",d:"政權改為「"+picked.dyn+"・"+altEra2+"朝」（新主："+picked.name+"），但繼續操控「"+curActor+"」"}
+  ],true,modeIdx=>{
+   let finalDyn=picked.dyn,finalEra=altEra2,keepCurCtrl=(modeIdx===2);
+   if(modeIdx===1){
+    const dIn=(window.prompt("請輸入新朝國號（例如：大漢、大唐、大明、大楚）：",picked.dyn)||"").trim();
+    const eIn=(window.prompt("請輸入新朝年號（例如：貞觀、永樂、洪武、天啟）：",altEra2)||"").trim();
+    if(dIn)finalDyn=dIn.slice(0,8);
+    if(eIn)finalEra=eIn.slice(0,8);
+   }
+   s.abdicated=1;
+   s.usurperName=picked.name;
+   s.usurperMother=picked.name;
+   if(!keepCurCtrl){
+    s.ctrlCharId=picked.id;
+    s.ctrlCharName=picked.name;
+   }
+   s.post=Math.max(s.post||0,2);
+   s.endless=1;
+   s.evDone=(s.evDone||[]).filter(id=>!id.startsWith("abd_"));
+   recordDynastyChange(finalDyn,finalEra,picked.name,"「"+picked.name+"」發動討伐逼宮，逼退前主「"+curActor+"」並改朝換代");
+   s.postRank=dynastyLabel()+"・"+activeActorName();
+   if(picked.id!=="self")s.aff[picked.id]=Math.max(s.aff[picked.id]||0,75);
+   s.$+=1200;s.緣+=8;s.智+=6;s.體+=6;
+   clamp();hud();drawRoom();save();
+   if(isControllingOther()&&SPR[s.ctrlCharId])showNpc(s.ctrlCharId);
+   else if(picked.id!=="self"&&SPR[picked.id])showNpc(picked.id);
+   else hideNpc();
+   play([
+    ["旁白","【逼宮成功・改朝換代】禁軍與各方勢力倒戈相向，「"+picked.name+"」成功逼宮掌權，正式建立「"+dynastyLabel()+"」！"],
+    ["女兒",picked.say,bounce],
+    ["旁白","（政權已改朝換代為「"+dynastyLabel()+"」，目前操控主導權為「"+activeActorName()+"」，賞銀 +1200 文！日後任何時候皆可再次發動「討伐逼宮」改朝換代。）"]
+   ],next);
+  });
  }));
 }
 
