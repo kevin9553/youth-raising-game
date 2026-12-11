@@ -3024,7 +3024,7 @@ function favPavilionFlow(next){
  }
  opts.push({n:"賞賜珠寶錦衣予別院眾男寵",d:"花 300 文，所有男寵好感 +10、人緣 +8",act:"gift"});
  
- play([
+play([
  ["旁白",when+"，"+n+"忙完朝堂與後宮政務，換上輕便華服步入專為自己修建的「攬月別院」。"],
  ["旁白",recruited.length?"別院內薰香嫋嫋、絲竹悅耳，已納入帳下的 "+recruited.length+" 位絕色男寵早已候在廊下，眼波流轉地迎了上來。":"別院內雕梁畫棟、紅紗輕垂，管事正捧著幾位傾城美男子的畫卷前來請示。"]
  ],()=>choose(opts.map(o=>({n:o.n,d:o.d})),true,k=>{
@@ -3689,24 +3689,39 @@ function spawnOffspringFromPlay(byWho, byName, target, next){
  }));
 }
 
-function hongPunishTrigger(targetId, actorLabel, next){
+function hongPunishTrigger(targetId, actorLabel, next, onSubdue){
  if(targetId!=="纓")return false;
  const n=actor(),when=dateText(turn);
  setBg("drill");showNpc("纓");
  play([
- ["旁白","【紅纓暴怒・打出房杖！】帳簾剛掀開，提著紅纓長槍的大皇子寵妃「霍紅纓」已寒光一閃、槍桿橫掃而出，當場震飛"+actorLabel+"的酒杯！"],
- ["纓","（柳眉倒豎、英姿煞氣逼人，紅纓槍尖直指帳前）好大的狗膽！本妃乃鎮守邊關的紅纓女將，豈容你們這兩個小混帳在暖帳裡褻玩？給本妃滾出來領「房杖」軍法！"],
- ["旁白","砰！砰！砰！霍紅纓親執軍棍與紅纓槍桿，把"+actorLabel+"狠狠打出暖房、重責二十房杖，打得兩人抱頭鼠竄、連連討饒！"]
- ],()=>{
+ ["旁白","【紅纓拔槍・反抗交鋒】帳簾剛掀開，提著紅纓長槍的大皇子寵妃「霍紅纓」已寒光一閃、槍桿橫掃而出，欲震飛"+actorLabel+"的酒杯！"],
+ ["纓","（柳眉倒豎、英姿煞氣逼人，紅纓槍尖直指帳前）好大的狗膽！本妃乃鎮守邊關的紅纓女將，豈容你們在暖帳裡褻玩？"]
+ ],()=>choose([
+ {n:"【紅纓抵抗成功・打出房杖】紅纓槍法神勇，狠狠打出暖房並重責二十房杖",d:"霍紅纓好感 -25、大皇子好感 -15、疲勞 +15、武藝 +6"},
+ {n:"【紅纓抵抗失敗・卸甲制伏】遭"+actorLabel+"聯手扣住長槍與雙腕，反被按入暖帳玩弄吃奶！",d:"紅纓女將力竭失守、羞憤承歡！好感 +26、疲勞 -28、武藝 +8，照常進入暖帳玩弄吃奶（可生子奪位）！"}
+ ],true,k=>{
+ if(k===0){
  s.壓+=15;s.體+=6;s.aff.纓=Math.max(0,(s.aff.纓||0)-25);s.aff.燁=Math.max(0,(s.aff.燁||0)-15);
  if(s.post===2)s.gov.a+=4;
- log.unshift(when+"｜暖帳挑到「霍紅纓」，遭紅纓女將暴怒打出房杖（霍紅纓好感 -25、大皇子好感 -15、疲勞 +15、武藝 +6）！");
+ log.unshift(when+"｜暖帳挑到「霍紅纓」，遭紅纓女將抵抗成功並暴怒打出房杖（霍紅纓好感 -25、大皇子好感 -15、疲勞 +15、武藝 +6）！");
  clamp();hud();save();
  play([
+ ["旁白","砰！砰！砰！霍紅纓親執軍棍與紅纓槍桿，把"+actorLabel+"狠狠打出暖房、重責二十房杖，打得兩人抱頭鼠竄、連連討饒！"],
  ["女兒","（掩唇失笑，連忙擺手勸架）紅纓姐姐息怒！這兩個小冤家皮癢欠揍，該打、該打！",bounce],
- ["旁白","（挑到霍紅纓觸發「打出房杖」！霍紅纓好感 -25、大皇子趙承燁好感 -15、疲勞 +15、武藝 +6）"]
+ ["旁白","（霍紅纓抵抗成功・觸發「打出房杖」！霍紅纓好感 -25、大皇子趙承燁好感 -15、疲勞 +15、武藝 +6）"]
  ],next);
- });
+ }else{
+ setBg("bedchamber");
+ s.aff.纓=Math.max(0,(s.aff.纓||0)+18);s.體+=6;
+ log.unshift(when+"｜「霍紅纓」拔槍抵抗失敗！遭"+actorLabel+"奪下紅纓長槍、卸去玄甲制伏按入暖帳玩弄吃奶！");
+ clamp();hud();save();
+ play([
+ ["旁白","【紅纓抵抗失敗・卸甲制伏】霍紅纓雖槍法凌厲，卻不敵"+actorLabel+"早有防備、同時欺身而上！紅纓長槍「哐當」一聲被挑落在地，緊接著暗紅玄甲與束胸戰袍被層層卸下，這位平日在沙場威風凜凜的紅纓女將竟被反扣雙腕、狠狠按倒在紅紗暖帳軟榻上！"],
+ ["纓","（高馬尾散落香肩，雙頰緋紅、咬緊下唇又羞又怒地掙扎）唔……放開本妃！你們竟敢以下犯上……別、別碰那裡……！"],
+ ["女兒","（倚在鳳榻邊輕搖團扇含笑）紅纓姐姐平日舞刀弄槍慣了，今晚便好好領教一下暖帳裡的溫柔滋味吧～",bounce]
+ ],()=>{if(onSubdue)onSubdue();else next()});
+ }
+ }));
  return true;
 }
 
@@ -3727,11 +3742,11 @@ function playBastardAndCrownFlow(next, atHome){
  ["女兒","（倚在鳳榻上輕搖團扇含笑）今晚便由"+cName+"與"+bName+"同時作樂——要挑哪位美人，還是連本宮／哀家自己都不放過？",bounce]
  ],()=>choose(femaleTargets.map(p=>({
  n:p.id==="self"?p.n:(p.n+"（好感 "+(s.aff[p.id]||0)+"）"),
- d:p.id==="self"?p.role:(p.id==="纓"?"⚠ 大皇子寵妃・紅纓女將（挑她會暴怒打出房杖！）":(npcRole(p)||"後宮佳人"))
+ d:p.id==="self"?p.role:(p.id==="纓"?"大皇子寵妃・紅纓女將（可選抵抗成功打出房杖，或抵抗失敗卸甲制伏玩弄吃奶！）":(npcRole(p)||"後宮佳人"))
  })),true,tIdx=>{
  const target=femaleTargets[tIdx];
  const tid=target.id;
- if(hongPunishTrigger(tid,"太子「"+cName+"」與庶出「"+bName+"」",next))return;
+ const proceedPlay1=()=>{
  const isSelf=tid==="self";
  const tName=isSelf?n:target.n;
  if(!isSelf)showNpc(tid);else hideNpc();
@@ -3820,6 +3835,9 @@ function playBastardAndCrownFlow(next, atHome){
  ["旁白",isSelf?("（庶子與皇子連"+n+"都不放過，一同玩弄吃奶完成！疲勞大減、才藝與人緣暴增！）"):("（太子「"+cName+"」與庶出「"+bName+"」同時玩弄「"+tName+"」完成，"+tName+"好感大幅提升！）")]
  ],afterStep);
  });
+ };
+ if(hongPunishTrigger(tid,"太子「"+cName+"」與庶出「"+bName+"」",next,proceedPlay1))return;
+ proceedPlay1();
  }));
 }
 
@@ -3845,11 +3863,11 @@ function playSuckAnyFlow(next, atHome){
  if(whoIdx===2&&!s.favChild){s.favChild=1;s.favChildName=bName;s.favChildDad="謝清弦";s.favChildGrown=1;s.favChildJob="攬月別院少主"}
  choose(femaleTargets.map(p=>({
  n:p.id==="self"?p.n:(p.n+"（好感 "+(s.aff[p.id]||0)+"）"),
- d:p.id==="self"?p.role:(p.id==="纓"?"⚠ 大皇子寵妃・紅纓女將（挑她會暴怒打出房杖！）":(npcRole(p)||"後宮佳人"))
+ d:p.id==="self"?p.role:(p.id==="纓"?"大皇子寵妃・紅纓女將（可選抵抗成功打出房杖，或抵抗失敗卸甲制伏玩弄吃奶！）":(npcRole(p)||"後宮佳人"))
  })),true,idx=>{
  const p=femaleTargets[idx];
  const id=p.id;
- if(hongPunishTrigger(id,actor,next))return;
+ const proceedPlay2=()=>{
  const isSelf=id==="self";
  const tName=isSelf?n:p.n;
  if(!isSelf)showNpc(id);else hideNpc();
@@ -3921,6 +3939,9 @@ function playSuckAnyFlow(next, atHome){
  ["旁白",isSelf?("（"+actor+"連"+n+"都不放過，玩弄吃奶完成！疲勞大減、才藝與人緣提升！）"):("（"+tName+"好感大幅提升、疲勞大減！）")]
  ],afterStep);
  });
+ };
+ if(hongPunishTrigger(id,actor,next,proceedPlay2))return;
+ proceedPlay2();
  });
  }));
 }
