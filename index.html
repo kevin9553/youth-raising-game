@@ -175,7 +175,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 <div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 45</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
 <div class="panel" id="pSave"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>存檔與讀檔</h3><p class="muted">遊戲每月會自動存檔；您也可以手動存入下方欄位，或匯出存檔檔備份。</p><div class="slots" id="slots"></div><h4>檔案備份（跨裝置／換資料夾用）</h4><div class="sio"><button class="btn" id="expSave">匯出存檔 (.json)</button><button class="btn ghost" id="impSaveBtn">匯入存檔 (.json)</button><input type="file" id="impSave" accept=".json,application/json" hidden></div></div></div>
 <div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field" id="lustQuickBox" style="gap:8px"><button class="sbtn" id="trigLust1" type="button">立即啟動：昏君強召玩弄妃子</button><button class="sbtn load" id="trigLust2" type="button">立即引爆：太子怒殺昏君・監國</button><button class="sbtn" id="trigNewEmp" type="button" style="background:#5b3a8a;border-color:#d9a84a">無盡模式：新太子登基／新帝昏君切換</button><button class="sbtn" id="trigSummonSet" type="button" style="background:#8c3b9c;border-color:#d9a84a">隨時召喚並新增角色</button><button class="sbtn load" id="trigBastardCrown" type="button" style="background:#9d2458;border-color:#d9a84a">太子＋庶出・同時玩弄吃奶</button><button class="sbtn load" id="trigCoupRevolt" type="button" style="background:#9e1b24;border-color:#d9a84a">討伐逼宮・改朝換代（獻貢美人）</button></div><div class="field" style="gap:6px"><label>主控年齡</label><button class="sbtn" id="ageMinus5" type="button">-5歲</button><button class="sbtn" id="ageMinus1" type="button">-1歲</button><button class="sbtn" id="ageSet18" type="button">設為18歲</button><button class="sbtn" id="agePlus1" type="button">+1歲</button><button class="sbtn" id="agePlus5" type="button">+5歲</button><button class="sbtn load" id="ageCustomBtn" type="button">自訂歲數</button></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
-<div class="panel" id="pSummon"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>隨時召喚並新增角色</h3><p class="muted">選擇要立即召喚登場的角色（可傳召皇室、後宮妃嬪、進貢美人、選秀新秀或男寵進行互動），或於下方新增自訂角色加入名錄！</p><div class="field" style="gap:6px"><select id="sumCat" style="font:15px 'LXGW WenKai TC',serif;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="all">全部角色</option><option value="harem">後宮妃嬪＆進貢美人</option><option value="royal">皇室＆皇子</option><option value="fav">攬月別院男寵</option><option value="jianghu">江湖＆市井故友</option><option value="custom">自訂新增角色</option></select><button class="sbtn load" id="doSummonNow" type="button">立即召喚互動</button></div><div class="items" id="sumList" style="max-height:240px;overflow-y:auto;margin:8px 0"></div><h4>＋ 新增自訂角色</h4><div class="field"><input id="newCharName" maxlength="10" placeholder="角色姓名（如：蘇奶娘）"><select id="newCharRole" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="新朝進貢絕色美人">新朝進貢絕色美人</option><option value="幼帝選秀新納乳娘">幼帝選秀新納乳娘</option><option value="後宮新晉寵妃">後宮新晉寵妃</option><option value="皇子府側妃">皇子府側妃</option><option value="攬月別院新男寵">攬月別院新男寵</option><option value="江湖神祕客卿">江湖神祕客卿</option></select><select id="newCharLook" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="韓">立繪：朝鮮進貢碧玉宮裝</option><option value="波">立繪：波斯進貢緋金紗衣</option><option value="蓮貢">立繪：江南進貢煙藍蓮裙</option><option value="海">立繪：南海進貢孔雀藍琵琶</option><option value="奶">立繪：御前乳娘粉紗裝</option><option value="娜">立繪：西域紅衣舞姬裝</option><option value="薩">立繪：絲路外邦琵琶美人裝</option><option value="婉">立繪：江知婉眼鏡青衫裝</option><option value="瑤">立繪：沈清瑤紫衣修史官裝</option><option value="珠">立繪：顧明珠寶藍樓主裝</option><option value="醫">立繪：蘇婉清青瓷醫史裝</option><option value="幼">立繪：新朝幼帝黑金龍袍</option><option value="貴">立繪：明豔貴妃裝</option><option value="德">立繪：溫婉粉白宮裝</option><option value="麗">立繪：西域金飾舞衣</option><option value="宛">立繪：清雅白蓮宮裝</option><option value="淑">立繪：淡紫香爐宮裝</option><option value="賢">立繪：翠綠玉笛宮裝</option><option value="如">立繪：紅紫花魁宮裝</option><option value="纓">立繪：紅纓女將鎧甲</option><option value="弦">立繪：清冷琴師男寵</option><option value="梟">立繪：精壯護衛男寵</option><option value="迦">立繪：西域舞郎男寵</option><option value="塵">立繪：風流才子男寵</option></select><button class="btn" id="addCustomCharBtn" type="button">新增並立即召喚</button></div></div></div>
+<div class="panel" id="pSummon"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>隨時召喚並新增角色</h3><p class="muted">選擇要立即召喚登場的角色（可傳召皇室、後宮妃嬪、進貢美人、選秀新秀或男寵進行互動），或於下方新增自訂角色加入名錄！</p><div class="field" style="gap:6px"><select id="sumCat" style="font:15px 'LXGW WenKai TC',serif;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="all">全部角色</option><option value="harem">後宮妃嬪＆進貢美人</option><option value="royal">皇室＆皇子</option><option value="fav">攬月別院男寵</option><option value="jianghu">江湖＆市井故友</option><option value="custom">自訂新增角色</option></select><button class="sbtn load" id="doSummonNow" type="button">立即召喚互動</button></div><div class="items" id="sumList" style="max-height:240px;overflow-y:auto;margin:8px 0"></div><h4>＋ 新增自訂角色</h4><div class="field"><input id="newCharName" maxlength="10" placeholder="角色姓名（如：蘇奶娘）"><select id="newCharRole" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="新朝進貢絕色美人">新朝進貢絕色美人</option><option value="幼帝選秀新納乳娘">幼帝選秀新納乳娘</option><option value="後宮新晉寵妃">後宮新晉寵妃</option><option value="皇子府側妃">皇子府側妃</option><option value="攬月別院新男寵">攬月別院新男寵</option><option value="攬月別院新妃嬪">攬月別院新妃嬪</option><option value="江湖神祕客卿">江湖神祕客卿</option></select><select id="newCharLook" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="韓">立繪：朝鮮進貢碧玉宮裝</option><option value="波">立繪：波斯進貢緋金紗衣</option><option value="蓮貢">立繪：江南進貢煙藍蓮裙</option><option value="海">立繪：南海進貢孔雀藍琵琶</option><option value="奶">立繪：御前乳娘粉紗裝</option><option value="娜">立繪：西域紅衣舞姬裝</option><option value="薩">立繪：絲路外邦琵琶美人裝</option><option value="婉">立繪：江知婉眼鏡青衫裝</option><option value="瑤">立繪：沈清瑤紫衣修史官裝</option><option value="珠">立繪：顧明珠寶藍樓主裝</option><option value="醫">立繪：蘇婉清青瓷醫史裝</option><option value="幼">立繪：新朝幼帝黑金龍袍</option><option value="貴">立繪：明豔貴妃裝</option><option value="德">立繪：溫婉粉白宮裝</option><option value="麗">立繪：西域金飾舞衣</option><option value="宛">立繪：清雅白蓮宮裝</option><option value="淑">立繪：淡紫香爐宮裝</option><option value="賢">立繪：翠綠玉笛宮裝</option><option value="如">立繪：紅紫花魁宮裝</option><option value="纓">立繪：紅纓女將鎧甲</option><option value="弦">立繪：清冷琴師男寵</option><option value="梟">立繪：精壯護衛男寵</option><option value="迦">立繪：西域舞郎男寵</option><option value="塵">立繪：風流才子男寵</option></select><button class="btn" id="addCustomCharBtn" type="button">新增並立即召喚</button></div></div></div>
 <div class="panel" id="pFin"><div class="sheet endcard" id="endcard"></div></div>
 <script>
 {
@@ -442,7 +442,7 @@ let s,turn,sick,log,festDone,hop=false,typer=0;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fresh(){clearCustomChars();s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,宛:0,奶:0,娜:0,薩:0,婉:0,瑤:0,珠:0,醫:0,韓:0,波:0,蓮貢:0,海:0,幼:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,consortsMet:0,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cpEv:0,cpRevenge:0,storyLastT:-3,empMode:"auto",empChecked:0,favs:[],favLv:{弦:0,梟:0,迦:0,塵:0},favChild:0,favChildName:"",favChildDad:"",favChildGrown:0,favChildJob:"",princeChild:0,princeChildName:"",bastardChildCnt:0,offspringList:[],fleetLv:0,scholarSecrets:0,bankVault:0,herbElixir:0,mileDone:[],age60Done:0,lustFury:0,abdicated:0,usurperName:"",usurperMother:"",ctrlCharId:"self",ctrlCharName:"",dynastyName:"大景",dynastyEra:"永熙",dynastyChanged:0,regimeHistory:[],tributeList:[],fiefs:[],warCount:0,charAges:{},dynastyStartTurn:0,newEmp:0,newEmpMode:"auto",newEmpFury:0,customChars:[],cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,empMode:s.empMode||"auto",ts:Date.now(),ends:seen()}}
-function applyState(d){if(!d||!d.s||!d.s.aff)return false;clearCustomChars();({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","貴","德","宸","宇","燁","纓","泰","宛"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.consortsMet==null)s.consortsMet=0;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(s.empArc==null)s.empArc=0;if(s.empArcT==null)s.empArcT=-1;if(s.vassal==null)s.vassal=0;if(s.hongEv==null)s.hongEv=0;if(s.cpEv==null)s.cpEv=0;if(s.cpRevenge==null)s.cpRevenge=0;if(s.storyLastT==null)s.storyLastT=-3;if(!s.empMode)s.empMode=d.empMode||"auto";if(s.empChecked==null)s.empChecked=0;if(!Array.isArray(s.favs))s.favs=[];if(!s.favLv)s.favLv={弦:0,梟:0,迦:0,塵:0};if(s.favChild==null)s.favChild=0;if(!s.favChildName)s.favChildName="";if(!s.favChildDad)s.favChildDad="";if(s.favChildGrown==null)s.favChildGrown=0;if(!s.favChildJob)s.favChildJob="";if(s.princeChild==null)s.princeChild=0;if(!s.princeChildName)s.princeChildName="";if(s.bastardChildCnt==null)s.bastardChildCnt=0;if(!Array.isArray(s.offspringList))s.offspringList=[];if(s.fleetLv==null)s.fleetLv=0;if(s.scholarSecrets==null)s.scholarSecrets=0;if(s.bankVault==null)s.bankVault=0;if(s.herbElixir==null)s.herbElixir=0;if(!Array.isArray(s.mileDone))s.mileDone=[];if(s.age60Done==null)s.age60Done=0;if(s.abdicated==null)s.abdicated=0;if(!s.usurperName)s.usurperName="";if(!s.usurperMother)s.usurperMother="";if(!s.ctrlCharId)s.ctrlCharId="self";if(!s.ctrlCharName)s.ctrlCharName="";if(!Array.isArray(s.fiefs))s.fiefs=[];if(s.warCount==null)s.warCount=0;if(s.lustFury==null)s.lustFury=0;if(s.newEmp==null)s.newEmp=0;if(!s.newEmpMode)s.newEmpMode="auto";if(s.newEmpFury==null)s.newEmpFury=0;if(!s.dynastyName)s.dynastyName="大景";if(!s.dynastyEra)s.dynastyEra="永熙";if(s.dynastyChanged==null)s.dynastyChanged=0;if(!Array.isArray(s.regimeHistory))s.regimeHistory=[];if(!Array.isArray(s.tributeList))s.tributeList=[];if(!s.charAges)s.charAges={};if(s.dynastyStartTurn==null)s.dynastyStartTurn=0;if(!Array.isArray(s.customChars))s.customChars=[];for(const k of["弦","梟","迦","塵","奶","娜","薩","婉","瑤","珠","醫","韓","波","蓮貢","海","幼"])if(s.aff[k]==null)s.aff[k]=0;s.customChars.forEach(cc=>{if(s.aff[cc.id]==null)s.aff[cc.id]=30;if(!NPCS.find(x=>x.id===cc.id)){NPCS.push({id:cc.id,n:cc.n,role:cc.role,c:cc.c||"#9a3b6b",lines:[],custom:1});SPR[cc.id]=SPR[cc.look]||SPR.貴}});if($("empMode"))$("empMode").value=s.empMode;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
+function applyState(d){if(!d||!d.s||!d.s.aff)return false;clearCustomChars();({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","貴","德","宸","宇","燁","纓","泰","宛"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.consortsMet==null)s.consortsMet=0;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(s.empArc==null)s.empArc=0;if(s.empArcT==null)s.empArcT=-1;if(s.vassal==null)s.vassal=0;if(s.hongEv==null)s.hongEv=0;if(s.cpEv==null)s.cpEv=0;if(s.cpRevenge==null)s.cpRevenge=0;if(s.storyLastT==null)s.storyLastT=-3;if(!s.empMode)s.empMode=d.empMode||"auto";if(s.empChecked==null)s.empChecked=0;if(!Array.isArray(s.favs))s.favs=[];if(!s.favLv)s.favLv={弦:0,梟:0,迦:0,塵:0,韓:0,波:0,蓮貢:0,海:0};if(s.favChild==null)s.favChild=0;if(!s.favChildName)s.favChildName="";if(!s.favChildDad)s.favChildDad="";if(s.favChildGrown==null)s.favChildGrown=0;if(!s.favChildJob)s.favChildJob="";if(s.princeChild==null)s.princeChild=0;if(!s.princeChildName)s.princeChildName="";if(s.bastardChildCnt==null)s.bastardChildCnt=0;if(!Array.isArray(s.offspringList))s.offspringList=[];if(s.fleetLv==null)s.fleetLv=0;if(s.scholarSecrets==null)s.scholarSecrets=0;if(s.bankVault==null)s.bankVault=0;if(s.herbElixir==null)s.herbElixir=0;if(!Array.isArray(s.mileDone))s.mileDone=[];if(s.age60Done==null)s.age60Done=0;if(s.abdicated==null)s.abdicated=0;if(!s.usurperName)s.usurperName="";if(!s.usurperMother)s.usurperMother="";if(!s.ctrlCharId)s.ctrlCharId="self";if(!s.ctrlCharName)s.ctrlCharName="";if(!Array.isArray(s.fiefs))s.fiefs=[];if(s.warCount==null)s.warCount=0;if(s.lustFury==null)s.lustFury=0;if(s.newEmp==null)s.newEmp=0;if(!s.newEmpMode)s.newEmpMode="auto";if(s.newEmpFury==null)s.newEmpFury=0;if(!s.dynastyName)s.dynastyName="大景";if(!s.dynastyEra)s.dynastyEra="永熙";if(s.dynastyChanged==null)s.dynastyChanged=0;if(!Array.isArray(s.regimeHistory))s.regimeHistory=[];if(!Array.isArray(s.tributeList))s.tributeList=[];if(!s.charAges)s.charAges={};if(s.dynastyStartTurn==null)s.dynastyStartTurn=0;if(!Array.isArray(s.customChars))s.customChars=[];for(const k of["弦","梟","迦","塵","奶","娜","薩","婉","瑤","珠","醫","韓","波","蓮貢","海","幼"])if(s.aff[k]==null)s.aff[k]=0;s.customChars.forEach(cc=>{if(s.aff[cc.id]==null)s.aff[cc.id]=30;if(!NPCS.find(x=>x.id===cc.id)){NPCS.push({id:cc.id,n:cc.n,role:cc.role,c:cc.c||"#9a3b6b",lines:[],custom:1});SPR[cc.id]=SPR[cc.look]||SPR.貴}});if($("empMode"))$("empMode").value=s.empMode;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
 function save(){try{localStorage.setItem("raise2",JSON.stringify(packState()))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem("raise2"));return applyState(d)}catch(e){}return false}
 function slotKey(i){return"raise2_slot_"+i}
@@ -765,13 +765,13 @@ function panels(){
  const gHtml=s.post===2?`<h4>國政指標</h4>`+[["t","國庫","#b8860b","庫"],["p","民心","#3f8f6e","民"],["a","軍威","#8a3a3a","軍"]].map(([k,n,c,g])=>`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${s.gov[k]}%;background:${c}"></i></span><span class="num">${s.gov[k]}</span></div>`).join(""):"";
  const prHtml=s.prince>=2?`<h4>親生皇子・${esc(s.prName)}${s.prince===3?(s.empArc>=2?"（東宮幼儲・小太子）":"（東宮皇太子）"):""}</h4>`+[["智","才智","#3a6ea5","智"],["武","武藝","#8a3a3a","武"],["德","仁德","#3f8f6e","德"]].map(([k,n,c,g])=>`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${Math.min(100,s.prS[k])}%;background:${c}"></i></span><span class="num">${s.prS[k]}</span></div>`).join(""):"";
  const extraOffspringHtml=(s.offspringList&&s.offspringList.length)?s.offspringList.map((o,idx)=>`<div class="npc"><span class="glyph" style="background:${o.byWho==="crown"?"#b8860b":"#9d2458"}">${o.byWho==="crown"?"儲":"嗣"}</span><span><b>${esc(o.childName)}（${esc(o.gender)}・生母：${esc(o.motherName)} × ${esc(o.byName)}）</b><small>${o.usurped?"★ 已發動奪位・逼退前主登基":o.grown?("已長大成才・"+esc(o.job)):("於"+esc(o.bornWhen||"暖閣")+"玩弄成孕誕下，生母有權決定是否奪位")}</small></span><button class="sbtn load" data-usurp="${idx}" type="button" style="padding:4px 8px;min-height:30px;font-size:12px">${o.usurped?"再次擁立":"行使奪位逼退"}</button></div>`).join(""):(s.princeChild>=1&&s.princeChildName?`<div class="npc"><span class="glyph" style="background:#b8860b">儲</span><span><b>皇太子子嗣・${esc(s.princeChildName)}</b><small>由皇太子暖帳玩弄所出，皇室添丁</small></span><span class="hearts"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>`:"");
- const favChildRow=((s.favChild>=1&&s.favChildName)?`<div class="npc"><span class="glyph" style="background:#b83b7a">庶</span><span><b>別院庶子・${esc(s.favChildName)}（生父：${esc(s.favChildDad||"別院男寵")}${s.favChildGrown?"・"+esc(s.favChildJob):""}）</b><small>${s.favChildGrown?"已拜師學成絕技、成為母后得力臂助":"養於攬月別院的聰慧小公子，才藝與人緣兼修"}</small></span><span class="hearts"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>`:"")+extraOffspringHtml;
+ const favChildRow=((s.favChild>=1&&s.favChildName)?`<div class="npc"><span class="glyph" style="background:#b83b7a">庶</span><span><b>別院庶子・${esc(s.favChildName)}（生父：${esc(s.favChildDad||"別院男寵")}${s.favChildGrown?"・"+esc(s.favChildJob):""}）</b><small>${s.favChildGrown?"已拜師學成絕技、成為"+parentTitle()+"得力臂助":"養於攬月別院的聰慧小公子，才藝與人緣兼修"}</small></span><span class="hearts"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>`:"")+extraOffspringHtml;
  const secretBadges=[];if(s.scholarSecrets)secretBadges.push("《野史秘錄》×"+s.scholarSecrets);if(s.bankVault)secretBadges.push("江南地下錢莊 Lv."+s.bankVault);if(s.herbElixir)secretBadges.push("合歡百草丹×"+s.herbElixir);if(s.fleetLv)secretBadges.push("萬國海貿船隊 Lv."+s.fleetLv);
  const favHtml=(s.favs&&s.favs.length)?`<h4>攬月別院・${favLabel()}名錄（已納 ${s.favs.length} / ${Math.max(4,s.favs.length)} 位）</h4>`+s.favs.map(k=>{const p=NPCS.find(x=>x.id===k);if(!p)return"";const lv=s.favLv[k]||1;return`<div class="npc"><span class="glyph" style="background:${p.c}">${esc((p.custom?p.n:k).slice(0,1))}</span><span><b>${esc(p.n)}（寵愛 Lv.${lv}）</b><small>${esc(npcRole(p))}</small></span><span class="hearts">${[20,40,60,80,100].map(t=>`<i class="${s.aff[k]>=t?"on":s.aff[k]>=t-10?"half":""}"></i>`).join("")}</span></div>`}).join("")+favChildRow:"";
  const mileList=[
  {id:"m_gov",n:"盛世霸業：國庫、民心、軍威皆達 90 以上",ok:s.gov.t>=90&&s.gov.p>=90&&s.gov.a>=90},
  {id:"m_vassal",n:"萬番來朝：統領番地達 5 處以上",ok:(s.vassal||0)>=5},
- {id:"m_fav",n:"攬月群芳：納養全部 4 位絕色男寵面首",ok:(s.favs||[]).length>=4},
+ {id:"m_fav",n:"攬月群芳：納養全部 4 位絕色"+(ctrlIsMale()?"妃嬪":"男寵面首"),ok:(s.favs||[]).length>=4},
  {id:"m_wealth",n:"富可敵國：家中銀錢累積達 20,000 文",ok:s.$>=20000},
  {id:"m_stat",n:"千古奇女子：學識、武藝、才藝、人緣皆達 180",ok:s.智>=180&&s.體>=180&&s.藝>=180&&s.緣>=180}
  ];
@@ -3004,51 +3004,63 @@ function lustPlayFlow(next){
 function favPavilionFlow(next){
  const n=activeActorName(),when=dateText(turn);
  setBg("bedchamber");
- const ALL_FAVS=[
+ const MALE_FAVS=[
  {id:"弦",name:"謝清弦・清冷琴師面首",desc:"前朝樂府首席琴師，衣襟微敞、指撫古琴，音律與風情皆絕",cost:400,stat:"藝"},
  {id:"梟",name:"夜梟・精壯貼身護衛面首",desc:"玄紅武服敞胸、劍眉星目，白日貼身護駕、夜裡寸步不離",cost:400,stat:"體"},
  {id:"迦",name:"迦樓羅・妖嬈西域舞郎面首",desc:"絲路王族出身，寶藍金飾、腰肢柔韌，手鼓旋舞勾魂奪魄",cost:450,stat:"緣"},
  {id:"塵",name:"顧星塵・溫潤風流才子面首",desc:"落第世家公子，紫袍玉簪、執扇吟詩，最擅紅袖添香與揣摩聖心",cost:400,stat:"智"}
  ];
+ const FEMALE_FAVS=[
+ {id:"韓",name:"金秀妍・碧玉宮裝美人",desc:"翡翠色金紋唐衣羅裙、溫婉端莊的朝鮮王室貢女，精通宮廷雅樂與茶禮",cost:400,stat:"藝"},
+ {id:"海",name:"海音兒・孔雀藍琵琶姬",desc:"孔雀藍金邊宮裝、頭簪紅珊瑚與珍珠的南海諸島貢女，懷抱象牙琵琶天籟動人",cost:400,stat:"體"},
+ {id:"波",name:"莎赫拉・緋金薄紗公主",desc:"緋紅鎏金薄紗宮裝、綠松石額飾的波斯王庭貢女，舉手投足風情萬種",cost:450,stat:"緣"},
+ {id:"蓮貢",name:"柳若蓮・煙藍清蓮才女",desc:"煙藍銀絲蓮紋漢服、手持圓團扇的江南名門貢女，詩畫雙絕、清麗出塵",cost:400,stat:"智"}
+ ];
+ const ALL_FAVS=ctrlIsMale()?FEMALE_FAVS:MALE_FAVS;
+ const FL=favLabel();
  const unrecruited=ALL_FAVS.filter(f=>!(s.favs||[]).includes(f.id));
  const recruited=ALL_FAVS.filter(f=>(s.favs||[]).includes(f.id));
  const opts=[];
  if(unrecruited.length){
  const cand=unrecruited[0];
- opts.push({n:"納養新男寵：「"+cand.name+"」",d:cand.desc+"（花 "+cand.cost+" 文聘入別院）",act:"recruit",cand});
+ opts.push({n:"納養新"+FL+"：「"+cand.name+"」",d:cand.desc+"（花 "+cand.cost+" 文聘入別院）",act:"recruit",cand});
  }
  if(recruited.length){
  const pick=recruited[r(0,recruited.length-1)];
  opts.push({n:"夜宿攬月別院・獨寵「"+pick.name.split("・")[0]+"」",d:"一對一深情相伴，好感 +14、疲勞 -18、"+SN[pick.stat]+" +6",act:"solo",pick});
  if(recruited.length>=2){
- opts.push({n:"設「攬月夜宴」・眾男寵齊聚獻藝爭寵",d:"所有已納男寵好感 +8、疲勞 -22、才藝 +5、人緣 +6（花 200 文）",act:"banquet"});
+ opts.push({n:"設「攬月夜宴」・眾"+FL+"齊聚獻藝爭寵",d:"所有已納"+FL+"好感 +8、疲勞 -22、才藝 +5、人緣 +6（花 200 文）",act:"banquet"});
  }
  }
- if(s.favChild>=1){
+ if(s.favChild>=1&&!ctrlIsMale()){
  opts.push({n:"逗弄並教導別院庶子「"+s.favChildName+"」",d:"與生父"+(s.favChildDad||"男寵")+"一同陪伴庶子，才藝 +5、學識 +5、男寵好感 +10、疲勞 -15",act:"child"});
- }else if(recruited.length>=1&&s.post===2){
+ }else if(recruited.length>=1&&s.post===2&&!ctrlIsMale()){
  opts.push({n:"與心愛男寵長夜纏綿・祈願別院添丁（生下庶子）",d:"立即觸發與男寵生出別院庶子劇情！",act:"make_child"});
  }
- opts.push({n:"賞賜珠寶錦衣予別院眾男寵",d:"花 300 文，所有男寵好感 +10、人緣 +8",act:"gift"});
+ opts.push({n:"賞賜珠寶錦衣予別院眾"+FL,d:"花 300 文，所有"+FL+"好感 +10、人緣 +8",act:"gift"});
  
 play([
  ["旁白",when+"，"+n+"忙完朝堂與後宮政務，換上輕便華服步入專為自己修建的「攬月別院」。"],
- ["旁白",recruited.length?"別院內薰香嫋嫋、絲竹悅耳，已納入帳下的 "+recruited.length+" 位絕色男寵早已候在廊下，眼波流轉地迎了上來。":"別院內雕梁畫棟、紅紗輕垂，管事正捧著幾位傾城美男子的畫卷前來請示。"]
+ ["旁白",recruited.length?"別院內薰香嫋嫋、絲竹悅耳，已納入帳下的 "+recruited.length+" 位絕色"+FL+"早已候在廊下，眼波流轉地迎了上來。":"別院內雕梁畫棟、紅紗輕垂，管事正捧著幾位傾城"+(ctrlIsMale()?"美人":"美男子")+"的畫卷前來請示。"]
  ],()=>choose(opts.map(o=>({n:o.n,d:o.d})),true,k=>{
  const ch=opts[k];
  if(ch.act==="recruit"){
  const c=ch.cand;
- if(s.$<c.cost){toast("銀錢不足 "+c.cost+" 文！");play([["旁白","府庫暫時手頭有些緊，改日備足銀兩再納養新男寵吧。"]],next);return}
- s.$-=c.cost;s.favs.push(c.id);s.favLv[c.id]=1;s.aff[c.id]=35;s[c.stat]+=8;s.緣+=6;s.壓-=15;
+ if(s.$<c.cost){toast("銀錢不足 "+c.cost+" 文！");play([["旁白","府庫暫時手頭有些緊，改日備足銀兩再納養新"+FL+"吧。"]],next);return}
+ s.$-=c.cost;s.favs.push(c.id);s.favLv[c.id]=1;s.aff[c.id]=Math.max(35,s.aff[c.id]||0);s[c.stat]+=8;s.緣+=6;s.壓-=15;
  showNpc(c.id);
  const introLines={
  "弦":[["弦","（一襲淺青白紗長衫衣襟微敞，抱琴單膝跪地，抬眸時眼尾微紅）罪臣之後謝清弦，蒙殿下垂憐收入攬月別院。從今往後，清弦的琴聲與此身，只為殿下一人而奏。"],["女兒","（輕挑起他的下巴一笑）快起來，這雙彈琴的手，本宮可捨不得讓你跪涼了。",bounce]],
  "梟":[["梟","（玄紅無袖武服勾勒出結實胸腹肌理，單手按刀抱拳，嘴角勾起野性笑意）夜梟見過主子！白日替主子擋刀殺人，夜裡替主子暖榻解悶，主子儘管吩咐！"],["女兒","（指尖劃過他滾燙的胸膛）好一個忠心又合心意的貼身護衛。",bounce]],
  "迦":[["迦","（搖動手中金鈴手鼓，寶藍金飾隨腰肢擺動叮噹作響，琥珀色眼眸熾熱勾人）尊貴的主人，西域的夜風可比中原熱情多了——今晚就讓迦樓羅為您跳一曲專屬的迷魂舞吧？"],["女兒","（笑吟吟舉杯）跳得好，本宮重重有賞！",bounce]],
- "塵":[["塵","（紫袍玉簪、執扇掩唇輕笑，眼波溫柔似水）星塵原以為此生只能埋首故紙堆，幸得殿下慧眼相識。夜長夢多，星塵願為殿下紅袖添香、吟風弄月。"],["女兒","（接過他遞來的折扇輕笑）有才子在側，這長夜總算不無聊了。",bounce]]
+ "塵":[["塵","（紫袍玉簪、執扇掩唇輕笑，眼波溫柔似水）星塵原以為此生只能埋首故紙堆，幸得殿下慧眼相識。夜長夢多，星塵願為殿下紅袖添香、吟風弄月。"],["女兒","（接過他遞來的折扇輕笑）有才子在側，這長夜總算不無聊了。",bounce]],
+ "韓":[["韓","（一襲翡翠金紋唐衣羅裙，執摺扇盈盈下拜，眉眼溫婉端莊）朝鮮貢女金秀妍，蒙陛下垂憐收入攬月別院。從今往後，秀妍的琴聲與茶禮，只為陛下一人而備。"],["女兒","（抬手扶起她，含笑）起來吧，這雙撫琴的手，朕可捨不得讓你跪涼了。",bounce]],
+ "海":[["海","（孔雀藍金邊宮裝，頭簪紅珊瑚與珍珠，懷抱象牙琵琶，笑意明豔）南海貢女海音兒見過陛下！琵琶一曲天籟，願為陛下洗去朝堂風塵。"],["女兒","（接過她遞來的琵琶輕笑）好一個明豔動人的南海琵琶姬，今夜就由你開場。",bounce]],
+ "波":[["波","（緋紅鎏金薄紗宮裝，綠松石額飾輕晃，行禮時風情萬種）波斯貢女莎赫拉，奉王庭之命前來侍奉陛下。願以一曲西域旋舞，博陛下一笑。"],["女兒","（笑吟吟舉杯）跳得好，朕重重有賞！",bounce]],
+ "蓮貢":[["蓮貢","（煙藍銀絲蓮紋漢服，手持圓團扇，舉止清雅如蓮）江南貢女柳若蓮，蒙陛下慧眼相識。詩畫雙絕不敢當，願為陛下紅袖添香、研墨展卷。"],["女兒","（接過她遞來的團扇輕笑）有才女在側，這長夜總算不無聊了。",bounce]]
  };
- log.unshift(when+"｜納養新男寵「"+c.name+"」入攬月別院！（花費 "+c.cost+" 文）");clamp();hud();save();
- play([...introLines[c.id],["旁白","（成功納養男寵「"+c.name+"」！目前共擁有 "+s.favs.length+" / 4 位男寵，"+SN[c.stat]+" +8、人緣 +6、疲勞 -15）"]],next);
+ log.unshift(when+"｜納養新"+FL+"「"+c.name+"」入攬月別院！（花費 "+c.cost+" 文）");clamp();hud();save();
+ play([...introLines[c.id],["旁白","（成功納養"+FL+"「"+c.name+"」！目前共擁有 "+s.favs.length+" / 4 位"+FL+"，"+SN[c.stat]+" +8、人緣 +6、疲勞 -15）"]],next);
  }else if(ch.act==="solo"){
  const p=ch.pick;s.aff[p.id]+=14;s.favLv[p.id]=(s.favLv[p.id]||1)+1;s[p.stat]+=6;s.壓-=18;
  showNpc(p.id);
@@ -3056,19 +3068,23 @@ play([
  "弦":[["旁白","月色灑進水榭，謝清弦半敞衣襟倚在榻邊為你撫琴，指尖撥弦間眸光癡纏。"],["弦","（停下琴弦，輕握住你的手貼在心口）殿下聽見了嗎？這曲子裡全是清弦對您的思念。"]],
  "梟":[["旁白","夜梟剛結束夜巡，身上還帶著微涼夜氣，卻將你緊緊擁入懷中，掌心滾燙。"],["梟","（低沉嗓音在耳畔響起）只要主子一聲令下，刀山火海夜梟都去，這條命早就是主子的了。"]],
  "迦":[["旁白","迦樓羅赤足踏在織金地毯上，金鈴隨呼吸輕顫，舞罷順勢跌進你懷裡仰頭討賞。"],["迦","（琥珀眸子亮晶晶地眨了眨）主人，今晚迦樓羅的舞……有沒有比麗妃娘娘更勾人？"]],
- "塵":[["旁白","紅燭搖曳，顧星塵替你研墨披衣，低聲吟誦專為你寫的情詩，溫柔體貼至極。"],["塵","（執扇輕笑，俯身在你額間落下一吻）世人皆頌殿下威儀天下，唯有星塵想疼惜殿下的疲憊。"]]
+ "塵":[["旁白","紅燭搖曳，顧星塵替你研墨披衣，低聲吟誦專為你寫的情詩，溫柔體貼至極。"],["塵","（執扇輕笑，俯身在你額間落下一吻）世人皆頌殿下威儀天下，唯有星塵想疼惜殿下的疲憊。"]],
+ "韓":[["旁白","月色灑進水榭，金秀妍換上素雅宮裝為你撫琴，琴音清越，茶香裊裊。"],["韓","（停下琴弦，輕聲）陛下聽見了嗎？這曲子裡全是秀妍對您的敬慕。"]],
+ "海":[["旁白","海音兒赤足踏在織金地毯上，琵琶聲聲如珠落玉盤，曲罷含笑仰頭討賞。"],["海","（明眸亮晶晶地眨了眨）陛下，今晚海音兒的琵琶……可還入耳？"]],
+ "波":[["旁白","燭影搖紅，莎赫拉金鈴輕顫，旋舞如緋蝶翩躚，滿室皆是異域香風。"],["波","（琥珀眸子含笑）尊貴的陛下，今晚就讓莎赫拉為您跳一曲專屬的旋舞吧？"]],
+ "蓮貢":[["旁白","紅燭搖曳，柳若蓮替你研墨披衣，低聲吟誦專為你寫的新詩，溫柔體貼至極。"],["蓮貢","（執團扇輕笑）世人皆頌陛下威儀天下，唯有若蓮想為陛下分憂解勞。"]]
  };
- log.unshift(when+"｜夜宿攬月別院，獨寵男寵「"+p.name+"」（寵愛 Lv."+s.favLv[p.id]+"）。");clamp();hud();save();
+ log.unshift(when+"｜夜宿攬月別院，獨寵"+FL+"「"+p.name+"」（寵愛 Lv."+s.favLv[p.id]+"）。");clamp();hud();save();
  play([...soloLines[p.id],["旁白","（"+p.name+"好感 +14、寵愛升至 Lv."+s.favLv[p.id]+"、"+SN[p.stat]+" +6、疲勞 -18）"]],next);
  }else if(ch.act==="banquet"){
  s.$-=Math.min(s.$,200);s.壓-=22;s.藝+=5;s.緣+=6;
  recruited.forEach(p=>{s.aff[p.id]+=8;s.favLv[p.id]=(s.favLv[p.id]||1)+1});
  showNpc(recruited[r(0,recruited.length-1)].id);
- log.unshift(when+"｜於攬月別院舉辦夜宴，眾男寵齊聚獻藝爭寵！");clamp();hud();save();
+ log.unshift(when+"｜於攬月別院舉辦夜宴，眾"+FL+"齊聚獻藝爭寵！");clamp();hud();save();
  play([
- ["旁白","攬月別院燈火通明，謝清弦撫琴、迦樓羅旋舞、顧星塵賦詩獻酒、夜梟貼身布菜護駕，幾位絕色男子各展風情、暗自爭寵！"],
+ ["旁白",ctrlIsMale()?"攬月別院燈火通明，金秀妍撫琴、海音兒琵琶、莎赫拉旋舞、柳若蓮賦詩獻酒，幾位絕色佳人各展風情、暗自爭寵！":"攬月別院燈火通明，謝清弦撫琴、迦樓羅旋舞、顧星塵賦詩獻酒、夜梟貼身布菜護駕，幾位絕色男子各展風情、暗自爭寵！"],
  ["女兒","（斜倚軟榻，左擁右抱、笑得眉眼彎彎）都別爭啦，今晚人人有賞！",bounce],
- ["旁白","（眾男寵好感 +8、才藝 +5、人緣 +6、疲勞 -22）"]
+ ["旁白","（眾"+FL+"好感 +8、才藝 +5、人緣 +6、疲勞 -22）"]
  ],next);
  }else if(ch.act==="child"){
  s.藝+=5;s.智+=5;s.壓-=15;(s.favs||[]).forEach(id=>s.aff[id]+=10);
@@ -3087,12 +3103,12 @@ play([
  }));
  }else{next()}
  }else{
- if(s.$<300){toast("銀錢不足 300 文！");play([["旁白","手頭銀錢不足 300 文，眾男寵紛紛表示只要能陪在殿下身邊便已心滿意足。"]],next);return}
+ if(s.$<300){toast("銀錢不足 300 文！");play([["旁白","手頭銀錢不足 300 文，眾"+FL+"紛紛表示只要能陪在殿下身邊便已心滿意足。"]],next);return}
  s.$-=300;s.緣+=8;s.壓-=10;
  (recruited.length?recruited:ALL_FAVS).forEach(p=>{if(s.aff[p.id]>0)s.aff[p.id]+=10});
  if(recruited.length)showNpc(recruited[0].id);
- log.unshift(when+"｜重賞攬月別院眾男寵錦衣美玉（花費 300 文）。");clamp();hud();save();
- play([["旁白","一匣匣東珠、蜀錦與名劍送入別院，眾男寵感恩戴德，對"+n+"更加死心塌地！"],["旁白","（人緣 +8、疲勞 -10、已納男寵好感 +10）"]],next);
+ log.unshift(when+"｜重賞攬月別院眾"+FL+"錦衣美玉（花費 300 文）。");clamp();hud();save();
+ play([["旁白","一匣匣東珠、蜀錦與"+(ctrlIsMale()?"珠釵":"名劍")+"送入別院，眾"+FL+"感恩戴德，對"+n+"更加死心塌地！"],["旁白","（人緣 +8、疲勞 -10、已納"+FL+"好感 +10）"]],next);
  }
  }));
 }
@@ -4077,6 +4093,10 @@ function openSummonModal(advance){
  if(sumIntro)sumIntro.textContent=ctrlIsMale()?"選擇要立即傳召登場的角色——身為天子，可隨意傳召後宮妃嬪、進貢美人、選秀新秀伴駕，也可傳召皇室、江湖故友前來相見；亦可於下方新增自訂角色加入名錄！":"選擇要立即召喚登場的角色（可傳召皇室、後宮妃嬪、進貢美人、選秀新秀或男寵進行互動），或於下方新增自訂角色加入名錄！";
  const favOpt=document.querySelector('#pSummon option[value="fav"]');
  if(favOpt)favOpt.textContent=ctrlIsMale()?"後宮妃嬪":"攬月別院男寵";
+ const roleMale=document.querySelector('#newCharRole option[value="攬月別院新男寵"]');
+ const roleFemale=document.querySelector('#newCharRole option[value="攬月別院新妃嬪"]');
+ if(roleMale)roleMale.hidden=ctrlIsMale();
+ if(roleFemale)roleFemale.hidden=!ctrlIsMale();
  $("pSummon").classList.add("on");
  $("pSummon").querySelector(".x").focus();
 }
@@ -4085,7 +4105,7 @@ function triggerSummonScene(id){
  $("pSummon").classList.remove("on");
  clearInterval(typer);Q=[];after=null;$("choices").className="choices";
  const n=activeActorName(),when=dateText(turn),rl=npcRole(p)||"特別角色";
- const isFav=["弦","梟","迦","塵"].includes(id)||p.role==="攬月別院新男寵";
+ const isFav=ctrlIsMale()?["韓","波","蓮貢","海"].includes(id)||p.role==="攬月別院新妃嬪":["弦","梟","迦","塵"].includes(id)||p.role==="攬月別院新男寵";
  const isHarem=["淑","賢","麗","如","貴","德","宸","宛","纓","奶","娜","薩","婉","瑤","珠","醫","韓","波","蓮貢","海"].includes(id)||/妃|乳娘|才女|舞姬|校書|樓主|女史|美人|公主|琵琶姬|貢女/.test(p.role||"");
  setBg(isFav||isHarem?"bedchamber":"court");
  if(SPR[id])showNpc(id);
@@ -4103,7 +4123,7 @@ function triggerSummonScene(id){
  {n:isHarem?"鏡花水月・春宵私宴（摘鏡試墨・暖湯共浴・塗抹香膏）":"別院夜宴・紅袖添香共浴",d:"深度私密調教共浴互動！好感 +22、疲勞 -25、才藝 +8、學識 +6"},
  {n:"玩弄吃奶（貼身吮吸・暖帳調教）",d:"隨時玩弄吃奶！好感 +24、疲勞 -28、才藝 +8、人緣 +6"},
  {n:s.newEmp===2&&isHarem?"命其前去侍奉新朝昏君「專吃奶」或陪宴（賞銀 +1000 文、新朝怒火 +1）":"賞賜金銀並委以重任（銀錢 +800 文、學識 +4）",d:"掌控局勢與資源"},
- {n:isFav?"正式納入「攬月別院」男寵名錄":"結為心腹盟友（人緣 +8、好感 +12）",d:"納入專屬陣容"}
+ {n:isFav?"正式納入「攬月別院」"+favLabel()+"名錄":"結為心腹盟友（人緣 +8、好感 +12）",d:"納入專屬陣容"}
  ],true,k=>{
  if(k===0){s.aff[id]+=15;s.壓-=10;s.藝+=4;log.unshift(when+"｜隨時召喚「"+p.n+"」親近互動（好感 +15）。");}
  else if(k===1){
@@ -4131,7 +4151,7 @@ function triggerSummonScene(id){
  if(s.newEmp===2&&isHarem){s.$+=1000;s.newEmpFury=(s.newEmpFury||0)+1;log.unshift(when+"｜召喚「"+p.n+"」前去侍奉新朝昏君專吃奶，獲賞銀 1000 文。");}
  else{s.$+=800;s.智+=4;log.unshift(when+"｜召喚「"+p.n+"」商議要務，獲銀錢 800 文。");}
  }else{
- if(isFav&&!(s.favs||[]).includes(id)){s.favs.push(id);s.favLv[id]=1;log.unshift(when+"｜召喚並將「"+p.n+"」正式納入攬月別院男寵！");}
+ if(isFav&&!(s.favs||[]).includes(id)){s.favs.push(id);s.favLv[id]=1;log.unshift(when+"｜召喚並將「"+p.n+"」正式納入攬月別院"+favLabel()+"！");}
  else{s.緣+=8;s.aff[id]+=12;log.unshift(when+"｜與「"+p.n+"」結為心腹盟友（人緣 +8）。");}
  }
  clamp();hud();save();
