@@ -154,6 +154,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 .slots{display:grid;gap:8px;margin:8px 0 14px}.slot{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.slot.has{border-color:var(--gold)}.slot b{display:block;font:700 16px "LXGW WenKai TC",serif;color:var(--ink)}.slot small{display:block;color:var(--soft);font:13px "Noto Sans TC",sans-serif;margin-top:2px}.sacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.sbtn{font:700 14px "LXGW WenKai TC",serif;border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;border:1.5px solid var(--gold);background:var(--navy);color:#fff}.sbtn:hover:not(:disabled){background:#34427a}.sbtn.load{background:var(--cin);border-color:var(--cin)}.sbtn.del{background:transparent;color:var(--soft);border-color:var(--line)}.sbtn:disabled{opacity:.4;cursor:not-allowed}.sio{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+
+/* 精修輪次二（2026-12-13）：課業選項緊湊化、捲動提示 */
+.choices.on{background:rgba(20,16,28,.42);border:1.5px solid rgba(217,168,74,.55);border-radius:12px;padding:8px;backdrop-filter:blur(3px)}
+.choices.many{gap:6px}
+.choices.many .ch{min-height:52px;padding:6px 9px;grid-template-columns:26px minmax(0,1fr);gap:7px}
+.choices.many .ch .g{width:26px;height:26px;font-size:15px}
+.choices.many .ch b{font-size:15px;line-height:1.2}
+.choices.many .ch small{font-size:12px;line-height:1.25}
+@media(max-width:600px){
+ .choices{width:calc(100% - 16px)}
+ .choices.many .ch{min-height:50px}
+ .ch b{font-size:16px}
+}
 /* 精修輪次（2026-12-13）：手機 HUD、面板捲動、焦點與對比 */
 button:focus-visible,input:focus-visible,select:focus-visible,.dlg:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .mb:active,.ch:active,.item:active,.sbtn:active{transform:translateY(1px)}
@@ -251,9 +264,9 @@ const ACTS=[
  {id:"new_emp_play",v:"以皇太后之尊主持新朝內廷、掌控新帝明君或昏君動向",n:"太后垂簾",g:"太",c:"#6c2c7a",d:"開啟新帝昏君戲妃、垂簾制衡，或發動宮變廢黜昏君自立為尊",gain:{壓:-5},newEmpOnly:1},
  {id:"fav_pavilion",v:"赴「攬月別院」納養並寵幸眾多男寵",n:"寵幸男寵",g:"寵",c:"#b83b7a",d:"收納絕色琴師／護衛／西域舞郎／風流才子等男寵 疲勞↓↓ 才藝↑ 人緣↑",gain:{壓:-12},favOnly:1},
  {id:"sea_fleet",v:"主持「萬國海貿船隊」遠航海外",n:"萬國海貿",g:"航",c:"#1e6b8a",d:"派遣海上絲路寶船遠航帶回巨額財富、奇珍與外邦美人 銀錢↑↑ 國庫↑ 人緣↑",gain:{壓:4},fleetOnly:1},
- {id:"play_suck_any",v:"傳召太子或庶出進暖帳・自選對象「玩弄吃奶」",n:"玩弄吃奶",g:"乳",c:"#b8265a",d:"由太子或庶出（或雙人同席）對自選後宮／進貢美人／乳娘／才女玩弄吃奶！好感↑↑ 疲勞↓↓",gain:{壓:-15}},
- {id:"play_bastard_crown",v:"太子與庶出同時進暖帳・聯手「玩弄吃奶」自選佳人",n:"太子＆庶出同玩",g:"雙",c:"#9d2458",d:"太子與庶出（別院庶子）同時進暖帳，聯手對自選佳人玩弄吃奶！好感↑↑ 疲勞↓↓",gain:{壓:-16}},
- {id:"home_suck_play",v:"在家中暖帳・召來太子與庶出玩弄吃奶（可生子／逼退位）",n:"在家暖帳",g:"家",c:"#c0395b",d:"留在家中暖帳私宴，由太子或庶出玩弄吃奶，誰生的誰有權選要不要奪位逼小安退位！",gain:{壓:-16}},
+ {id:"play_suck_any",v:"傳召太子或庶出進暖帳・自選對象「玩弄吃奶」",n:"玩弄吃奶",g:"乳",c:"#b8265a",d:"由太子或庶出（或雙人同席）對自選後宮／進貢美人／乳娘／才女玩弄吃奶！好感↑↑ 疲勞↓↓",gain:{壓:-15},adultOnly:1},
+ {id:"play_bastard_crown",v:"太子與庶出同時進暖帳・聯手「玩弄吃奶」自選佳人",n:"太子＆庶出同玩",g:"雙",c:"#9d2458",d:"太子與庶出（別院庶子）同時進暖帳，聯手對自選佳人玩弄吃奶！好感↑↑ 疲勞↓↓",gain:{壓:-16},adultOnly:1},
+ {id:"home_suck_play",v:"在家中暖帳・召來太子與庶出玩弄吃奶（可生子／逼退位）",n:"在家暖帳",g:"家",c:"#c0395b",d:"留在家中暖帳私宴，由太子或庶出玩弄吃奶，誰生的誰有權選要不要奪位逼小安退位！",gain:{壓:-16},adultOnly:1},
  {id:"exile_war",v:"被退位後發起討逆／奪回戰爭",n:"發起戰爭",g:"戰",c:"#8a1c1c",d:"被逼退位後拉起兵馬發起戰爭！奪回江山／攻下新封地／收穫戰利品",gain:{壓:7},abdOnly:1},
  {id:"coup_revolt",v:"起兵討伐、逼宮奪位並改朝換代（獻貢美人）",n:"討伐逼宮",g:"逼",c:"#9e1b24",d:"更換一次新朝就會獻貢 2～4 位絕色美人入宮！自選逼宮者與新國號／年號，改朝換代並切換主控！",gain:{壓:6}},
  {id:"grant_fief",v:"被退位後開墾或受封／劃分封地",n:"劃分封地",g:"封",c:"#2f7a5a",d:"被逼退位後經營封地或劃封新主／皇嗣！封地稅收↑、兵力↑、銀錢↑",gain:{壓:-6},abdOnly:1},
@@ -726,7 +739,7 @@ function dateFlow(){const el=Object.keys(ROM).filter(k=>s.aff[k]>=30);
  play(L,()=>{turn++;month()})}))})}
 function loves(){
  $("loves").innerHTML=Object.keys(ROM).map(k=>{const p=NPCS.find(x=>x.id===k),v=s.aff[k],met=v>0,st=stageOf(k);
- return`<div class="love${s.lover===k?" lover":""}"><span class="lg" style="background:${met?p.c:"#b8ab9a"}">${met?k:"？"}</span><div><b>${met?p.n:"？？？"}</b> <span class="stg">${st}</span><small>${met?p.role:"尚未相遇"}</small><span class="hearts" aria-label="好感 ${v}">${[20,40,60,80,100].map(t=>`<i class="${v>=t?"on":v>=t-10?"half":""}"></i>`).join("")}</span>${met?`<small class="hint">${ROM[k].hint}</small>`:""}</div></div>`}).join("");
+ return`<div class="love${s.lover===k?" lover":""}"><span class="lg" style="background:${met?p.c:"#b8ab9a"}">${met?k:"？"}</span><div><b>${met?p.n:"？？？"}</b> <span class="stg">${st}</span><small>${met?p.role:"尚未相遇"}</small><span class="hearts" aria-label="好感 ${v}">${[20,40,60,80,100].map(t=>`<i class="${v>=t?"on":v>=t-10?"half":""}"></i>`).join("")}</span>${met?`<small>好感 ${v} / 100${v<30?"（30 可約會）":""}</small><small class="hint">${ROM[k].hint}</small>`:""}</div></div>`}).join("");
 }
 const SCN={
  墨:[[[["旁白","書院窗邊，一個清瘦的書生正低頭寫字。"],["墨","在下沈墨。姑娘的字……很有骨氣。"],["女兒","（臉一紅）沈、沈公子過獎了。"]],[["墨","這本詩集借你，看完再還我便是。"],["女兒","謝謝沈公子！"]]],
@@ -833,7 +846,7 @@ function panels(){
  const fiefHtml=(s.fiefs&&s.fiefs.length)?`<h4>封地名錄（共 ${s.fiefs.length} 處・目前操控：${esc(activeActorName())}）</h4><div class="jlist">`+s.fiefs.map(f=>`<span class="ok">${esc(f.name)}<em>${esc(f.region)}・稅${f.tax}／兵${f.army}</em></span>`).join("")+`</div>`:"";
  const tribHtml=(s.tributeList&&s.tributeList.length)?`<h4>改朝換代・四方獻貢美人名錄（共 ${s.tributeList.length} 位）</h4><div class="jlist">`+s.tributeList.map(t=>`<span class="ok">${esc(t.n)}（${esc(t.origin)}）<em>${esc(t.dynasty)}・${esc(t.title)}</em></span>`).join("")+`</div>`:"";
  const mileHtml=(s.endless?`<h4>無盡模式・千古里程碑（已完成 ${mileList.filter(m=>m.ok).length} / ${mileList.length}）</h4><div class="jlist">`+mileList.map(m=>`<span class="${m.ok?"ok":""}">${m.ok?"★ ":""}${m.n}<em>${m.ok?"已達成":"進行中"}</em></span>`).join("")+`</div>`:"")+fiefHtml+tribHtml;
- $("stats").innerHTML=STATS.map(([k,n,c,g])=>{const v=s[k],w=k==="壓"?v:Math.min(100,v/2.4);return`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${w}%;background:${c}"></i></span><span class="num">${v}</span></div>`}).join("")+gHtml+prHtml+favHtml+mileHtml;
+ $("stats").innerHTML=STATS.map(([k,n,c,g])=>{const v=s[k],w=k==="壓"?v:Math.min(100,v/(s.post?2.4:1.2));return`<div class="stat"><span class="glyph" style="background:${c}">${g}</span><span>${n}</span><span class="sbar"><i style="width:${w}%;background:${c}"></i></span><span class="num">${v}</span></div>`}).join("")+gHtml+prHtml+favHtml+mileHtml;
  $("warn").textContent=s.壓>=70?(s.post>=1?"近來操勞過度，記得休沐歇息。疲勞到 100 會病倒一個月。":"女兒很累了，記得讓她歇息。疲勞到 100 會病倒一個月。"):"疲勞到 100 會病倒一個月。";
  const secBar=secretBadges.length?`<div class="brank" style="margin-bottom:10px;background:#f4f0ff;border-color:#c6b2e8;color:#4a2678">已解鎖秘寶與產業：<b>${esc(secretBadges.join(" ｜ "))}</b></div>`:"";
  $("npcs").innerHTML=secBar+NPCS.filter(p=>!p.hide).map(p=>{const v=s.aff[p.id]||0,met=v>0,sp=SPR[p.id];const avatar=(met&&sp)?`<img src="${esc(sp.face||sp.img)}" onerror="${sp.fallback?`this.onerror=null;this.src='${sp.fallback}'`:""}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:cover;object-position:${sp.fpos||"50% 15%"};border:1.5px solid ${p.c}">`:`<span class="glyph" style="width:36px;height:36px;background:${met?p.c:"#b8ab9a"}">${esc((p.custom?p.n:p.id).slice(0,1))}</span>`;return`<div class="npc" style="grid-template-columns:36px minmax(0,1fr) auto">${avatar}<span><b>${met?esc(p.n):"？？？"}</b><small>${met?esc(npcRole(p)):"尚未相遇"}</small></span><span class="hearts" aria-label="好感 ${v}">${[20,40,60,80,100].map(t=>`<i class="${v>=t?"on":v>=t-10?"half":""}"></i>`).join("")}</span></div>`}).join("");
@@ -947,10 +960,11 @@ function prompt(){
  if(a.cpOnly)return inPal&&s.cpEv>=1;
  if(a.lustOnly)return inPal&&s.empMode==="lust"&&s.empArc===1;
  if(a.newEmpOnly)return s.newEmp===1||s.newEmp===2;
- if(a.favOnly)return s.post===2&&(inPal||rt==="brothel"||(s.favs||[]).length>0)||(s.favs||[]).length>0;
+ if(a.adultOnly)return s.post>=2&&ageOfChar("self")>=18;
+ if(a.favOnly)return s.post>=1&&(s.post===2&&(inPal||rt==="brothel"||(s.favs||[]).length>0)||(s.favs||[]).length>0);
  if(a.fleetOnly)return s.post===2&&(s.gov.t>=60||s.fleetLv>=1||s.endless);
  if(a.abdOnly)return !!(s.abdicated||isControllingOther());
- if(a.id==="coup_revolt")return s.post>=1||turn>=6;
+ if(a.id==="coup_revolt")return s.post>=1;
  if(a.id==="switch_ctrl")return !!(s.abdicated||(s.offspringList&&s.offspringList.length>0)||s.empArc>=1);
  return true;
  });
@@ -4118,8 +4132,8 @@ $("trigNewEmp").addEventListener("click",()=>{
  if(s.newEmp===0){newEmpAscendEvent(()=>{turn++;month()})}
  else{newEmpPlayFlow(()=>{turn++;month()})}
 });
-if($("trigBastardCrown"))$("trigBastardCrown").addEventListener("click",()=>{$("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";playBastardAndCrownFlow(()=>{turn++;month()})});
-if($("trigCoupRevolt"))$("trigCoupRevolt").addEventListener("click",()=>{$("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";openCoupRevoltFlow(()=>{turn++;month()})});
+if($("trigBastardCrown"))$("trigBastardCrown").addEventListener("click",()=>{if(s.post<1){toast("需先進入 19 歲續章（或讀取 19 歲後存檔）才能啟動喔！");return}$("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";playBastardAndCrownFlow(()=>{turn++;month()})});
+if($("trigCoupRevolt"))$("trigCoupRevolt").addEventListener("click",()=>{if(s.post<1){toast("需先進入 19 歲續章（或讀取 19 歲後存檔）才能啟動喔！");return}$("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";openCoupRevoltFlow(()=>{turn++;month()})});
 function adjustCurrentActorAge(delta, exact){
  const cid=s.ctrlCharId||"self";
  const nextAge=exact!=null?exact:(ageOfChar(cid)+delta);
@@ -4192,13 +4206,18 @@ function triggerSummonScene(id){
  play([
  ["旁白",when+"，"+n+"傳下口諭，召喚「"+p.n+"」（"+rl+"）前來相見！"],
  [id,greet]
- ],()=>choose([
- {n:"親近寵幸／深談互動（好感 +15、疲勞 -10、才藝 +4）",d:"增進感情並舒緩身心"},
- {n:isHarem?"鏡花水月・春宵私宴（摘鏡試墨・暖湯共浴・塗抹香膏）":"別院夜宴・紅袖添香共浴",d:"深度私密調教共浴互動！好感 +22、疲勞 -25、才藝 +8、學識 +6"},
- {n:"玩弄吃奶（貼身吮吸・暖帳調教）",d:"隨時玩弄吃奶！好感 +24、疲勞 -28、才藝 +8、人緣 +6"},
- {n:s.newEmp===2&&isHarem?"命其前去侍奉新朝昏君「專吃奶」或陪宴（賞銀 +1000 文、新朝怒火 +1）":"賞賜金銀並委以重任（銀錢 +800 文、學識 +4）",d:"掌控局勢與資源"},
- {n:isFav?"正式納入「攬月別院」"+favLabel()+"名錄":"結為心腹盟友（人緣 +8、好感 +12）",d:"納入專屬陣容"}
- ],true,k=>{
+ ],()=>{
+ const adultOk=s.post>=1&&ageOfChar("self")>=18;
+ const opts=[
+ {key:0,n:adultOk?"親近寵幸／深談互動（好感 +15、疲勞 -10、才藝 +4）":"品茗深談互動（好感 +15、疲勞 -10、才藝 +4）",d:"增進感情並舒緩身心"},
+ ...(adultOk?[
+ {key:1,n:isHarem?"鏡花水月・春宵私宴（摘鏡試墨・暖湯共浴・塗抹香膏）":"別院夜宴・紅袖添香共浴",d:"深度私密調教共浴互動！好感 +22、疲勞 -25、才藝 +8、學識 +6"},
+ {key:2,n:"玩弄吃奶（貼身吮吸・暖帳調教）",d:"隨時玩弄吃奶！好感 +24、疲勞 -28、才藝 +8、人緣 +6"}
+ ]:[]),
+ {key:4,n:s.newEmp===2&&isHarem?"命其前去侍奉新朝昏君「專吃奶」或陪宴（賞銀 +1000 文、新朝怒火 +1）":"賞賜金銀並委以重任（銀錢 +800 文、學識 +4）",d:"掌控局勢與資源"},
+ {key:5,n:isFav&&adultOk?"正式納入「攬月別院」"+favLabel()+"名錄":"結為心腹盟友（人緣 +8、好感 +12）",d:"納入專屬陣容"}
+ ];
+ choose(opts,true,kk=>{const k=opts[kk].key;
  if(k===0){s.aff[id]+=15;s.壓-=10;s.藝+=4;log.unshift(when+"｜隨時召喚「"+p.n+"」親近互動（好感 +15）。");}
  else if(k===1){
  s.aff[id]+=22;s.壓-=25;s.藝+=8;s.智+=6;
@@ -4225,12 +4244,13 @@ function triggerSummonScene(id){
  if(s.newEmp===2&&isHarem){s.$+=1000;s.newEmpFury=(s.newEmpFury||0)+1;log.unshift(when+"｜召喚「"+p.n+"」前去侍奉新朝昏君專吃奶，獲賞銀 1000 文。");}
  else{s.$+=800;s.智+=4;log.unshift(when+"｜召喚「"+p.n+"」商議要務，獲銀錢 800 文。");}
  }else{
- if(isFav&&!(s.favs||[]).includes(id)){s.favs.push(id);s.favLv[id]=1;log.unshift(when+"｜召喚並將「"+p.n+"」正式納入攬月別院"+favLabel()+"！");}
+ if(isFav&&adultOk&&!(s.favs||[]).includes(id)){s.favs.push(id);s.favLv[id]=1;log.unshift(when+"｜召喚並將「"+p.n+"」正式納入攬月別院"+favLabel()+"！");}
  else{s.緣+=8;s.aff[id]+=12;log.unshift(when+"｜與「"+p.n+"」結為心腹盟友（人緣 +8）。");}
  }
  clamp();hud();save();
  play([["女兒","（含笑點頭）有你在身邊相伴效力，甚合我意。",bounce],["旁白","（"+p.n+"好感大幅提升！）"]],done);
- }));
+ });
+});
 }
 $("pStat").addEventListener("click",e=>{
  const b=e.target.closest("[data-usurp]");
