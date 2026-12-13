@@ -229,7 +229,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.dlg:focus-visible
 <div class="panel" id="pLove"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>戀愛</h3><p class="muted">好感到「好感」階段就能約會；好感滿了，對方會鼓起勇氣告白。成為戀人後還和別人約會，他會吃醋。</p><div id="loves"></div></div></div>
 <div class="panel" id="pShop"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>商店</h3><p class="muted">家中銀錢：<b id="money2">500 文</b></p><h4>襦裙</h4><div class="items" id="outfits"></div><h4>用品</h4><div class="items" id="items"></div></div></div>
 <div class="panel" id="pLog"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>成長日記</h3><ul class="log" id="log"></ul></div></div>
-<div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 45</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
+<div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 45</b> 種結局</p><h4>成就 <span id="achn"></span></h4><ul class="ends" id="achs"></ul><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
 <div class="panel" id="pSave"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>存檔與讀檔</h3><p class="muted">遊戲每月會自動存檔；您也可以手動存入下方欄位，或匯出存檔檔備份。</p><div class="slots" id="slots"></div><h4>檔案備份（跨裝置／換資料夾用）</h4><div class="sio"><button class="btn" id="expSave">匯出存檔 (.json)</button><button class="btn ghost" id="impSaveBtn">匯入存檔 (.json)</button><input type="file" id="impSave" accept=".json,application/json" hidden></div></div></div>
 <div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="txtSpeed">文字速度</label><select id="txtSpeed" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="slow">慢</option><option value="normal">正常</option><option value="fast">快</option><option value="instant">瞬間顯示</option></select></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field" id="lustQuickBox" style="gap:8px"><button class="sbtn" id="trigLust1" type="button">立即啟動：昏君強召玩弄妃子</button><button class="sbtn load" id="trigLust2" type="button">立即引爆：太子怒殺昏君・監國</button><button class="sbtn" id="trigNewEmp" type="button" style="background:#5b3a8a;border-color:#d9a84a">無盡模式：新太子登基／新帝昏君切換</button><button class="sbtn" id="trigSummonSet" type="button" style="background:#8c3b9c;border-color:#d9a84a">隨時召喚並新增角色</button><button class="sbtn load" id="trigBastardCrown" type="button" style="background:#9d2458;border-color:#d9a84a">太子＋庶出・同時玩弄吃奶</button><button class="sbtn load" id="trigCoupRevolt" type="button" style="background:#9e1b24;border-color:#d9a84a">討伐逼宮・改朝換代（獻貢美人）</button></div><div class="field" style="gap:6px"><label>主控年齡</label><button class="sbtn" id="ageMinus5" type="button">-5歲</button><button class="sbtn" id="ageMinus1" type="button">-1歲</button><button class="sbtn" id="ageSet18" type="button">設為18歲</button><button class="sbtn" id="agePlus1" type="button">+1歲</button><button class="sbtn" id="agePlus5" type="button">+5歲</button><button class="sbtn load" id="ageCustomBtn" type="button">自訂歲數</button></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
 <div class="panel" id="pSummon"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>隨時召喚並新增角色</h3><p class="muted">選擇要立即召喚登場的角色（可傳召皇室、後宮妃嬪、進貢美人、選秀新秀或男寵進行互動），或於下方新增自訂角色加入名錄！</p><div class="field" style="gap:6px"><select id="sumCat" style="font:15px 'LXGW WenKai TC',serif;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="all">全部角色</option><option value="harem">後宮妃嬪＆進貢美人</option><option value="royal">皇室＆皇子</option><option value="fav">攬月別院男寵</option><option value="jianghu">江湖＆市井故友</option><option value="custom">自訂新增角色</option></select><button class="sbtn load" id="doSummonNow" type="button">立即召喚互動</button></div><div class="items" id="sumList" style="max-height:240px;overflow-y:auto;margin:8px 0"></div><h4>＋ 新增自訂角色</h4><div class="field"><input id="newCharName" maxlength="10" placeholder="角色姓名（如：蘇奶娘）"><select id="newCharRole" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="新朝進貢絕色美人">新朝進貢絕色美人</option><option value="幼帝選秀新納乳娘">幼帝選秀新納乳娘</option><option value="後宮新晉寵妃">後宮新晉寵妃</option><option value="皇子府側妃">皇子府側妃</option><option value="攬月別院新男寵">攬月別院新男寵</option><option value="攬月別院新妃嬪">攬月別院新妃嬪</option><option value="江湖神祕客卿">江湖神祕客卿</option></select><select id="newCharLook" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="韓">立繪：朝鮮進貢碧玉宮裝</option><option value="波">立繪：波斯進貢緋金紗衣</option><option value="蓮貢">立繪：江南進貢煙藍蓮裙</option><option value="海">立繪：南海進貢孔雀藍琵琶</option><option value="鳳">立繪：洛陽進貢紅金鳳冠</option><option value="錦">立繪：揚州進貢金縷紅裳</option><option value="昭">立繪：成都進貢蜀錦鳳紋</option><option value="歡">立繪：蘇州進貢金鳳紅裳</option><option value="棠">立繪：嶺南進貢荔枝紅金</option><option value="綃">立繪：燕雲進貢鳳紋橙金</option><option value="奶">立繪：御前乳娘粉紗裝</option><option value="娜">立繪：西域紅衣舞姬裝</option><option value="薩">立繪：絲路外邦琵琶美人裝</option><option value="婉">立繪：江知婉眼鏡青衫裝</option><option value="瑤">立繪：沈清瑤紫衣修史官裝</option><option value="珠">立繪：顧明珠寶藍樓主裝</option><option value="醫">立繪：蘇婉清青瓷醫史裝</option><option value="幼">立繪：新朝幼帝黑金龍袍</option><option value="貴">立繪：明豔貴妃裝</option><option value="德">立繪：溫婉粉白宮裝</option><option value="麗">立繪：西域金飾舞衣</option><option value="宛">立繪：清雅白蓮宮裝</option><option value="淑">立繪：淡紫香爐宮裝</option><option value="賢">立繪：翠綠玉笛宮裝</option><option value="如">立繪：紅紫花魁宮裝</option><option value="纓">立繪：紅纓女將鎧甲</option><option value="弦">立繪：清冷琴師男寵</option><option value="梟">立繪：精壯護衛男寵</option><option value="迦">立繪：西域舞郎男寵</option><option value="塵">立繪：風流才子男寵</option></select><button class="btn" id="addCustomCharBtn" type="button">新增並立即召喚</button></div></div></div>
@@ -519,9 +519,9 @@ function savePrefs(){try{localStorage.setItem("raise2_prefs",JSON.stringify(PREF
 let autoT=0;
 function maybeAuto(){clearTimeout(autoT);if(PREFS.auto&&mode==="talk"&&!typing&&!document.querySelector(".panel.on"))autoT=setTimeout(()=>{if(PREFS.auto&&mode==="talk")next()},950)}
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fresh(){clearCustomChars();s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,宛:0,奶:0,娜:0,薩:0,婉:0,瑤:0,珠:0,醫:0,韓:0,波:0,蓮貢:0,海:0,鳳:0,錦:0,昭:0,歡:0,棠:0,綃:0,幼:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,consortsMet:0,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cpEv:0,cpRevenge:0,storyLastT:-3,empMode:"auto",empChecked:0,favs:[],favLv:{弦:0,梟:0,迦:0,塵:0},favChild:0,favChildName:"",favChildDad:"",favChildGrown:0,favChildJob:"",princeChild:0,princeChildName:"",bastardChildCnt:0,offspringList:[],fleetLv:0,scholarSecrets:0,bankVault:0,herbElixir:0,mileDone:[],age60Done:0,lustFury:0,abdicated:0,usurperName:"",usurperMother:"",ctrlCharId:"self",ctrlCharName:"",dynastyName:"大景",dynastyEra:"永熙",dynastyChanged:0,regimeHistory:[],tributeList:[],fiefs:[],warCount:0,charAges:{},dynastyStartTurn:0,newEmp:0,newEmpMode:"auto",newEmpFury:0,customChars:[],cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
+function fresh(){clearCustomChars();s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,宛:0,奶:0,娜:0,薩:0,婉:0,瑤:0,珠:0,醫:0,韓:0,波:0,蓮貢:0,海:0,鳳:0,錦:0,昭:0,歡:0,棠:0,綃:0,幼:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,consortsMet:0,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cpEv:0,cpRevenge:0,storyLastT:-3,empMode:"auto",empChecked:0,favs:[],favLv:{弦:0,梟:0,迦:0,塵:0},favChild:0,favChildName:"",favChildDad:"",favChildGrown:0,favChildJob:"",princeChild:0,princeChildName:"",bastardChildCnt:0,offspringList:[],fleetLv:0,scholarSecrets:0,bankVault:0,herbElixir:0,mileDone:[],age60Done:0,lustFury:0,abdicated:0,usurperName:"",usurperMother:"",ctrlCharId:"self",ctrlCharName:"",dynastyName:"大景",dynastyEra:"永熙",dynastyChanged:0,regimeHistory:[],tributeList:[],fiefs:[],warCount:0,charAges:{},dynastyStartTurn:0,newEmp:0,newEmpMode:"auto",newEmpFury:0,customChars:[],cnt:{},inv:["red"],outfit:"red",sickN:0,lastAct:"",streak:0,rndLast:-9};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,empMode:s.empMode||"auto",ts:Date.now(),ends:seen()}}
-function applyState(d){if(!d||!d.s||!d.s.aff)return false;clearCustomChars();({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","貴","德","宸","宇","燁","纓","泰","宛"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.consortsMet==null)s.consortsMet=0;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(s.empArc==null)s.empArc=0;if(s.empArcT==null)s.empArcT=-1;if(s.vassal==null)s.vassal=0;if(s.hongEv==null)s.hongEv=0;if(s.cpEv==null)s.cpEv=0;if(s.cpRevenge==null)s.cpRevenge=0;if(s.storyLastT==null)s.storyLastT=-3;if(!s.empMode)s.empMode=d.empMode||"auto";if(s.empChecked==null)s.empChecked=0;if(!Array.isArray(s.favs))s.favs=[];if(!s.favLv)s.favLv={弦:0,梟:0,迦:0,塵:0,韓:0,波:0,蓮貢:0,海:0,鳳:0,錦:0,昭:0,歡:0,棠:0,綃:0};if(s.favChild==null)s.favChild=0;if(!s.favChildName)s.favChildName="";if(!s.favChildDad)s.favChildDad="";if(s.favChildGrown==null)s.favChildGrown=0;if(!s.favChildJob)s.favChildJob="";if(s.princeChild==null)s.princeChild=0;if(!s.princeChildName)s.princeChildName="";if(s.bastardChildCnt==null)s.bastardChildCnt=0;if(!Array.isArray(s.offspringList))s.offspringList=[];if(s.fleetLv==null)s.fleetLv=0;if(s.scholarSecrets==null)s.scholarSecrets=0;if(s.bankVault==null)s.bankVault=0;if(s.herbElixir==null)s.herbElixir=0;if(!Array.isArray(s.mileDone))s.mileDone=[];if(s.age60Done==null)s.age60Done=0;if(s.abdicated==null)s.abdicated=0;if(!s.usurperName)s.usurperName="";if(!s.usurperMother)s.usurperMother="";if(!s.ctrlCharId)s.ctrlCharId="self";if(!s.ctrlCharName)s.ctrlCharName="";if(!Array.isArray(s.fiefs))s.fiefs=[];if(s.warCount==null)s.warCount=0;if(s.lustFury==null)s.lustFury=0;if(s.newEmp==null)s.newEmp=0;if(!s.newEmpMode)s.newEmpMode="auto";if(s.newEmpFury==null)s.newEmpFury=0;if(!s.dynastyName)s.dynastyName="大景";if(!s.dynastyEra)s.dynastyEra="永熙";if(s.dynastyChanged==null)s.dynastyChanged=0;if(!Array.isArray(s.regimeHistory))s.regimeHistory=[];if(!Array.isArray(s.tributeList))s.tributeList=[];if(!s.charAges)s.charAges={};if(s.dynastyStartTurn==null)s.dynastyStartTurn=0;if(!Array.isArray(s.customChars))s.customChars=[];for(const k of["弦","梟","迦","塵","奶","娜","薩","婉","瑤","珠","醫","韓","波","蓮貢","海","鳳","錦","昭","歡","棠","綃","幼"])if(s.aff[k]==null)s.aff[k]=0;s.customChars.forEach(cc=>{if(s.aff[cc.id]==null)s.aff[cc.id]=30;if(!NPCS.find(x=>x.id===cc.id)){NPCS.push({id:cc.id,n:cc.n,role:cc.role,c:cc.c||"#9a3b6b",lines:[],custom:1});SPR[cc.id]=SPR[cc.look]||SPR.貴}});if($("empMode"))$("empMode").value=s.empMode;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
+function applyState(d){if(!d||!d.s||!d.s.aff)return false;clearCustomChars();({s,turn,sick,log,festDone}=d);for(const k of["蕭","顧","霜","蘇","芷","凌","鶯","玄","花","帝","淑","賢","麗","如","貴","德","宸","宇","燁","纓","泰","宛"])if(s.aff[k]==null)s.aff[k]=0;if(s.emp==null)s.emp=0;if(s.empT==null)s.empT=-1;if(s.empSumT==null)s.empSumT=-1;if(s.post==null)s.post=0;if(!s.endId)s.endId="";if(!s.endTitle)s.endTitle="";if(s.postEv==null)s.postEv=0;if(!s.postRank)s.postRank="";if(s.dual==null)s.dual=0;if(!s.gov)s.gov={t:50,p:50,a:50};if(s.govEv==null)s.govEv=0;if(s.endless==null)s.endless=0;if(s.prince==null)s.prince=0;if(s.prT==null)s.prT=-1;if(!s.prName)s.prName="趙瑜";if(!s.prS)s.prS={智:10,武:10,德:10};if(s.prCnt==null)s.prCnt=0;if(!Array.isArray(s.evDone))s.evDone=[];if(s.evLastT==null)s.evLastT=-3;if(s.consortsMet==null)s.consortsMet=0;if(s.shuEv==null)s.shuEv=0;if(s.shuSkill==null)s.shuSkill=0;if(s.xianEv==null)s.xianEv=0;if(s.xianPass==null)s.xianPass=0;if(s.liEv==null)s.liEv=0;if(s.ruEv==null)s.ruEv=0;if(s.ruSkill==null)s.ruSkill=0;if(s.yeEv==null)s.yeEv=0;if(s.yePass==null)s.yePass=0;if(s.taiEv==null)s.taiEv=0;if(s.taiPass==null)s.taiPass=0;if(s.empArc==null)s.empArc=0;if(s.empArcT==null)s.empArcT=-1;if(s.vassal==null)s.vassal=0;if(s.hongEv==null)s.hongEv=0;if(s.cpEv==null)s.cpEv=0;if(s.cpRevenge==null)s.cpRevenge=0;if(s.storyLastT==null)s.storyLastT=-3;if(!s.empMode)s.empMode=d.empMode||"auto";if(s.empChecked==null)s.empChecked=0;if(!Array.isArray(s.favs))s.favs=[];if(!s.favLv)s.favLv={弦:0,梟:0,迦:0,塵:0,韓:0,波:0,蓮貢:0,海:0,鳳:0,錦:0,昭:0,歡:0,棠:0,綃:0};if(s.favChild==null)s.favChild=0;if(!s.favChildName)s.favChildName="";if(!s.favChildDad)s.favChildDad="";if(s.favChildGrown==null)s.favChildGrown=0;if(!s.favChildJob)s.favChildJob="";if(s.princeChild==null)s.princeChild=0;if(!s.princeChildName)s.princeChildName="";if(s.bastardChildCnt==null)s.bastardChildCnt=0;if(!Array.isArray(s.offspringList))s.offspringList=[];if(s.fleetLv==null)s.fleetLv=0;if(s.scholarSecrets==null)s.scholarSecrets=0;if(s.bankVault==null)s.bankVault=0;if(s.herbElixir==null)s.herbElixir=0;if(!Array.isArray(s.mileDone))s.mileDone=[];if(s.age60Done==null)s.age60Done=0;if(s.abdicated==null)s.abdicated=0;if(!s.usurperName)s.usurperName="";if(!s.usurperMother)s.usurperMother="";if(!s.ctrlCharId)s.ctrlCharId="self";if(!s.ctrlCharName)s.ctrlCharName="";if(!Array.isArray(s.fiefs))s.fiefs=[];if(s.warCount==null)s.warCount=0;if(s.lustFury==null)s.lustFury=0;if(s.newEmp==null)s.newEmp=0;if(!s.newEmpMode)s.newEmpMode="auto";if(s.newEmpFury==null)s.newEmpFury=0;if(!s.dynastyName)s.dynastyName="大景";if(!s.dynastyEra)s.dynastyEra="永熙";if(s.dynastyChanged==null)s.dynastyChanged=0;if(!Array.isArray(s.regimeHistory))s.regimeHistory=[];if(!Array.isArray(s.tributeList))s.tributeList=[];if(!s.charAges)s.charAges={};if(s.dynastyStartTurn==null)s.dynastyStartTurn=0;if(!Array.isArray(s.customChars))s.customChars=[];for(const k of["弦","梟","迦","塵","奶","娜","薩","婉","瑤","珠","醫","韓","波","蓮貢","海","鳳","錦","昭","歡","棠","綃","幼"])if(s.aff[k]==null)s.aff[k]=0;s.customChars.forEach(cc=>{if(s.aff[cc.id]==null)s.aff[cc.id]=30;if(!NPCS.find(x=>x.id===cc.id)){NPCS.push({id:cc.id,n:cc.n,role:cc.role,c:cc.c||"#9a3b6b",lines:[],custom:1});SPR[cc.id]=SPR[cc.look]||SPR.貴}});if($("empMode"))$("empMode").value=s.empMode;if(!s.conf)s.conf={};if(s.lover===undefined)s.lover=null;if(!s.cls)s.cls="lady";if(s.scam===undefined)s.scam=null;if(s.su==null)s.su=0;if(s.daoN==null)s.daoN=0;if(s.bComp==null)s.bComp=0;if(s.bWin==null)s.bWin=0;if(s.clsAsk==null)s.clsAsk=-1;if(!s.cnt)s.cnt={};if(s.lastAct==null)s.lastAct="";if(s.streak==null)s.streak=0;if(s.rndLast==null)s.rndLast=-9;if(!s.inv)s.inv=["red"];if(!s.outfit)s.outfit="red";if(s.sickN==null)s.sickN=0;$("nm").value=d.nm||"小安";if(Array.isArray(d.ends))d.ends.forEach(addSeen);return true}
 function save(){try{localStorage.setItem("raise2",JSON.stringify(packState()))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem("raise2"));return applyState(d)}catch(e){}return false}
 function slotKey(i){return"raise2_slot_"+i}
@@ -537,6 +537,74 @@ function renderSlots(){
 }
 function seen(){try{return JSON.parse(localStorage.getItem("raise2_ends"))||[]}catch(e){return[]}}
 function addSeen(id){const a=seen();if(!a.includes(id)){a.push(id);try{localStorage.setItem("raise2_ends",JSON.stringify(a))}catch(e){}}}
+
+/* 精修輪次四（2026-12-13）：隨機小事件、熟練倦怠、成就 */
+const ACH=[
+ {id:"money1k",t:"小有積蓄",d:"銀錢達到 1000 文",ok:()=>s.$>=1000},
+ {id:"money3k",t:"家財萬貫",d:"銀錢達到 3000 文",ok:()=>s.$>=3000},
+ {id:"zhi100",t:"滿腹經綸",d:"學識達到 100",ok:()=>s.智>=100},
+ {id:"ti100",t:"武藝高強",d:"武藝達到 100",ok:()=>s.體>=100},
+ {id:"yi100",t:"才藝雙絕",d:"才藝達到 100",ok:()=>s.藝>=100},
+ {id:"yuan100",t:"人緣極佳",d:"人緣達到 100",ok:()=>s.緣>=100},
+ {id:"all60",t:"面面俱到",d:"四項能力都達到 60",ok:()=>s.智>=60&&s.體>=60&&s.藝>=60&&s.緣>=60},
+ {id:"friends",t:"知交滿天下",d:"三個人好感達到 60",ok:()=>Object.keys(s.aff).filter(k=>s.aff[k]>=60).length>=3},
+ {id:"lover",t:"情竇初開",d:"與某人成為戀人",ok:()=>!!s.lover},
+ {id:"cls",t:"嶄露頭角",d:"轉職成新的職業",ok:()=>s.cls&&s.cls!=="lady"},
+ {id:"year",t:"歲月如梭",d:"陪女兒走過一年",ok:()=>turn>=12},
+ {id:"streak",t:"持之以恆",d:"連續三個月做同一課業",ok:()=>(s.streak||0)>=3},
+ {id:"ends5",t:"閱盡千帆",d:"見過 5 種結局",ok:()=>seen().length>=5},
+ {id:"ends15",t:"命運收藏家",d:"見過 15 種結局",ok:()=>seen().length>=15},
+];
+function achSeen(){try{return JSON.parse(localStorage.getItem("raise2_ach")||"[]")}catch(e){return[]}}
+let achQueue=[],achBusy=false;
+function checkAch(){if(!s)return;const got=achSeen();let changed=false;
+ for(const a of ACH){if(!got.includes(a.id)&&a.ok()){got.push(a.id);changed=true;achQueue.push(a)}}
+ if(changed){try{localStorage.setItem("raise2_ach",JSON.stringify(got))}catch(e){}}
+ if(achQueue.length&&!achBusy){achBusy=true;const show=()=>{const a=achQueue.shift();if(!a){achBusy=false;return}toast("🏆 成就達成：「"+a.t+"」");setTimeout(show,2600)};show()}}
+const RND=[
+ {t:"路邊的荷包",lines:n=>[["旁白","回家的路上，"+n+"在石階邊撿到一個繡著蘭草的荷包，裡面有幾十文錢。"]],opts:[
+   {n:"在原地等失主",d:"人緣↑",fx:()=>{s.緣+=4;return"等了半個時辰，一位老婆婆匆匆尋來，連聲道謝。（人緣 +4）"}},
+   {n:"送去衙門",d:"學識↑",fx:()=>{s.智+=2;s.緣+=2;return"衙門的書吏登記造冊，誇她拾金不昧。（學識 +2、人緣 +2）"}},
+   {n:"收進自己口袋",d:"銀錢↑",fx:()=>{s.$+=60;s.緣-=2;return"她猶豫了一下，把荷包收了起來，心裡有點過意不去。（銀錢 +60、人緣 -2）"}}]},
+ {t:"多找的銅錢",lines:n=>[["旁白","買絲線時，小販忙中出錯，多找了"+n+"二十文錢。"]],opts:[
+   {n:"退回去",d:"人緣↑",fx:()=>{s.緣+=3;return"小販愣了一下，笑著多送她一綑絲線。（人緣 +3）"}},
+   {n:"裝作沒發現",d:"銀錢↑",fx:()=>{s.$+=20;return"她若無其事地走開，二十文落袋為安。（銀錢 +20）"}}]},
+ {t:"阿婆的水桶",lines:n=>[["旁白","巷口的王阿婆提著兩桶水，顫巍巍地走著。"]],opts:[
+   {n:"幫忙提回家",d:"武藝↑ 人緣↑ 疲勞↑",fx:()=>{s.體+=3;s.緣+=3;s.壓+=4;return"水桶不輕，"+nm()+"咬著牙提到了阿婆家門口。（武藝 +3、人緣 +3、疲勞 +4）"}},
+   {n:"喊鄰居來幫忙",d:"人緣↑",fx:()=>{s.緣+=2;return"鄰居大叔聞聲而來，阿婆笑呵呵地道謝。（人緣 +2）"}}]},
+ {t:"突如其來的雨",lines:n=>[["旁白","天色驟變，大雨傾盆。"+n+"躲在屋簷下，看見一位老先生淋著雨趕路。"]],opts:[
+   {n:"把傘借給老先生",d:"人緣↑↑",fx:()=>{s.緣+=5;s.壓+=3;return"老先生連連拱手，說改日必登門還傘。（人緣 +5、疲勞 +3）"}},
+   {n:"撐傘送他一程",d:"人緣↑ 學識↑",fx:()=>{s.緣+=3;s.智+=3;return"路上老先生談起年輕時遊學的見聞，她聽得入迷。（人緣 +3、學識 +3）"}},
+   {n:"自己先回家",d:"疲勞↓",fx:()=>{s.壓-=2;return"她撐著傘快步回家，換了身乾爽衣裳。（疲勞 -2）"}}]},
+ {t:"迷路的孩童",lines:n=>[["旁白","市集邊，一個五六歲的孩子哭著找娘親。"]],opts:[
+   {n:"陪他等娘親",d:"人緣↑↑",fx:()=>{s.緣+=5;return"孩子的娘親找來時眼眶都紅了，塞給她一包糖糕。（人緣 +5）"}},
+   {n:"帶他去找巡街的捕快",d:"人緣↑ 學識↑",fx:()=>{s.緣+=3;s.智+=2;return"捕快很快找到了孩子的家人，還誇她機靈。（人緣 +3、學識 +2）"}}]},
+ {t:"賣花的小姑娘",lines:n=>[["旁白","一個賣花的小姑娘蹲在牆邊，籃子裡的梔子花還剩大半，眼睛紅紅的。"]],opts:[
+   {n:"買下整籃花",d:"花 40 文 人緣↑↑",fx:()=>{if(s.$<40)return"她摸了摸荷包，銀錢不夠，只好作罷。";s.$-=40;s.緣+=5;return"小姑娘破涕為笑，梔子花的香氣飄滿了屋子。（銀錢 -40、人緣 +5）"}},
+   {n:"幫她吆喝招呼客人",d:"才藝↑ 人緣↑",fx:()=>{s.藝+=3;s.緣+=3;return"她清清嗓子唱起賣花歌，不一會兒花就賣完了。（才藝 +3、人緣 +3）"}}]},
+ {t:"書攤的殘卷",lines:n=>[["旁白","舊書攤上有一冊蟲蛀的殘卷，攤主說十文錢就賣。"]],opts:[
+   {n:"買下來細讀",d:"花 10 文 學識↑↑",fx:()=>{if(s.$<10)return"銀錢不夠，她只好放下殘卷。";s.$-=10;s.智+=5;return"殘卷裡竟有前朝才女的批註，她讀得廢寢忘食。（銀錢 -10、學識 +5）"}},
+   {n:"翻兩頁就放下",d:"學識↑",fx:()=>{s.智+=1;return"隨手翻了翻，記住了一句好詩。（學識 +1）"}}]},
+ {t:"受傷的小鳥",lines:n=>[["旁白","院子裡落下一隻翅膀受傷的麻雀，瑟瑟發抖。"]],opts:[
+   {n:"包紮傷口，養幾天再放",d:"人緣↑ 學識↑",fx:()=>{s.緣+=3;s.智+=2;return"麻雀養好後繞著屋簷飛了三圈才走。（人緣 +3、學識 +2）"}},
+   {n:"餵點米就放它走",d:"人緣↑",fx:()=>{s.緣+=2;return"小麻雀啄了幾粒米，撲棱著飛走了。（人緣 +2）"}}]},
+ {t:"鄰居的爭吵",lines:n=>[["旁白","隔壁兩家人為了一棵越界的棗樹吵得不可開交。"]],opts:[
+   {n:"出面調解",d:"學識↑ 人緣↑",fx:()=>{s.智+=3;s.緣+=4;return"她引經據典又好言相勸，兩家握手言和，還分了她一籃棗子。（學識 +3、人緣 +4）"}},
+   {n:"躲開不管",d:"疲勞↓",fx:()=>{s.壓-=2;return"她關上院門，耳根清淨地歇了一會兒。（疲勞 -2）"}}]},
+ {t:"河邊的漂流瓶",lines:n=>[["旁白","河邊漂來一個封著蠟的陶瓶，裡面好像有一卷紙。"]],opts:[
+   {n:"打開看看",d:"學識↑ 才藝↑",fx:()=>{s.智+=2;s.藝+=3;return"紙上是一首無名氏的詩，字跡清麗，她抄下來反覆吟誦。（學識 +2、才藝 +3）"}},
+   {n:"原封不動放回河裡",d:"人緣↑",fx:()=>{s.緣+=2;return"她把瓶子推回水裡，看它漂向遠方。（人緣 +2）"}}]},
+];
+function maybeRandomEvent(next){
+ if(s.post||turn<1||turn-(s.rndLast??-9)<2||Math.random()>=0.3){next();return}
+ s.rndLast=turn;const ev=RND[r(0,RND.length-1)],n=nm();
+ setBg("market");hideNpc();
+ play(ev.lines(n),()=>choose(ev.opts.map(o=>({n:o.n,d:o.d})),true,k=>{
+   const txt=ev.opts[k].fx();clamp();hud();save();checkAch();
+   log.unshift(dateText(turn)+"｜小插曲「"+ev.t+"」："+txt);
+   play([["旁白",txt]],next);
+ }));
+}
 function clamp(){for(const k of["智","體","藝","緣"])s[k]=Math.max(0,s[k]);s.壓=Math.max(0,Math.min(100,s.壓));s.$=Math.max(0,s.$);for(const k in s.aff)s.aff[k]=Math.max(0,Math.min(100,s.aff[k]));if(s.gov)for(const k of["t","p","a"])s.gov[k]=Math.max(0,Math.min(100,s.gov[k]))}
 const BASE_CHAR_AGES={
  self:16,墨:18,青:20,蕭:19,顧:19,霜:21,蘇:24,芷:20,凌:19,鶯:20,玄:38,花:32,
@@ -881,6 +949,8 @@ function panels(){
  const ul=$("log");ul.innerHTML="";(log.length?log.slice(0,60):["還沒有紀錄。"]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
  const sn=seen();
  const ord={good:0,nor:1,hid:2,bad:3},cnt={};ENDS.forEach(e=>{const t=etag(e.id)[1];cnt[t]=cnt[t]||[0,0];cnt[t][1]++;if(sn.includes(e.id))cnt[t][0]++});$("endn").textContent=sn.length+" / "+ENDS.length+"（良緣 "+cnt.good.join("/")+"、普通 "+cnt.nor.join("/")+"、隱藏 "+cnt.hid.join("/")+"、壞 "+cnt.bad.join("/")+"）";
+ const ag=achSeen();$("achn").textContent=ag.length+" / "+ACH.length;
+ $("achs").innerHTML=ACH.map(a=>{const g=ag.includes(a.id);return`<li class="${g?"got":""}">${g?"🏆":"🔒"} ${g?esc(a.t):"？？？"}<small>${esc(a.d)}</small></li>`}).join("");
  $("ends").innerHTML=[...ENDS].sort((x,y)=>ord[etag(x.id)[1]]-ord[etag(y.id)[1]]).map(e=>{const g=sn.includes(e.id),[tl,tc]=etag(e.id);return`<li class="${g?"got":""}"><i class="et ${tc}">${tl.slice(0,2)}</i>${g?esc(e.t):"？？？"}${g?"":`<small>線索：${esc(endHint(e))}</small>`}</li>`}).join("");
 }
 function speaker(w){const f=$("face");f.className="face";f.textContent="";f.style.background="";dlg.classList.toggle("narr",w==="旁白");
@@ -1004,7 +1074,7 @@ function prompt(){
  else if(a.id==="brothel"&&s.post>=1){n="巡視醉月樓";d="暗訪查帳、指點雅樂與情報 高收入 才藝↑ 人緣↑"}
  else if(a.id==="rest"&& (inPal||s.post===2)){n="宮苑休沐";d="於寢殿花園靜養身心 疲勞↓↓"}
  else if(a.id==="fav_pavilion"&&ctrlIsMale()){n="傳召妃嬪";d="身為天子，隨意傳召後宮妃嬪、進貢美人伴駕 賞銀↑ 人緣↑ 疲勞↓↓"}
- const est=[];if(a.gain)for(const k in a.gain){const v=a.gain[k];if(Array.isArray(v))est.push(SN[k]+" +"+v[0]+"~"+v[1]);else if(k==="壓")est.push("疲勞 "+(v>0?"+"+v:v))}if(a.earn)est.push("賺 "+a.earn[0]+"~"+a.earn[1]+"文");
+ const est=[];if(a.gain)for(const k in a.gain){const v=a.gain[k];if(Array.isArray(v))est.push(SN[k]+" +"+v[0]+"~"+v[1]);else if(k==="壓")est.push("疲勞 "+(v>0?"+"+v:v))}if(a.earn)est.push("賺 "+a.earn[0]+"~"+a.earn[1]+"文");if(a.id===s.lastAct&&s.streak>=3)est.push("⚠ 再做會倦怠");else if(a.id===s.lastAct&&s.streak>=1)est.push("✨ 熟練中");
  return{n,d:(a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""))+(est.length?"｜"+est.join(" "):""),g:a.g,c:a.c,warn:s.壓>=70&&a.gain&&a.gain.壓>0,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}
  }),false,k=>act(list[k].id));if(window._hint){const hd=document.createElement("div");hd.className="chhint";hd.textContent="💡 "+window._hint;$("choices").prepend(hd)}}
 function sickMonth(){const n=activeActorName(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
@@ -1040,10 +1110,12 @@ function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].inclu
  if(id==="switch_ctrl"){switchCtrlFlow(()=>{turn++;month()});return}
  if(id==="summon_char"){openSummonModal(true);return}
  const n=nm(),when=dateText(turn),a=ACTS.find(x=>x.id===id),L=[["旁白",when+"，"+n+a.v+"。"]];
+ s.streak=(s.lastAct===id)?(s.streak||0)+1:1;s.lastAct=id;
+ const mastered=s.streak>=2&&s.streak<=3,bored=s.streak>=4;
  if(a.cost)s.$-=a.cost;
  const got=[],bx=[];
  const oldRank=id==="brothel"?bRank():0;
- for(const k in a.gain){const g=a.gain[k];let v=Array.isArray(g)?r(g[0],g[1]):g;if(k!=="壓"&&v>0)v+=bonus(k);s[k]+=v;if(k!=="壓"&&v>0)got.push(SN[k]+" +"+v);if(k==="壓")got.push("疲勞 "+(v>0?"+":"")+v)}
+ for(const k in a.gain){const g=a.gain[k];let v=Array.isArray(g)?r(g[0],g[1]):g;if(k!=="壓"&&v>0){v+=bonus(k);if(mastered)v+=1;if(bored)v=Math.max(1,v-1)}if(k==="壓"&&v>0&&bored)v+=4;s[k]+=v;if(k!=="壓"&&v>0)got.push(SN[k]+" +"+v);if(k==="壓")got.push("疲勞 "+(v>0?"+":"")+v)}
  if(id==="busk"){let m=r(60,110)+Math.round(Math.min(220,Math.max(s.藝,s.體)*1.4));const ev=Math.random()<.45?r(0,3):-1;
  if(ev===0){m=Math.round(m/2);bx.push(["旁白","表演到一半下起大雨，圍觀的人一哄而散。"])}
  else if(ev===1){if(s.體>=60){s.緣+=2;bx.push(["旁白","幾個地痞說這是他們的地盤，"+n+"把竹竿一橫，他們就摸摸鼻子走了。"]);got.push("人緣 +2")}else{m=Math.max(0,m-30);bx.push(["旁白","幾個地痞說這是他們的地盤，"+n+"只好換到冷清的角落。"])}}
@@ -1072,6 +1144,8 @@ function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].inclu
  s.cnt[id]=(s.cnt[id]||0)+1;
  if(id==="brothel"&&bRank()>oldRank){bx.push(["旁白","✨ 憑著出眾才情，"+n+"在醉月樓晉升為「"+BRANK[bRank()].n+"」！"])}
  if(id==="brothel"&&s.post===1&&(s.endId==="emp_consort"||s.endId==="consort"||s.emp===2)&&!s.dual){s.dual=1;bx.push(["旁白","✨ 你決定白日母儀天下、夜裡暗掌醉月樓，開啟「賢后兼營青樓」雙重人生！"])}
+ if(mastered)bx.push(["旁白","✨ 連續做同一課業，她越來越熟練了。（收益 +1）"]);
+ if(bored)bx.push(["旁白","💤 同樣的日子過了太久，她有些倦怠，提不起勁。（收益 -1、疲勞 +4）"]);
  L.push(["女兒",SAY[id][r(0,1)],bounce],...bx);
  let line=when+"｜"+a.n;
  let npc=a.npc;if(id==="clinic"&&s.aff.顧>0&&(s.aff.芷===0||Math.random()<.45))npc="芷";if(id==="martial"&&s.aff.青>0&&(s.aff.凌===0||Math.random()<.45))npc="凌";if(id==="music")npc="鶯";if(id==="busk"&&s.藝>=40&&Math.random()<.35)npc="霜";if(id==="outing"&&s.緣>=40&&Math.random()<(s.aff.蕭>0?.5:.6))npc="蕭";
@@ -1084,7 +1158,7 @@ function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].inclu
  clamp();log.unshift(line+"。"+got.join("、"));
  if(s.壓>=100){sick=true;L.push(["女兒","我……我好累……"],["旁白","⚠ "+n+"累過頭了，下個月會病倒。"]);log.unshift("⚠ "+n+"累過頭了！")}
  const needEmp=id==="busk"&&!s.emp&&((s.cnt.busk||0)>=2||s.藝>=25||s.體>=25);
- hud();play(L,()=>{if(needEmp)empMeet(()=>{turn++;month()});else{turn++;month()}})}
+ hud();play(L,()=>{checkAch();const go=()=>{if(needEmp)empMeet(()=>{turn++;month()});else{turn++;month()}};maybeRandomEvent(go)})}
 function empMeet(next){const n=nm(),when=dateText(turn);setBg("market");showNpc("帝");
  play([["旁白","曲終人散之際，廟口人群外一名身著玄金錦袍的俊朗青年駐足良久，身旁隨從皆神色恭謹、氣度不凡。"],["旁白","方才"+n+"在街頭賣藝時回眸一笑，那青年竟看得失了神，手中金摺扇停在半空。"],["帝","好一個靈動出塵的姑娘……朕——咳，在下趙珩，今日微服行經此地，竟能遇見姑娘，實乃三生有幸。"],["旁白","他眼中滿是驚豔與傾慕，顯然是一見鍾情。隨從連忙雙手奉上一枚雕龍金鑲玉佩。"],["帝","這枚玉佩贈與姑娘留作信物。他日若有機緣，在下必當親自登門求娶，許你一世榮華。"]],
  ()=>choose([{n:"收下龍紋玉佩，含笑致謝",d:"趙珩好感大增、銀錢 +300，開啟後續劇情"},{n:"婉拒玉佩，只留清談數語",d:"趙珩好感提升、學識 +4，開啟後續劇情"},{n:"當眾謝絕，不願攀附權貴",d:"婉拒這段緣分，武藝 +3"}],true,k=>{
