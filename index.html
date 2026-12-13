@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="青春育成計畫：古風養成 AVG 網頁遊戲，安排每月行程、提升能力、結識各路人物，走向不同的人生結局。">
+<meta name="theme-color" content="#1e284a">
+<link rel="preload" as="image" href="bg_room.webp">
+<link rel="preload" as="image" href="girl.webp">
 <title>青春育成計畫</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
@@ -149,11 +153,42 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 @keyframes hop{40%{transform:translateY(-6px)}}
 .slots{display:grid;gap:8px;margin:8px 0 14px}.slot{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.slot.has{border-color:var(--gold)}.slot b{display:block;font:700 16px "LXGW WenKai TC",serif;color:var(--ink)}.slot small{display:block;color:var(--soft);font:13px "Noto Sans TC",sans-serif;margin-top:2px}.sacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.sbtn{font:700 14px "LXGW WenKai TC",serif;border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;border:1.5px solid var(--gold);background:var(--navy);color:#fff}.sbtn:hover:not(:disabled){background:#34427a}.sbtn.load{background:var(--cin);border-color:var(--cin)}.sbtn.del{background:transparent;color:var(--soft);border-color:var(--line)}.sbtn:disabled{opacity:.4;cursor:not-allowed}.sio{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* 精修輪次（2026-12-13）：手機 HUD、面板捲動、焦點與對比 */
+button:focus-visible,input:focus-visible,select:focus-visible,.dlg:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.mb:active,.ch:active,.item:active,.sbtn:active{transform:translateY(1px)}
+.panel{background:rgba(14,8,10,.58);backdrop-filter:blur(3px)}
+.sheet{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.sheet::-webkit-scrollbar,#sumList::-webkit-scrollbar{width:6px}
+.sheet::-webkit-scrollbar-thumb,#sumList::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+#sumList{max-height:min(34vh,260px)!important;overflow-y:auto;overscroll-behavior:contain;border:1.5px solid var(--line);border-radius:12px;padding:8px;background:rgba(255,255,255,.45);scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.item.poor{opacity:.68}
+.item.poor em{color:#8a5a1d}
+.toast{max-width:min(92vw,560px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media(max-width:600px){
+ :root{--dh:clamp(98px,15.5vh,138px)}
+ .hud{gap:6px;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}
+ .hud>.badge{padding:5px 9px;max-width:44vw}
+ .badge .t{font-size:11px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .badge .d{font-size:17px;white-space:nowrap}
+ .badge .c{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .right{gap:6px;flex:1;min-width:0}
+ .money{align-self:flex-end;padding:4px 10px;font-size:16px}
+ .menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}
+ .mb{min-width:0;min-height:38px;padding:3px 2px;font-size:14px}
+ .dlg{width:calc(100% - 16px);bottom:max(8px,env(safe-area-inset-bottom));padding:12px 18px 14px 14px}
+ .say{font-size:17px;line-height:1.55}
+ .face{width:64px}
+ .panel{padding:10px}
+ .sheet{max-height:min(88dvh,760px);padding:16px 14px 18px}
+ .sheet h3{font-size:22px;padding-right:44px}
+ .field input,.field select{max-width:100%}
+}
 </style>
 </head>
 <body>
 <div class="stage" id="stage">
- <div class="world" id="world" role="img" aria-label="遊戲場景"><div class="bgs" id="bgs"><img class="bgi on day" id="bgA" alt="" src="bg_room.webp"><img class="bgi" id="bgB" alt=""></div><div class="cam" id="cam"></div></div>
+ <div class="world" id="world" role="img" aria-label="遊戲場景"><div class="bgs" id="bgs"><img class="bgi on day" id="bgA" alt="" src="bg_room.webp" fetchpriority="high" decoding="async"><img class="bgi" id="bgB" alt="" decoding="async"></div><div class="cam" id="cam"></div></div>
  <div class="hud">
  <div class="badge"><span class="t">青春育成計畫</span><span class="d" id="date">十六歲・正月</span><span class="c" id="clsl">閨閣千金</span><span class="bar"><i id="term"></i></span></div>
  <div class="right">
@@ -288,13 +323,13 @@ const NPCS=[
 const TRIBUTE_BEAUTIES=[
  {id:"韓",n:"金秀妍",origin:"朝鮮王室",title:"碧玉宮裝美人",desc:"翡翠色金紋唐衣羅裙、溫婉端莊的朝鮮王室貢女，精通宮廷雅樂與茶禮",stat:"藝",age:18},
  {id:"波",n:"莎赫拉",origin:"波斯絲路王庭",title:"緋金薄紗公主",desc:"緋紅鎏金薄紗宮裝、綠松石額飾的波斯王庭貢女，舉手投足風情萬種",stat:"緣",age:19},
- {id:"蓮貢",n:"柳若蓮",origin:"江南蘇杭名門",title:"煙藍清蓮才女",desc:"煙藍銀絲蓮紋漢服、手持圓團扇的江南名門貢女，詩畫雙絕、清麗出塵",stat:"智",age:17},
+ {id:"蓮貢",n:"柳若蓮",origin:"江南蘇杭名門",title:"煙藍清蓮才女",desc:"煙藍銀絲蓮紋漢服、手持圓團扇的江南名門貢女，詩畫雙絕、清麗出塵",stat:"智",age:18},
  {id:"海",n:"海音兒",origin:"南海珍珠諸島",title:"孔雀藍琵琶姬",desc:"孔雀藍金邊宮裝、頭簪紅珊瑚與珍珠的南海諸島貢女，懷抱象牙琵琶天籟動人",stat:"體",age:18},
  {id:"鳳",n:"沈鳳儀",origin:"洛陽",title:"紅金鳳冠貴女",desc:"紅金鳳紋漢服、頭戴鳳冠的洛陽貢女，執貢盤進獻，精通歌舞與茶禮",stat:"藝",age:19},
  {id:"錦",n:"蕭錦瑟",origin:"揚州",title:"金縷紅裳才女",desc:"金縷紅裳曳地、執團扇的揚州名門貢女，詩畫雙絕、溫婉動人",stat:"緣",age:18},
  {id:"昭",n:"陸昭華",origin:"成都",title:"蜀錦鳳紋美人",desc:"蜀錦鳳紋漢服、手持書卷的成都名門貢女，詩書茶道皆精、從容有度",stat:"智",age:18},
  {id:"歡",n:"顧清歡",origin:"蘇州",title:"金鳳紅裳貴女",desc:"金鳳紅裳輕揚、腰懸玉鈴的蘇州貢女，劍舞驚鴻、明朗動人",stat:"體",age:19},
- {id:"棠",n:"白玉棠",origin:"嶺南",title:"荔枝紅金貢女",desc:"荔枝紅金漢服、執貢盤的嶺南貢女，歌聲輕柔、靈動可人",stat:"藝",age:17},
+ {id:"棠",n:"白玉棠",origin:"嶺南",title:"荔枝紅金貢女",desc:"荔枝紅金漢服、執貢盤的嶺南貢女，歌聲輕柔、靈動可人",stat:"藝",age:18},
  {id:"綃",n:"楚紅綃",origin:"燕雲",title:"鳳紋橙金美人",desc:"鳳紋橙金漢服、英姿颯爽的燕雲貢女，邊塞歌舞豪邁、笑意明朗",stat:"緣",age:18}
 ];
 const OUTFITS=[
@@ -424,9 +459,9 @@ const SPR={
  娜:{img:"npc_dancer_na.webp",fallback:"npc_li.webp",full:472,ar:0.6709,face:"npc_dancer_na.webp",fpos:"47% 8%",fsize:"290%"},
  薩:{img:"npc_silk_beauty.webp",fallback:"npc_li.webp",full:472,ar:0.6664,face:"npc_silk_beauty.webp",fpos:"50% 12%",fsize:"290%"},
  婉:{img:"npc_lady_jiang.webp",fallback:"npc_xian.webp",full:470,ar:0.5974,face:"npc_lady_jiang.webp",fpos:"49% 12%",fsize:"290%"},
- 瑤:{img:"npc_historian_yao.webp",fallback:"npc_lady_jiang.webp",full:470,ar:0.6667,face:"npc_historian_yao.webp",fpos:"50% 13%",fsize:"290%"},
- 珠:{img:"npc_librarian_zhu.webp",fallback:"npc_lady_jiang.webp",full:470,ar:0.6667,face:"npc_librarian_zhu.webp",fpos:"50% 13%",fsize:"290%"},
- 醫:{img:"npc_archivist_su.webp",fallback:"npc_lady_jiang.webp",full:468,ar:0.6667,face:"npc_archivist_su.webp",fpos:"50% 13%",fsize:"290%"},
+ 瑤:{img:"npc_historian_yao.webp",fallback:"npc_xian.webp",full:470,ar:0.6667,face:"npc_historian_yao.webp",fpos:"50% 13%",fsize:"290%"},
+ 珠:{img:"npc_librarian_zhu.webp",fallback:"npc_chen.webp",full:470,ar:0.6667,face:"npc_librarian_zhu.webp",fpos:"50% 13%",fsize:"290%"},
+ 醫:{img:"npc_archivist_su.webp",fallback:"npc_de.webp",full:468,ar:0.6667,face:"npc_archivist_su.webp",fpos:"50% 13%",fsize:"290%"},
  韓:{img:"npc_tribute_kr.webp",fallback:"npc_xian.webp",full:470,ar:0.75,face:"npc_tribute_kr.webp",fpos:"50% 14%",fsize:"290%"},
  波:{img:"npc_tribute_persia.webp",fallback:"npc_li.webp",full:472,ar:0.75,face:"npc_tribute_persia.webp",fpos:"50% 14%",fsize:"290%"},
  蓮貢:{img:"npc_tribute_lotus.webp",fallback:"npc_lady_jiang.webp",full:470,ar:0.75,face:"npc_tribute_lotus.webp",fpos:"50% 14%",fsize:"290%"},
@@ -481,7 +516,7 @@ const BASE_CHAR_AGES={
  self:16,墨:18,青:20,蕭:19,顧:19,霜:21,蘇:24,芷:20,凌:19,鶯:20,玄:38,花:32,
  帝:26,淑:22,賢:22,麗:21,如:22,貴:22,德:20,宸:23,宇:23,燁:27,纓:22,泰:25,
  宛:21,弦:21,梟:24,迦:21,塵:22,奶:25,娜:19,薩:20,婉:21,瑤:23,珠:24,醫:22,
- 韓:18,波:19,蓮貢:17,海:18,鳳:19,錦:18,昭:18,歡:19,棠:17,綃:18,幼:16
+ 韓:18,波:19,蓮貢:18,海:18,鳳:19,錦:18,昭:18,歡:19,棠:18,綃:18,幼:19
 };
 function zhAge(y){
  y=Math.max(1,Math.floor(y));
@@ -502,15 +537,16 @@ function getCharBaseAge(id){
  s.charAges[id]=base;
  return base;
 }
+function minAgeOfChar(id){return (id||"self")==="self"?16:18}
 function ageOfChar(id, t){
  const tt=(t==null?turn:t);
  const cid=id||(s.ctrlCharId||"self");
- return Math.max(12,getCharBaseAge(cid)+Math.floor(tt/12));
+ return Math.max(minAgeOfChar(cid),getCharBaseAge(cid)+Math.floor(tt/12));
 }
 function setCharCurrentAge(id, newAge){
  const cid=id||(s.ctrlCharId||"self");
  if(!s.charAges)s.charAges={};
- const target=Math.max(12,Math.min(120,Math.floor(newAge)));
+ const target=Math.max(minAgeOfChar(cid),Math.min(120,Math.floor(newAge)));
  s.charAges[cid]=target-Math.floor(turn/12);
 }
 function eraYearText(t){
@@ -641,6 +677,7 @@ function drawRoom(){
  $("world").classList.toggle("night",n);
 }
 const BG={room:"bg_room.webp",market:"bg_market.webp",court:"bg_court.webp",tea:"bg_tea.webp",brothel:"bg_brothel.webp",garden:"bg_garden.webp",drill:"bg_drill.webp",frontier:"bg_frontier.webp",bedchamber:"bg_bedchamber.webp",tent:"bg_tent.webp"};let curBg="room",warLook=false;
+let bgPreloaded=false;function preloadBgs(){if(bgPreloaded)return;bgPreloaded=true;Object.values(BG).forEach(src=>{const im=new Image();im.decoding="async";im.src=src})}
 function setBg(k){if(!BG[k]||k===curBg)return;const wasB=curBg==="brothel";curBg=k;const a=$("bgA"),b=$("bgB"),on=a.classList.contains("on")?a:b,off=on===a?b:a;off.src=BG[k];off.classList.toggle("day",["room","market","garden","drill","frontier","bedchamber"].includes(k));off.classList.add("on");on.classList.remove("on");if(wasB||k==="brothel")drawRoom()}
 function place(el,sp,x,z){let w,hh,y;if(sp&&sp.full){hh=sp.full;w=hh*sp.ar;y=RH/2-hh/2}else if(sp){hh=sp.vis;w=hh*sp.ar;y=RH/2-LIFT-hh/2}else{hh=GH;w=GH*.631;y=RH/2-GH/2}
  el.style.width=w.toFixed(0)+"px";el.style.height=hh.toFixed(0)+"px";el.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y.toFixed(0)}px,${z}px)`;el.classList.toggle("cut",!!sp&&!sp.full)}
@@ -4097,8 +4134,9 @@ if($("agePlus1"))$("agePlus1").addEventListener("click",()=>adjustCurrentActorAg
 if($("agePlus5"))$("agePlus5").addEventListener("click",()=>adjustCurrentActorAge(5));
 if($("ageCustomBtn"))$("ageCustomBtn").addEventListener("click",()=>{
  const cur=ageOfChar();
- const val=parseInt((window.prompt("請輸入「"+activeActorName()+"」的目標歲數（12～120）：",String(cur))||"").trim(),10);
- if(!isNaN(val)&&val>=12&&val<=120)adjustCurrentActorAge(0,val);
+ const minAge=minAgeOfChar(s.ctrlCharId||"self");
+ const val=parseInt((window.prompt("請輸入「"+activeActorName()+"」的目標歲數（"+minAge+"～120）：",String(cur))||"").trim(),10);
+ if(!isNaN(val)&&val>=minAge&&val<=120)adjustCurrentActorAge(0,val);
 });
 
 let selectedSummonId="貴",summonAdvanceTurn=false;
@@ -4435,6 +4473,7 @@ buildWorld();frame();requestAnimationFrame(tick);
 if(turn===0&&!log.length)titleCard("青春育成計畫","爹娘養女兒的三年",()=>play([["旁白","大景・永熙年間，江南水鄉住著一戶尋常人家。"],["旁白","爹娘膝下只有一個女兒，取名"+nm()+"，自小捧在手心裡疼愛。"],["旁白","今年她十六歲了，正是該學本事、為往後人生作打算的年紀。"],["旁白","從這個正月起，爹娘要親手為她安排每一門課業——三年之後，她會長成什麼樣的姑娘，全看這三年的安排。"],["旁白","從今天起，每個月都由你們為她安排課業。三年之後，她會長成什麼樣的姑娘呢？"],["女兒","爹、娘，請多指教！",bounce]],month));
 else month();
 }
+if("requestIdleCallback" in window)requestIdleCallback(preloadBgs,{timeout:4000});else setTimeout(preloadBgs,2500);
 </script>
 </body>
 </html>
