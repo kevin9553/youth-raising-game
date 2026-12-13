@@ -155,6 +155,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 
+
+/* 精修輪次三（2026-12-13）：節奏、引導、回饋 */
+.ch.warn{border-color:#e04a3a;box-shadow:0 0 0 1.5px rgba(224,74,58,.65)}
+.choices.many .ch{padding:6px 8px}.choices.many .ch small{font-size:11px;line-height:1.35}
+.chhint{grid-column:1/-1;background:rgba(30,40,74,.92);color:#ffe9b8;border:1.5px solid rgba(217,168,74,.7);border-radius:10px;padding:6px 12px;font:600 13.5px "Noto Sans TC",sans-serif;text-align:center}
+#autoBtn{position:absolute;top:8px;right:10px;z-index:3;font:700 12.5px "Noto Sans TC",sans-serif;color:#cfd8f5;background:rgba(255,255,255,.08);border:1.5px solid rgba(217,168,74,.55);border-radius:999px;padding:3px 10px;cursor:pointer}
+#autoBtn.on{background:var(--gold);color:#3a2a08;border-color:var(--gold)}
+.ends li small{display:block;color:var(--soft);font-size:12.5px;margin-top:1px}
 /* 精修輪次二（2026-12-13）：課業選項緊湊化、捲動提示 */
 .choices.on{background:rgba(20,16,28,.42);border:1.5px solid rgba(217,168,74,.55);border-radius:12px;padding:8px;backdrop-filter:blur(3px)}
 .choices.many{gap:6px}
@@ -197,6 +205,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.dlg:focus-visible
  .sheet h3{font-size:22px;padding-right:44px}
  .field input,.field select{max-width:100%}
 }
+.choices.many{gap:5px}.choices.many .ch{min-height:44px;padding:5px 8px}.choices.many .ch b{font-size:14.5px}.choices.many .ch small{font-size:11px;line-height:1.3}.chhint{padding:4px 10px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -213,7 +222,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.dlg:focus-visible
  </div>
  <div class="title" id="title"><div id="titletxt"></div></div>
  <div class="choices" id="choices"></div>
- <div class="dlg" id="dlg" role="button" tabindex="0" aria-label="點擊繼續"><span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span><div class="face" id="face" aria-hidden="true"></div><div><span class="nm" id="who">小安</span><p class="say" id="say" aria-live="polite"></p></div><span class="more"></span></div>
+ <div class="dlg" id="dlg" role="button" tabindex="0" aria-label="點擊繼續"><span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span><div class="face" id="face" aria-hidden="true"></div><div><span class="nm" id="who">小安</span><p class="say" id="say" aria-live="polite"></p></div><span class="more"></span><button id="autoBtn" type="button" aria-pressed="false">自動</button></div>
  <div class="toast" id="toast"></div>
 </div>
 <div class="panel" id="pStat"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3 id="statTitle">女兒的能力</h3><div class="job" id="job"></div><div id="stats"></div><p class="muted" id="warn"></p><h4>人物</h4><div id="npcs"></div></div></div>
@@ -222,7 +231,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.dlg:focus-visible
 <div class="panel" id="pLog"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>成長日記</h3><ul class="log" id="log"></ul></div></div>
 <div class="panel" id="pEnd"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>結局收集</h3><p class="muted">已見過 <b id="endn">0 / 45</b> 種結局</p><h4>結局一覽</h4><ul class="ends" id="ends"></ul></div></div>
 <div class="panel" id="pSave"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>存檔與讀檔</h3><p class="muted">遊戲每月會自動存檔；您也可以手動存入下方欄位，或匯出存檔檔備份。</p><div class="slots" id="slots"></div><h4>檔案備份（跨裝置／換資料夾用）</h4><div class="sio"><button class="btn" id="expSave">匯出存檔 (.json)</button><button class="btn ghost" id="impSaveBtn">匯入存檔 (.json)</button><input type="file" id="impSave" accept=".json,application/json" hidden></div></div></div>
-<div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field" id="lustQuickBox" style="gap:8px"><button class="sbtn" id="trigLust1" type="button">立即啟動：昏君強召玩弄妃子</button><button class="sbtn load" id="trigLust2" type="button">立即引爆：太子怒殺昏君・監國</button><button class="sbtn" id="trigNewEmp" type="button" style="background:#5b3a8a;border-color:#d9a84a">無盡模式：新太子登基／新帝昏君切換</button><button class="sbtn" id="trigSummonSet" type="button" style="background:#8c3b9c;border-color:#d9a84a">隨時召喚並新增角色</button><button class="sbtn load" id="trigBastardCrown" type="button" style="background:#9d2458;border-color:#d9a84a">太子＋庶出・同時玩弄吃奶</button><button class="sbtn load" id="trigCoupRevolt" type="button" style="background:#9e1b24;border-color:#d9a84a">討伐逼宮・改朝換代（獻貢美人）</button></div><div class="field" style="gap:6px"><label>主控年齡</label><button class="sbtn" id="ageMinus5" type="button">-5歲</button><button class="sbtn" id="ageMinus1" type="button">-1歲</button><button class="sbtn" id="ageSet18" type="button">設為18歲</button><button class="sbtn" id="agePlus1" type="button">+1歲</button><button class="sbtn" id="agePlus5" type="button">+5歲</button><button class="sbtn load" id="ageCustomBtn" type="button">自訂歲數</button></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
+<div class="panel" id="pSet"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>設定</h3><div class="field"><label for="nm">女兒的名字</label><input id="nm" maxlength="8" value="小安"></div><div class="field"><label for="txtSpeed">文字速度</label><select id="txtSpeed" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="slow">慢</option><option value="normal">正常</option><option value="fast">快</option><option value="instant">瞬間顯示</option></select></div><div class="field"><label for="empMode">皇帝路線</label><select id="empMode" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="auto">自動（依劇情勸諫或縱容決定）</option><option value="pure">深情明君（遏止淫亂・不強召皇子妃與太子妃）</option><option value="lust">昏君淫亂（廣納三妃・太子殺君・小安監國親征）</option></select></div><div class="field" id="lustQuickBox" style="gap:8px"><button class="sbtn" id="trigLust1" type="button">立即啟動：昏君強召玩弄妃子</button><button class="sbtn load" id="trigLust2" type="button">立即引爆：太子怒殺昏君・監國</button><button class="sbtn" id="trigNewEmp" type="button" style="background:#5b3a8a;border-color:#d9a84a">無盡模式：新太子登基／新帝昏君切換</button><button class="sbtn" id="trigSummonSet" type="button" style="background:#8c3b9c;border-color:#d9a84a">隨時召喚並新增角色</button><button class="sbtn load" id="trigBastardCrown" type="button" style="background:#9d2458;border-color:#d9a84a">太子＋庶出・同時玩弄吃奶</button><button class="sbtn load" id="trigCoupRevolt" type="button" style="background:#9e1b24;border-color:#d9a84a">討伐逼宮・改朝換代（獻貢美人）</button></div><div class="field" style="gap:6px"><label>主控年齡</label><button class="sbtn" id="ageMinus5" type="button">-5歲</button><button class="sbtn" id="ageMinus1" type="button">-1歲</button><button class="sbtn" id="ageSet18" type="button">設為18歲</button><button class="sbtn" id="agePlus1" type="button">+1歲</button><button class="sbtn" id="agePlus5" type="button">+5歲</button><button class="sbtn load" id="ageCustomBtn" type="button">自訂歲數</button></div><p class="muted">點對話框或按 Enter、空白鍵可以繼續；文字跑到一半點一下會直接顯示整句。</p><h4>重新開始</h4><button class="btn ghost" id="restart">從十六歲正月重新開始</button></div></div>
 <div class="panel" id="pSummon"><div class="sheet"><button class="x" aria-label="關閉">×</button><h3>隨時召喚並新增角色</h3><p class="muted">選擇要立即召喚登場的角色（可傳召皇室、後宮妃嬪、進貢美人、選秀新秀或男寵進行互動），或於下方新增自訂角色加入名錄！</p><div class="field" style="gap:6px"><select id="sumCat" style="font:15px 'LXGW WenKai TC',serif;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="all">全部角色</option><option value="harem">後宮妃嬪＆進貢美人</option><option value="royal">皇室＆皇子</option><option value="fav">攬月別院男寵</option><option value="jianghu">江湖＆市井故友</option><option value="custom">自訂新增角色</option></select><button class="sbtn load" id="doSummonNow" type="button">立即召喚互動</button></div><div class="items" id="sumList" style="max-height:240px;overflow-y:auto;margin:8px 0"></div><h4>＋ 新增自訂角色</h4><div class="field"><input id="newCharName" maxlength="10" placeholder="角色姓名（如：蘇奶娘）"><select id="newCharRole" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="新朝進貢絕色美人">新朝進貢絕色美人</option><option value="幼帝選秀新納乳娘">幼帝選秀新納乳娘</option><option value="後宮新晉寵妃">後宮新晉寵妃</option><option value="皇子府側妃">皇子府側妃</option><option value="攬月別院新男寵">攬月別院新男寵</option><option value="攬月別院新妃嬪">攬月別院新妃嬪</option><option value="江湖神祕客卿">江湖神祕客卿</option></select><select id="newCharLook" style="font:15px 'LXGW WenKai TC',serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)"><option value="韓">立繪：朝鮮進貢碧玉宮裝</option><option value="波">立繪：波斯進貢緋金紗衣</option><option value="蓮貢">立繪：江南進貢煙藍蓮裙</option><option value="海">立繪：南海進貢孔雀藍琵琶</option><option value="鳳">立繪：洛陽進貢紅金鳳冠</option><option value="錦">立繪：揚州進貢金縷紅裳</option><option value="昭">立繪：成都進貢蜀錦鳳紋</option><option value="歡">立繪：蘇州進貢金鳳紅裳</option><option value="棠">立繪：嶺南進貢荔枝紅金</option><option value="綃">立繪：燕雲進貢鳳紋橙金</option><option value="奶">立繪：御前乳娘粉紗裝</option><option value="娜">立繪：西域紅衣舞姬裝</option><option value="薩">立繪：絲路外邦琵琶美人裝</option><option value="婉">立繪：江知婉眼鏡青衫裝</option><option value="瑤">立繪：沈清瑤紫衣修史官裝</option><option value="珠">立繪：顧明珠寶藍樓主裝</option><option value="醫">立繪：蘇婉清青瓷醫史裝</option><option value="幼">立繪：新朝幼帝黑金龍袍</option><option value="貴">立繪：明豔貴妃裝</option><option value="德">立繪：溫婉粉白宮裝</option><option value="麗">立繪：西域金飾舞衣</option><option value="宛">立繪：清雅白蓮宮裝</option><option value="淑">立繪：淡紫香爐宮裝</option><option value="賢">立繪：翠綠玉笛宮裝</option><option value="如">立繪：紅紫花魁宮裝</option><option value="纓">立繪：紅纓女將鎧甲</option><option value="弦">立繪：清冷琴師男寵</option><option value="梟">立繪：精壯護衛男寵</option><option value="迦">立繪：西域舞郎男寵</option><option value="塵">立繪：風流才子男寵</option></select><button class="btn" id="addCustomCharBtn" type="button">新增並立即召喚</button></div></div></div>
 <div class="panel" id="pFin"><div class="sheet endcard" id="endcard"></div></div>
 <script>
@@ -505,6 +514,10 @@ const TURNS=36,PROMPT="爹、娘，這個月的課業是……？";
 const OUTFIT={智:"#3a6ea5",體:"#3f8f6e",藝:"#8a5aa8",緣:"#d8708a"};
 const shade=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 let s,turn,sick,log,festDone,hop=false,typer=0;
+const PREFS=(()=>{try{return Object.assign({speed:"normal",auto:false},JSON.parse(localStorage.getItem("raise2_prefs")||"{}"))}catch(e){return{speed:"normal",auto:false}}})();
+function savePrefs(){try{localStorage.setItem("raise2_prefs",JSON.stringify(PREFS))}catch(e){}}
+let autoT=0;
+function maybeAuto(){clearTimeout(autoT);if(PREFS.auto&&mode==="talk"&&!typing&&!document.querySelector(".panel.on"))autoT=setTimeout(()=>{if(PREFS.auto&&mode==="talk")next()},950)}
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fresh(){clearCustomChars();s={智:10,體:10,藝:10,緣:10,壓:0,$:500,aff:{墨:0,青:0,蕭:0,顧:0,霜:0,蘇:0,芷:0,凌:0,鶯:0,玄:0,花:0,帝:0,淑:0,賢:0,麗:0,如:0,貴:0,德:0,宸:0,宇:0,燁:0,纓:0,泰:0,宛:0,奶:0,娜:0,薩:0,婉:0,瑤:0,珠:0,醫:0,韓:0,波:0,蓮貢:0,海:0,鳳:0,錦:0,昭:0,歡:0,棠:0,綃:0,幼:0,蓮:0},lover:null,conf:{},cls:"lady",clsAsk:-1,scam:null,su:0,daoN:0,bComp:0,bWin:0,emp:0,empT:-1,empSumT:-1,post:0,endId:"",endTitle:"",postEv:0,postRank:"",dual:0,gov:{t:50,p:50,a:50},govEv:0,endless:0,prince:0,prT:-1,prName:"趙瑜",prS:{智:10,武:10,德:10},prCnt:0,evDone:[],evLastT:-3,consortsMet:0,shuEv:0,shuSkill:0,xianEv:0,xianPass:0,liEv:0,ruEv:0,ruSkill:0,yeEv:0,yePass:0,taiEv:0,taiPass:0,empArc:0,empArcT:-1,vassal:0,hongEv:0,cpEv:0,cpRevenge:0,storyLastT:-3,empMode:"auto",empChecked:0,favs:[],favLv:{弦:0,梟:0,迦:0,塵:0},favChild:0,favChildName:"",favChildDad:"",favChildGrown:0,favChildJob:"",princeChild:0,princeChildName:"",bastardChildCnt:0,offspringList:[],fleetLv:0,scholarSecrets:0,bankVault:0,herbElixir:0,mileDone:[],age60Done:0,lustFury:0,abdicated:0,usurperName:"",usurperMother:"",ctrlCharId:"self",ctrlCharName:"",dynastyName:"大景",dynastyEra:"永熙",dynastyChanged:0,regimeHistory:[],tributeList:[],fiefs:[],warCount:0,charAges:{},dynastyStartTurn:0,newEmp:0,newEmpMode:"auto",newEmpFury:0,customChars:[],cnt:{},inv:["red"],outfit:"red",sickN:0};turn=0;sick=false;log=[];festDone=-1}
 function packState(){return{s,turn,sick,log,festDone,nm:$("nm").value,empMode:s.empMode||"auto",ts:Date.now(),ends:seen()}}
@@ -822,6 +835,19 @@ function npcRole(p){
  if(p.id==="奶")return s.newEmp===3?"前朝御前乳娘（新朝廢立後歸入太后內廷侍奉）":p.role;
  return p.role||"";
 }
+function endHint(e){const src=e.ok.toString(),parts=[];
+ if(/s\.lover===/.test(src))parts.push("與某人成為戀人");
+ else if(/s\.lover/.test(src))parts.push("與戀人有關");
+ const best={};for(const m of src.matchAll(/s\.([智體藝緣])>=(\d+)/g))best[m[1]]=Math.max(best[m[1]]||0,+m[2]);
+ for(const k in best){const v=best[k];parts.push(SN[k]+(v>=160?"極高":v>=120?"很高":v>=100?"高":"不錯"))}
+ if(/s\.aff\./.test(src)||/s\.aff\[/.test(src))parts.push("與某人交情深");
+ if(/s\.\$>=/.test(src))parts.push("存夠銀錢");
+ if(/s\.cnt\./.test(src))parts.push("常做某種課業");
+ if(/s\.scam/.test(src))parts.push("與騙局事件有關");
+ if(/s\.emp/.test(src))parts.push("與皇帝有關");
+ if(/s\.cls/.test(src))parts.push("與職業有關");
+ if(/s\.sickN/.test(src))parts.push("身體熬壞了");
+ return [...new Set(parts)].slice(0,3).join("＋")||"多探索不同路線"}
 function panels(){
  loves();renderSlots();
  if($("statTitle"))$("statTitle").textContent=isControllingOther()?(activeActorName()+"的能力（"+dynastyLabel()+"）"):"女兒的能力";
@@ -855,7 +881,7 @@ function panels(){
  const ul=$("log");ul.innerHTML="";(log.length?log.slice(0,60):["還沒有紀錄。"]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
  const sn=seen();
  const ord={good:0,nor:1,hid:2,bad:3},cnt={};ENDS.forEach(e=>{const t=etag(e.id)[1];cnt[t]=cnt[t]||[0,0];cnt[t][1]++;if(sn.includes(e.id))cnt[t][0]++});$("endn").textContent=sn.length+" / "+ENDS.length+"（良緣 "+cnt.good.join("/")+"、普通 "+cnt.nor.join("/")+"、隱藏 "+cnt.hid.join("/")+"、壞 "+cnt.bad.join("/")+"）";
- $("ends").innerHTML=[...ENDS].sort((x,y)=>ord[etag(x.id)[1]]-ord[etag(y.id)[1]]).map(e=>{const g=sn.includes(e.id),[tl,tc]=etag(e.id);return`<li class="${g?"got":""}"><i class="et ${tc}">${tl.slice(0,2)}</i>${g?esc(e.t):"？？？"}</li>`}).join("");
+ $("ends").innerHTML=[...ENDS].sort((x,y)=>ord[etag(x.id)[1]]-ord[etag(y.id)[1]]).map(e=>{const g=sn.includes(e.id),[tl,tc]=etag(e.id);return`<li class="${g?"got":""}"><i class="et ${tc}">${tl.slice(0,2)}</i>${g?esc(e.t):"？？？"}${g?"":`<small>線索：${esc(endHint(e))}</small>`}</li>`}).join("");
 }
 function speaker(w){const f=$("face");f.className="face";f.textContent="";f.style.background="";dlg.classList.toggle("narr",w==="旁白");
  if(w==="女兒"){
@@ -877,11 +903,12 @@ function speaker(w){const f=$("face");f.className="face";f.textContent="";f.styl
  }
  else if(w==="旁白"){$("who").textContent=""}
  else{const p=NPCS.find(x=>x.id===w);$("who").textContent=p?p.n:w;if(SPR[w]){f.style.backgroundImage=SPR[w].fallback?`url(${SPR[w].face}),url(${SPR[w].fallback})`:`url(${SPR[w].face})`;if(SPR[w].fpos)f.style.backgroundPosition=SPR[w].fpos;if(SPR[w].fsize)f.style.backgroundSize=SPR[w].fsize;showNpc(w)}else if(p){f.classList.add("npcf");f.style.background=p.c;f.innerHTML="<span>"+esc((p.custom?p.n:p.id).slice(0,1))+"</span>"}}}
-function type(t){full=t;const el=$("say");clearInterval(typer);dlg.classList.remove("wait");if(calm){el.textContent=t;typing=false;dlg.classList.add("wait");return}
- typing=true;let i=0;el.textContent="";typer=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(typer);typing=false;dlg.classList.add("wait")}},32)}
+function type(t){full=t;const el=$("say");clearInterval(typer);clearTimeout(autoT);dlg.classList.remove("wait");const spd={slow:55,normal:32,fast:14,instant:0}[PREFS.speed]??32;if(calm||spd===0){el.textContent=t;typing=false;dlg.classList.add("wait");maybeAuto();return}
+ typing=true;let i=0;el.textContent="";typer=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(typer);typing=false;dlg.classList.add("wait");maybeAuto()}},spd)}
 function play(lines,then){Q=lines.slice();after=then||null;mode="talk";next()}
 function next(){
- if(typing){clearInterval(typer);$("say").textContent=full;typing=false;dlg.classList.add("wait");return}
+ clearTimeout(autoT);
+ if(typing){clearInterval(typer);$("say").textContent=full;typing=false;dlg.classList.add("wait");maybeAuto();return}
  if(mode!=="talk")return;
  if(!Q.length){mode="idle";const f=after;after=null;f&&f();return}
  const [w,t,fx]=Q.shift();speaker(w);if(fx)fx();type(w==="旁白"?t:"「"+t+"」")}
@@ -889,9 +916,9 @@ function bounce(){hop=true;drawRoom();hop=false}
 function fitChoices(){const c=$("choices");if(!c||!c.classList.contains("on"))return;const h=document.querySelector(".hud"),st=c.offsetParent;if(!h||!st)return;const sr=st.getBoundingClientRect(),cr=c.getBoundingClientRect();let top=0;for(const el of h.querySelectorAll("*")){const r=el.getBoundingClientRect();if(r.width&&r.height&&r.right>cr.left&&r.left<cr.right)top=Math.max(top,r.bottom)}const bottom=cr.bottom;c.style.maxHeight=Math.max(120,bottom-Math.max(top,sr.top)-8)+"px"}
 addEventListener("resize",()=>fitChoices());
 function choose(opts,two,cb){const c=$("choices");c.className="choices on"+(two?" two":"")+(opts.length>9?" many":"");c.scrollTop=0;mode="choose";
- c.innerHTML=opts.map((o,i)=>`<button class="ch" data-k="${i}" ${o.off?"disabled":""}>${o.g?`<span class="g" style="background:${o.c}">${o.g}</span>`:""}<span><b>${esc(o.n)}</b>${o.d?`<small>${esc(o.d)}</small>`:""}</span></button>`).join("");fitChoices();
+ c.innerHTML=opts.map((o,i)=>`<button class="ch${o.warn?" warn":""}" data-k="${i}" ${o.off?"disabled":""}>${o.g?`<span class="g" style="background:${o.c}">${o.g}</span>`:""}<span><b>${esc(o.n)}</b>${o.d?`<small>${esc(o.d)}</small>`:""}</span></button>`).join("");fitChoices();
  c.onclick=e=>{const b=e.target.closest(".ch");if(!b||b.disabled)return;e.stopPropagation();c.className="choices";c.innerHTML="";mode="idle";cb(+b.dataset.k)}}
-function titleCard(t,sub,cb){const el=$("title");$("titletxt").innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:"");el.classList.add("on");mode="busy";setTimeout(()=>{el.classList.remove("on");setTimeout(()=>{mode="idle";cb()},calm?0:350)},calm?700:1300)}
+function titleCard(t,sub,cb){const el=$("title");$("titletxt").innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:"");el.classList.add("on");mode="busy";setTimeout(()=>{el.classList.remove("on");setTimeout(()=>{mode="idle";cb()},calm?0:200)},calm?400:700)}
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
 function month(){warLook=false;hideNpc();setBg("room");hud();drawRoom();save();CAM.dolly=calm?0:90;
  if(!s.post&&turn>=TURNS){finale();return}
@@ -935,6 +962,8 @@ function prompt(){
  :!s.endless?(s.empArc>=2?"執掌監國玉璽與三軍兵符，本月該如何經略朝堂與番地？":inPal?"帝后共掌中樞國政，本月該優先處置哪項要務？":"奉詔入閣主理國政，本月該優先推行哪項政務？")
  :isControllingOther()?("已改朝換代由「"+activeActorName()+"」執掌「"+dynastyLabel()+"」，本月要如何號令天下？"):s.abdicated?"已退位歸家、卸下朝政重擔，本月想在家中如何消遣？":s.newEmp===3?"朕坐鎮九五龍椅，本月欲批閱哪方奏章、或幸臨何處？":s.newEmp>=1?"坐鎮慈寧宮垂簾聽政，本月該如何定奪新朝內外大局？":"盛世歲月從容，本月想如何安排朝野與日常？";
  speaker("女兒");type("「"+pLine+"」");mode="choose";
+ const hint=!s.post&&s.壓>=70?"疲勞很高了，這個月先歇息或踏青吧":s.$<100?"銀錢不多了，安排能賺錢的課業吧":!s.post&&(turn+1)%6===0?"下個月有轉職機會，先把想轉的職業條件衝上去":s.lover&&s.aff[s.lover]<50?"戀人好感有點低，記得約會維繫感情":!s.post?["專攻一兩項能力，比平均培養更容易觸發好結局","好感到 30 就能約會，戀愛面板可以看數字","疲勞到 100 會病倒一個月，注意休息","商店的襦裙和用品能加能力，有錢可以逛逛"][turn%4]:"";
+ window._hint=hint;
  const canDate=Object.keys(ROM).some(k=>s.aff[k]>=30);
  const youthOnly=["school","embroid","market","clinic","busk","dance"];
  const civKeep=["self","martial","music","outing"];
@@ -975,8 +1004,9 @@ function prompt(){
  else if(a.id==="brothel"&&s.post>=1){n="巡視醉月樓";d="暗訪查帳、指點雅樂與情報 高收入 才藝↑ 人緣↑"}
  else if(a.id==="rest"&& (inPal||s.post===2)){n="宮苑休沐";d="於寢殿花園靜養身心 疲勞↓↓"}
  else if(a.id==="fav_pavilion"&&ctrlIsMale()){n="傳召妃嬪";d="身為天子，隨意傳召後宮妃嬪、進貢美人伴駕 賞銀↑ 人緣↑ 疲勞↓↓"}
- return{n,d:a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""),g:a.g,c:a.c,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}
- }),false,k=>act(list[k].id))}
+ const est=[];if(a.gain)for(const k in a.gain){const v=a.gain[k];if(Array.isArray(v))est.push(SN[k]+" +"+v[0]+"~"+v[1]);else if(k==="壓")est.push("疲勞 "+(v>0?"+"+v:v))}if(a.earn)est.push("賺 "+a.earn[0]+"~"+a.earn[1]+"文");
+ return{n,d:(a.id==="date"&&!canDate?"先和某人培養好感":d+(a.cost?" 花"+a.cost+"文":""))+(est.length?"｜"+est.join(" "):""),g:a.g,c:a.c,warn:s.壓>=70&&a.gain&&a.gain.壓>0,off:(a.cost&&s.$<a.cost)||(a.id==="date"&&!canDate)}
+ }),false,k=>act(list[k].id));if(window._hint){const hd=document.createElement("div");hd.className="chhint";hd.textContent="💡 "+window._hint;$("choices").prepend(hd)}}
 function sickMonth(){const n=activeActorName(),when=dateText(turn);s.壓=45;s.$-=Math.min(s.$,100);sick=false;s.sickN++;log.unshift(when+"｜"+n+"累病了，躺了一個月（請大夫花 100 文）。");
  play(!s.post?[["旁白",n+"累病了，在床上躺了一整個月。請大夫花了 100 文。"],["女兒","咳咳……爹、娘，對不起，讓你們擔心了。"]]:[["旁白",n+"操勞過度病倒，在榻上靜養了一整個月（太醫診金 100 文）。"],["女兒","咳咳……看來得好好調養身子才行。"]],()=>{turn++;month()})}
 function act(id){setBg(id==="brothel"?"brothel":["market","busk","outing"].includes(id)?"market":"room");if(id==="brothel")showNpc("花");
@@ -4109,6 +4139,12 @@ $("impSave").addEventListener("change",e=>{const f=e.target.files[0];if(!f)retur
 $("restart").addEventListener("click",()=>{const b=$("restart");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="再按一次確定重來";setTimeout(()=>{delete b.dataset.armed;b.textContent="從十六歲正月重新開始"},2500);return}
  delete b.dataset.armed;b.textContent="從十六歲正月重新開始";$("pSet").classList.remove("on");clearInterval(typer);Q=[];after=null;$("choices").className="choices";fresh();save();month()});
 $("nm").addEventListener("input",()=>{if(!dlg.classList.contains("narr")&&!$("face").classList.contains("npcf"))$("who").textContent=nm();save()});
+$("txtSpeed").value=PREFS.speed;
+$("txtSpeed").addEventListener("change",e=>{PREFS.speed=e.target.value;savePrefs();toast("文字速度已切換")});
+const autoBtn=$("autoBtn");
+function syncAuto(){autoBtn.classList.toggle("on",PREFS.auto);autoBtn.setAttribute("aria-pressed",PREFS.auto?"true":"false");autoBtn.textContent=PREFS.auto?"自動▶":"自動"}
+autoBtn.addEventListener("click",e=>{e.stopPropagation();PREFS.auto=!PREFS.auto;savePrefs();syncAuto();if(PREFS.auto)maybeAuto();else clearTimeout(autoT)});
+syncAuto();
 $("empMode").addEventListener("change",e=>{s.empMode=e.target.value;if(s.empMode!=="auto")s.empChecked=1;save();const lb={auto:"自動依劇情決定",pure:"深情明君（遏止淫亂）",lust:"昏君淫亂（太子殺君・監國親征）"};toast("皇帝路線已切換為："+lb[s.empMode])});
 $("trigLust1").addEventListener("click",()=>{
  if(s.post<1){toast("需先進入 19 歲續章（或讀取 19 歲後存檔）才能啟動喔！");return}
